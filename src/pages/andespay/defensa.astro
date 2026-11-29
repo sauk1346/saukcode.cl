@@ -17,8 +17,22 @@ const bloques = INTEGRANTES.map((i) => {
     const ds = g.diapositivas.map((id) => diapositivas.find((d) => d.id === id));
     if (ds.includes(undefined)) throw new Error(`andespay: diapositiva inexistente en las preguntas de ${i.id}`);
     const nums = ds.map((d) => d.numero);
+    // Respuesta de cada pregunta: frases textuales del guion ('sXX.n') o texto propio
+    const preguntas = g.preguntas.map((q) => {
+      const parrafos = q.texto
+        ? [q.texto]
+        : (q.r ?? []).map((ref) => {
+            const [id, n] = ref.split('.');
+            const frase = guion.diapositivas.find((d) => d.id === id)?.beats[Number(n) - 1];
+            if (!frase) throw new Error(`andespay: no existe la frase ${ref} del guion (pregunta «${q.p}»)`);
+            return frase;
+          });
+      if (parrafos.length === 0) throw new Error(`andespay: la pregunta «${q.p}» no tiene respuesta`);
+      return { p: q.p, parrafos, delGuion: !q.texto };
+    });
     return {
       ...g,
+      preguntas,
       etiqueta: `${nums.length > 1 ? 'Diapositivas' : 'Diapositiva'} ${nums.join(' y ')} · ${ds.map((d) => d.titulo).join(' · ')}`,
     };
   });
@@ -86,7 +100,8 @@ const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
               )}
             </div>
             <p>
-              Respóndelas con tus palabras: tus respuestas son lo que dices en esas diapositivas.
+              Respóndelas con tus palabras: tus respuestas son lo que dices en esas diapositivas. Bajo cada pregunta,
+              «Ver respuesta» muestra lo que dice el guion, para comprobar después de intentarlo.
               {b.propuesta && ' Estas preguntas salen del guion y aún no las revisa el grupo: cámbialas si no calzan con tu parte.'}
             </p>
             {b.preguntas.map((g) => (
@@ -94,7 +109,16 @@ const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
                 <div class="ap-dialogo-g">{g.etiqueta}</div>
                 <ul>
                   {g.preguntas.map((q) => (
-                    <li>{q}</li>
+                    <li>
+                      {q.p}
+                      <details class="ap-respuesta">
+                        <summary>Ver respuesta</summary>
+                        <div class="ap-respuesta-body">
+                          {q.parrafos.map((t) => <p>{t}</p>)}
+                          <small>{q.delGuion ? 'Del guion de la diapositiva' : 'De la prueba de la federación (Código · Pruebas)'}</small>
+                        </div>
+                      </details>
+                    </li>
                   ))}
                 </ul>
               </>

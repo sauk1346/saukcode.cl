@@ -704,6 +704,33 @@ a.ap-term {
 .ap-dialogo ul {
   margin: 0.3rem 0 0;
 }
+.ap-dialogo li + li {
+  margin-top: 0.35rem;
+}
+/* Respuesta oculta bajo cada pregunta: una línea que se despliega */
+.ap-respuesta summary {
+  cursor: pointer;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--primary);
+  padding: 0.3rem 0.25rem 0.3rem 0;
+}
+.ap-respuesta-body {
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--border-color);
+  background: var(--surface);
+}
+.ap-dialogo .ap-respuesta-body p {
+  margin: 0 0 0.4rem;
+  font-size: 0.93rem;
+  color: var(--foreground);
+}
+.ap-respuesta-body small {
+  font-size: 0.72rem;
+  color: var(--secondary);
+}
 
 /* --- Videos ---------------------------------------------------- */
 .ap-videos {
