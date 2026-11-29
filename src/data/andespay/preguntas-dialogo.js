@@ -1,10 +1,10 @@
 // Preguntas por diapositiva para que cada integrante arme su diálogo a partir
 // de sus respuestas. La página Defensa las muestra al inicio de cada bloque.
 // `diapositivas` usa los id de guion.json (s01…s16).
-// `origen`: 'grupo' = escritas por el grupo (texto literal);
-//           'propuesta' = redactadas por el sitio a partir del guion, pendientes
-//           de revisión (la página lo indica). Al reemplazarlas por las del
-//           grupo, cambia el origen a 'grupo'.
+// `origen`: 'grupo' = escritas o aprobadas por el grupo (I1, texto del grupo;
+//           I2 a I5, redactadas desde el guion y aprobadas el 29-11-2026);
+//           'propuesta' = redactadas por el sitio y aún sin revisar (la página
+//           lo indica con una etiqueta).
 export const PREGUNTAS_DIALOGO = {
   I1: {
     origen: 'grupo',
@@ -28,7 +28,7 @@ export const PREGUNTAS_DIALOGO = {
     ],
   },
   I2: {
-    origen: 'propuesta',
+    origen: 'grupo',
     grupos: [
       {
         diapositivas: ['s05'],
@@ -59,7 +59,7 @@ export const PREGUNTAS_DIALOGO = {
     ],
   },
   I3: {
-    origen: 'propuesta',
+    origen: 'grupo',
     grupos: [
       {
         diapositivas: ['s08'],
@@ -89,7 +89,7 @@ export const PREGUNTAS_DIALOGO = {
     ],
   },
   I4: {
-    origen: 'propuesta',
+    origen: 'grupo',
     grupos: [
       {
         diapositivas: ['s11'],
@@ -117,7 +117,7 @@ export const PREGUNTAS_DIALOGO = {
     ],
   },
   I5: {
-    origen: 'propuesta',
+    origen: 'grupo',
     grupos: [
       {
         diapositivas: ['s14'],
