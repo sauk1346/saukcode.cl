@@ -678,6 +678,29 @@ a.ap-term {
   color: var(--secondary);
 }
 
+/* --- Defensa: preguntas para armar el diálogo ------------------ */
+.ap-dialogo {
+  margin: 0.75rem 0 1.25rem;
+}
+.ap-dialogo-t {
+  font-weight: 700;
+  color: var(--primary);
+}
+.ap-dialogo p {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.92rem;
+  color: var(--secondary);
+}
+.ap-dialogo-g {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--error);
+  margin-top: 0.75rem;
+}
+.ap-dialogo ul {
+  margin: 0.3rem 0 0;
+}
+
 /* --- Videos ---------------------------------------------------- */
 .ap-videos {
   list-style: none !important;
