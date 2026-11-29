@@ -1,0 +1,12 @@
+┌────────────────┬───────┐
+│     tabla      │ filas │
+│    varchar     │ int64 │
+├────────────────┼───────┤
+│ identidades    │   248 │
+│ inicios_sesion │ 57568 │
+│ accesos_datos  │  3286 │
+│ despliegues    │   762 │
+│ eventos_s3     │  1131 │
+│ alertas        │  1241 │
+│ ingesta_diaria │  2188 │
+└────────────────┴───────┘

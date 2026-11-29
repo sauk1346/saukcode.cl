@@ -1,0 +1,61 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+
+const modulos = import.meta.glob('../../data/andespay/reglas/*.md', { eager: true });
+const TITULOS = {
+  '05-caso-1-andespay': ['El caso 1 · AndesPay', 'Contexto, arquitectura actual, hallazgos H1 a H7, requerimientos y las cinco preguntas de defensa (págs. 6 a 8).'],
+  '04-entregables-comunes': ['Las siete piezas del informe (E1 a E7)', 'Qué debe contener cada pieza (pág. 5).'],
+  '06-presentacion-y-defensa': ['Presentación y defensa', 'Bloques y tiempos de la exposición (pág. 15).'],
+  '07-pauta-de-evaluacion': ['Pauta de evaluación', 'Rúbrica A (desarrollo, 30 %) y rúbrica B (defensa, 70 %) (págs. 15 a 18).'],
+  '08-calculo-de-la-calificacion': ['Cálculo de la calificación', 'Fórmula y descuentos acumulables (pág. 19).'],
+  '09-lista-de-admisibilidad': ['Lista de admisibilidad', 'Los doce puntos que se revisan antes de corregir (págs. 19 y 20).'],
+  '01-portada-y-aprendizajes': ['Portada y aprendizajes', 'Ponderación, fechas e indicadores 2.2.1 a 2.2.5 (págs. 1 y 2).'],
+  '02-condiciones-de-uso': ['Condiciones', 'Grupo, entrega, defensa, probidad, uso de IA y atrasos (págs. 2 y 3).'],
+  '03-marco-de-referencia': ['Marco de referencia obligatorio', 'Azure Well-Architected Framework y publicaciones NIST por indicador (págs. 4 y 5).'],
+  '05-casos': ['Introducción común a los casos', 'Pág. 6.'],
+  '10-fuentes-de-consulta': ['Fuentes de consulta', 'Pág. 20.'],
+};
+const secciones = Object.keys(TITULOS).map((clave) => {
+  const ruta = Object.keys(modulos).find((r) => r.endsWith(`/${clave}.md`));
+  return { clave, titulo: TITULOS[clave][0], detalle: TITULOS[clave][1], Content: modulos[ruta].Content };
+});
+---
+
+<AndespayLayout title="Instrucciones">
+  <h1>Instrucciones de la evaluación</h1>
+  <p class="ap-lead">
+    La guía del docente, transcrita palabra por palabra y separada por secciones. Ante cualquier diferencia, manda el
+    PDF.
+  </p>
+
+  <ul class="ap-descargas">
+    <li>
+      <a href="/andespay/docs/guia-evaluacion-2.pdf">
+        <span class="ap-ext">PDF</span>
+        <span>Guía de la evaluación 2<small>Documento original del docente, 20 páginas</small></span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="ap-nota">
+    <b>Lo esencial:</b> el informe vale el 30 % y la defensa el 70 %. La defensa es el 30-11-2026: 15 minutos de
+    exposición y 5 de preguntas, con al menos 3 minutos por integrante.
+  </div>
+
+  <h2>Secciones de la guía</h2>
+  {
+    secciones.map((s, i) => (
+      <details class="ap-det" open={i === 0}>
+        <summary>
+          <span>
+            {s.titulo}
+            <small style="display:block;font-weight:400;color:var(--secondary)">{s.detalle}</small>
+          </span>
+        </summary>
+        <div class="ap-det-body ap-prose ap-scroll">
+          <s.Content />
+        </div>
+      </details>
+    ))
+  }
+</AndespayLayout>

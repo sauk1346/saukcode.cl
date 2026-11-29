@@ -1,0 +1,122 @@
+---
+// Recorrido explicado de un módulo de código: por cada archivo, la idea en
+// una frase, la analogía, el código partido en bloques con su explicación al
+// lado, el resultado (si es una consulta), las preguntas de la defensa y el
+// archivo completo en un desplegable.
+import { fuente, lenguajeDe, lineasResaltadas, formato, escapar } from '../../../lib/andespay.js';
+
+const { modulo, indice = true } = Astro.props;
+
+const slug = (ruta) =>
+  ruta
+    .split('/')
+    .pop()
+    .replace(/\.[a-z.]+$/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+
+const archivos = modulo.archivos.map((a) => {
+  const lenguaje = lenguajeDe(a.ruta, a.lenguaje);
+  const lineas = lineasResaltadas(fuente(a.ruta), lenguaje);
+  return {
+    ...a,
+    id: slug(a.ruta),
+    nombre: a.ruta.split('/').pop(),
+    lenguaje,
+    lineas,
+    salida: a.resultado ? fuente(a.resultado) : null,
+  };
+});
+
+const pre = (lineas, desde) =>
+  lineas.map((l, i) => `<span class="ap-l" data-n="${desde + i}">${l || ' '}</span>`).join('');
+---
+
+{
+  indice && archivos.length > 1 && (
+    <ul class="ap-indice">
+      {archivos.map((a) => (
+        <li>
+          <a href={`#${a.id}`}>{a.nombre}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  archivos.map((a) => (
+    <section class="ap-archivo" id={a.id}>
+      <div class="ap-archivo-head">
+        <h2>{a.titulo}</h2>
+        {(a.remedia ?? []).map((h) => (
+          <span class="ap-chip ap-chip-h" title="Hallazgo del caso que remedia o comprueba">
+            {h}
+          </span>
+        ))}
+      </div>
+      <div class="ap-ruta">
+        {a.ruta} · {a.lineas.length} líneas
+      </div>
+      <p class="ap-frase" set:html={formato(a.enUnaFrase)} />
+      {a.comoEs && (
+        <div class="ap-como">
+          <b>Es como</b> <span set:html={formato(a.comoEs)} />
+        </div>
+      )}
+
+      {a.bloques.map((b, i) => (
+        <div class="ap-bloque">
+          <div class="ap-bloque-txt">
+            <div class="ap-bloque-n">
+              Bloque {i + 1} de {a.bloques.length} · líneas {b.desde} a {b.hasta}
+            </div>
+            <h3>{b.titulo}</h3>
+            <p set:html={formato(b.texto)} />
+            {b.detalle && (
+              <details class="ap-detalle">
+                <summary>Detalle técnico</summary>
+                <p set:html={formato(b.detalle)} />
+              </details>
+            )}
+          </div>
+          <pre class={`ap-code language-${a.lenguaje ?? 'none'}`}><code set:html={pre(a.lineas.slice(b.desde - 1, b.hasta), b.desde)} /></pre>
+        </div>
+      ))}
+
+      {a.salida && (
+        <>
+          <h3>Resultado real</h3>
+          {a.lectura && <p set:html={formato(a.lectura)} />}
+          <details class="ap-det">
+            <summary>Ver la salida completa ({a.resultado.split('/').pop()})</summary>
+            <div class="ap-det-body">
+              <pre class="ap-plano" set:html={escapar(a.salida)} />
+            </div>
+          </details>
+        </>
+      )}
+
+      {(a.preguntas ?? []).length > 0 && (
+        <>
+          <h3>Si te preguntan en la defensa</h3>
+          <dl class="ap-qa">
+            {a.preguntas.map((q) => (
+              <>
+                <dt>{q.p}</dt>
+                <dd set:html={formato(q.r)} />
+              </>
+            ))}
+          </dl>
+        </>
+      )}
+
+      <details class="ap-det" style="margin-top:1.25rem">
+        <summary>Archivo completo: {a.nombre}</summary>
+        <div class="ap-det-body">
+          <pre class={`ap-code language-${a.lenguaje ?? 'none'}`}><code set:html={pre(a.lineas, 1)} /></pre>
+        </div>
+      </details>
+    </section>
+  ))
+}

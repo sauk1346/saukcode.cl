@@ -1,0 +1,8 @@
+Evidencia:  EV-LAB-AZ-00 (hallazgo no planificado)
+Fecha:      28-11-2026 16:37:17 -03
+Entorno:    Azure for Students, Terraform 1.17.2, azurerm 4.81.0
+Objetivo:   primer terraform apply del laboratorio con una sesión de az iniciada sin MFA
+Observado:  Azure rechaza toda creación (401 RequestDisallowedByAzure) porque la sesión no se autenticó con MFA.
+Relevancia: la plataforma aplica la MFA obligatoria a las herramientas de infraestructura como código (fase 2, desde el 01-10-2025; fuentes/azure-waf-entra.md § 4.b). Respalda H3: sin MFA no se administra nada.
+--- Extracto de la salida ---
+Error: creating "Resource Group ... rg-andespay-laboratorio": unexpected status 401 (401 Unauthorized) with error: RequestDisallowedByAzure: Resource 'rg-andespay-laboratorio' was disallowed by Azure: You are receiving this error because you tried to create, update or delete Azure resources without authenticating through MFA. User accounts must be authenticated through MFA to manage your resources. To resolve this error, go to https://aka.ms/MFAforAzure.

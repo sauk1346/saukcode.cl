@@ -1,0 +1,20 @@
+Papel de trabajo P-03_autenticacion_debil
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  7c1d87eda0a971737fd01e1e4f425895ced50ebd60d83727dec7d660c46031b3
+SHA-256 del resultado:   da891456838acf4d59290e3639e259a778bbce9bdc64b99ce7e54bd61ac24179
+
+┌─────────────────────┬─────────────┬────────────┬─────────┬─────────────┬───────────┐
+│        grupo        │     red     │   metodo   │ inicios │ identidades │ resultado │
+│       varchar       │   varchar   │  varchar   │  int64  │    int64    │  varchar  │
+├─────────────────────┼─────────────┼────────────┼─────────┼─────────────┼───────────┤
+│ propietario interno │ corporativa │ contraseña │    2005 │          11 │ NO CUMPLE │
+│ propietario interno │ externa     │ sms        │     609 │          11 │ NO CUMPLE │
+│ proveedor externo   │ externa     │ contraseña │      73 │           2 │ NO CUMPLE │
+│ proveedor externo   │ externa     │ sms        │       5 │           2 │ NO CUMPLE │
+└─────────────────────┴─────────────┴────────────┴─────────┴─────────────┴───────────┘
+┌─────────────────────────────────────────────────────┬────────────┬───────────────┬──────────────────────┬───────────────────────────┬───────────────────┐
+│                        regla                        │   creada   │ meses_vigente │       vigencia       │       aprobada_por        │ inicios_un_factor │
+│                       varchar                       │  varchar   │     int64     │       varchar        │          varchar          │       int64       │
+├─────────────────────────────────────────────────────┼────────────┼───────────────┼──────────────────────┼───────────────────────────┼───────────────────┤
+│ Excepción temporal de MFA para proveedores externos │ 28-12-2025 │            11 │ sin fecha de término │ sin aprobación registrada │                73 │
+└─────────────────────────────────────────────────────┴────────────┴───────────────┴──────────────────────┴───────────────────────────┴───────────────────┘

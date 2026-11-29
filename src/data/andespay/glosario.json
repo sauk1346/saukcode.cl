@@ -1,0 +1,2443 @@
+{
+  "terminos": [
+    {
+      "termino": "AAL2 / AAL3",
+      "significado": "Niveles de garantía de la autenticación según NIST SP 800-63B-4. AAL2 pide dos factores; AAL3 es más exigente y no se afirma.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [
+        "AAL",
+        "AAL2",
+        "AAL3",
+        "AAL2 y AAL3"
+      ],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "aal2-aal3",
+      "formal": "Nivel de garantía de la autenticación definido por NIST SP 800-63B-4 (AAL1 a AAL3).",
+      "enInforme": true,
+      "como": "los niveles de un control de acceso: mientras más alto, más pruebas piden.",
+      "simbolo": "📶"
+    },
+    {
+      "termino": "Acceso condicional",
+      "significado": "Reglas de Entra ID (la identidad de Azure) que deciden en cada inicio de sesión si se permite y con qué exigencias.",
+      "bloques": [
+        2,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "acceso-condicional",
+      "formal": "Reglas de Entra ID que deciden, en cada inicio de sesión, si se permite el acceso y con qué exigencias, según el usuario, el dispositivo y el riesgo.",
+      "enInforme": true,
+      "como": "un portero que, según quién llega y de dónde, deja pasar o pide más pruebas.",
+      "simbolo": "🚦"
+    },
+    {
+      "termino": "AKS",
+      "significado": "Azure Kubernetes Service: servicio de Azure que ejecuta programas en contenedores. Ahí corre la API de autorización de pagos.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [
+        "Kubernetes"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "aks"
+    },
+    {
+      "termino": "API",
+      "significado": "Forma en que un programa le pide algo a otro. La «API de autorización» es la que aprueba cada pago.",
+      "bloques": [
+        2,
+        5
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "api"
+    },
+    {
+      "termino": "APIM",
+      "significado": "*API Management*: servicio de Azure que controla quién llama a la API y cuántas veces.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "apim",
+      "como": "el torniquete del metro: valida el pase y cuenta las pasadas.",
+      "simbolo": "🚦"
+    },
+    {
+      "termino": "Archivo inmutable",
+      "significado": "Copia que no se puede modificar ni borrar hasta que venza su plazo.",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I4"
+      ],
+      "id": "archivo-inmutable",
+      "como": "escribir con tinta indeleble: no hay goma que lo borre.",
+      "simbolo": "🧊"
+    },
+    {
+      "termino": "AssumeRoleWithWebIdentity",
+      "significado": "La operación de STS que cambia un token válido por credenciales temporales.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [
+        "AssumeRole With Web Identity"
+      ],
+      "esencialDe": [],
+      "id": "assumerolewithwebidentity"
+    },
+    {
+      "termino": "AU-6",
+      "significado": "Control NIST «revisión, análisis y reporte de registros».",
+      "bloques": [
+        4
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "au-6",
+      "como": "dos reglas de una bitácora: que nadie la altere y que alguien la lea.",
+      "simbolo": "📚"
+    },
+    {
+      "termino": "AU-9",
+      "significado": "Control NIST «protección de la información de auditoría»: que los registros no se alteren.",
+      "bloques": [
+        4
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "au-9",
+      "como": "dos reglas de una bitácora: que nadie la altere y que alguien la lea.",
+      "simbolo": "📚"
+    },
+    {
+      "termino": "Audiencia",
+      "significado": "Para quién es el token. Se creó una dedicada a AWS.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "audiencia",
+      "como": "un cheque: quién lo firma, a nombre de quién y dónde se cobra.",
+      "simbolo": "🔎"
+    },
+    {
+      "termino": "Auditoría de acceso a datos",
+      "significado": "Registro de cada consulta a las tablas de datos de tarjeta.",
+      "bloques": [
+        1,
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "auditoria-de-acceso-a-datos",
+      "como": "el libro de visitas de una bóveda.",
+      "simbolo": "📒"
+    },
+    {
+      "termino": "AWS",
+      "significado": "Amazon Web Services, la nube de Amazon. AndesPay la usa para la conciliación nocturna con el banco.",
+      "bloques": [
+        1,
+        2,
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "aws",
+      "como": "arrendar dos edificios en vez de construir uno propio.",
+      "simbolo": "🏢"
+    },
+    {
+      "termino": "Azure",
+      "significado": "La nube de Microsoft. Es la principal de AndesPay: ahí están la aplicación de pagos y los datos.",
+      "bloques": [
+        1,
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "azure",
+      "como": "arrendar dos edificios en vez de construir uno propio.",
+      "simbolo": "🏢"
+    },
+    {
+      "termino": "Azure Policy",
+      "significado": "Reglas de Azure que impiden crear recursos que no cumplan lo exigido (por ejemplo, públicos).",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "azure-policy",
+      "como": "el reglamento del edificio: rige en todos los pisos, sin preguntar.",
+      "simbolo": "📜"
+    },
+    {
+      "termino": "B2B",
+      "significado": "Colaboración de Entra ID (Entra B2B, en Azure) que permite a personas de otra organización, como los proveedores, entrar con una cuenta de invitado y con las reglas de AndesPay.",
+      "categoria": "identidad",
+      "origen": "nuevo",
+      "alias": [
+        "Entra B2B"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "b2b"
+    },
+    {
+      "termino": "Borde público",
+      "significado": "El único punto que recibe tráfico de internet.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "borde-publico",
+      "como": "la única puerta de calle de un edificio.",
+      "simbolo": "🚪"
+    },
+    {
+      "termino": "Bucket",
+      "significado": "Contenedor de archivos en Amazon S3.",
+      "bloques": [
+        1,
+        2,
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "bucket",
+      "enInforme": true,
+      "como": "una bodega arrendada donde se guardan cajas.",
+      "simbolo": "🪣"
+    },
+    {
+      "termino": "Casos sembrados",
+      "significado": "Situaciones puestas a propósito en los datos para ver si el procedimiento las encuentra.",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I4",
+        "I5"
+      ],
+      "id": "casos-sembrados",
+      "como": "esconder objetos antes de un simulacro, para comprobar que la revisión los halla.",
+      "simbolo": "🌱"
+    },
+    {
+      "termino": "Checkov",
+      "significado": "Programa que revisa el código de infraestructura y avisa cuando una configuración es insegura.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "checkov"
+    },
+    {
+      "termino": "CI/CD",
+      "significado": "Integración y entrega continuas: la automatización que prueba el código y lo despliega. En el código se modela con GitHub Actions.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [
+        "CI CD"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "ci-cd"
+    },
+    {
+      "termino": "Clave del cliente (CMK)",
+      "significado": "Clave de cifrado que controla AndesPay, no el proveedor.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [
+        "CMK",
+        "Clave administrada por el cliente",
+        "Clave del cliente"
+      ],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "clave-del-cliente-cmk",
+      "formal": "Clave de cifrado que controla la propia empresa, guardada en Key Vault o KMS, en vez de la que administra el proveedor.",
+      "enInforme": true,
+      "como": "guardar algo en una bodega, pero con tu propio candado.",
+      "simbolo": "🔐"
+    },
+    {
+      "termino": "Clave IAM",
+      "significado": "Credencial fija de un usuario de AWS. La de AndesPay lleva 34 meses sin cambiarse.",
+      "bloques": [
+        1,
+        3,
+        5
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "clave-iam",
+      "como": "una llave que nadie cambia hace casi tres años y que tiene copias en cuatro lugares.",
+      "simbolo": "🗝️"
+    },
+    {
+      "termino": "CLI",
+      "significado": "Interfaz de línea de comandos: programa que se maneja escribiendo órdenes. Aquí, Azure CLI (`az`) y AWS CLI (`aws`).",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [
+        "Azure CLI"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "cli"
+    },
+    {
+      "termino": "CloudTrail",
+      "significado": "Servicio de AWS que registra quién hizo qué en la cuenta.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "cloudtrail",
+      "como": "la cámara de seguridad de la cuenta de AWS.",
+      "simbolo": "👣"
+    },
+    {
+      "termino": "CMF",
+      "significado": "Comisión para el Mercado Financiero: el regulador financiero chileno. Sus normas de riesgo operacional y ciberseguridad se aplican a AndesPay si es operador de tarjetas.",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [
+        "Comisión para el Mercado Financiero"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "cmf"
+    },
+    {
+      "termino": "Cobertura",
+      "significado": "Cuántos controles tienen una prueba: 22 de 25 (88 %).",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "cobertura",
+      "como": "cuántas puertas de la casa probaste de verdad.",
+      "simbolo": "📊"
+    },
+    {
+      "termino": "Conciliación",
+      "significado": "Proceso de cada noche que compara los pagos de AndesPay con los archivos del banco, antes de las 06:00.",
+      "bloques": [
+        1,
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "conciliacion",
+      "como": "cuadrar la caja al cierre del día.",
+      "simbolo": "🧾"
+    },
+    {
+      "termino": "Confidencialidad, integridad y disponibilidad",
+      "significado": "Las tres cosas que protege la seguridad: que nadie vea lo que no debe, que nadie lo altere y que esté cuando se necesita.",
+      "bloques": [
+        1
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [
+        "CIA",
+        "Confidencialidad",
+        "Integridad",
+        "Disponibilidad"
+      ],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "confidencialidad-integridad-y-disponibilidad",
+      "formal": "Confidencialidad, integridad y disponibilidad: los tres objetivos de protección de la información.",
+      "enInforme": true,
+      "como": "una carta: que no la lean, que no la cambien y que llegue.",
+      "simbolo": "🛡️"
+    },
+    {
+      "termino": "Control",
+      "significado": "Medida concreta de seguridad (una regla, un proceso o una herramienta).",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I5"
+      ],
+      "id": "control",
+      "como": "la cerradura, la alarma o la ronda del guardia.",
+      "simbolo": "🧰"
+    },
+    {
+      "termino": "Credencial estática",
+      "significado": "Clave o contraseña que no vence sola; si se copia, sirve hasta que alguien la cambie.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "credencial-estatica"
+    },
+    {
+      "termino": "Credenciales temporales",
+      "significado": "Permiso que vence solo; aquí, a los 900 segundos (15 minutos).",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "credenciales-temporales"
+    },
+    {
+      "termino": "Criterio de cierre",
+      "significado": "Condición verificable que indica que un hallazgo quedó resuelto.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "criterio-de-cierre",
+      "como": "probar la llave del agua después de reparar la cañería.",
+      "simbolo": "🏁"
+    },
+    {
+      "termino": "CSF",
+      "significado": "Marco de ciberseguridad de NIST (Cybersecurity Framework), que ordena el trabajo en funciones como gobernar, proteger, detectar y responder.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "csf"
+    },
+    {
+      "termino": "CSIRT Nacional",
+      "significado": "Equipo del Estado que recibe los reportes de incidentes de ciberseguridad (Ley 21.663).",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "csirt-nacional",
+      "formal": "Equipo nacional de respuesta a incidentes de ciberseguridad, que recibe los reportes de la Ley 21.663.",
+      "enInforme": true,
+      "como": "los bomberos de la ciberseguridad: hay que avisarles a tiempo.",
+      "simbolo": "🏢"
+    },
+    {
+      "termino": "Cuenta de auditoría",
+      "significado": "Suscripción y cuenta separadas que guardan los registros y que solo administra Seguridad.",
+      "categoria": "auditoria",
+      "origen": "video",
+      "bloques": [
+        2
+      ],
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "cuenta-de-auditoria",
+      "como": "una caja fuerte de otra área: Operaciones deposita, pero no tiene la llave.",
+      "simbolo": "🗄️"
+    },
+    {
+      "termino": "Cuenta de emergencia",
+      "significado": "Cuenta reservada para recuperar el acceso si falla lo normal; se vigila y se prueba.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "cuenta-de-emergencia",
+      "formal": "Cuenta reservada para recuperar el acceso cuando fallan los métodos normales; se vigila y se prueba.",
+      "enInforme": true,
+      "como": "el extintor: nadie lo usa a diario, pero se revisa y, si se usa, suena la alarma.",
+      "simbolo": "🧯"
+    },
+    {
+      "termino": "Datos sintéticos",
+      "significado": "Datos inventados con la forma de los reales, sin personas ni tarjetas verdaderas.",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I4"
+      ],
+      "id": "datos-sinteticos",
+      "formal": "Datos inventados que imitan a los reales y se usan en pruebas sin exponer información de clientes.",
+      "enInforme": true,
+      "como": "los billetes de un juego de mesa: sirven para practicar, no son plata.",
+      "simbolo": "🧪"
+    },
+    {
+      "termino": "Deriva de configuración",
+      "significado": "Diferencia que aparece con el tiempo entre la configuración aprobada y la que realmente está en uso.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "deriva-de-configuracion"
+    },
+    {
+      "termino": "Dirección IP",
+      "significado": "Número que identifica a un equipo en la red. Filtrar por IP fue la alternativa descartada.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [
+        "IP"
+      ],
+      "esencialDe": [],
+      "id": "direccion-ip"
+    },
+    {
+      "termino": "Directorio (inquilino)",
+      "significado": "El espacio propio de una organización dentro de Entra ID (la identidad de Azure), con sus usuarios y reglas.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [
+        "Tenant",
+        "Inquilino",
+        "Directorio"
+      ],
+      "esencialDe": [],
+      "id": "directorio-inquilino",
+      "formal": "Directorio de Entra ID de una organización.",
+      "enInforme": true
+    },
+    {
+      "termino": "DNS",
+      "significado": "Sistema que traduce nombres en direcciones IP. Con «DNS privado», el nombre de un servicio lleva a su dirección interna y no a internet.",
+      "categoria": "red",
+      "origen": "nuevo",
+      "alias": [
+        "DNS privado"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "dns"
+    },
+    {
+      "termino": "DuckDB",
+      "significado": "Motor de base de datos que funciona en el propio computador, sin servidor. Ejecuta las consultas de auditoría sin conexión a internet.",
+      "categoria": "auditoria",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "duckdb"
+    },
+    {
+      "termino": "Elegible",
+      "significado": "Persona que puede pedir un permiso alto, pero no lo tiene activo.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "elegible",
+      "formal": "Persona que puede activar un rol cuando lo necesita, por tiempo limitado, en vez de tenerlo siempre.",
+      "enInforme": true,
+      "como": "estar en la lista de quienes pueden pedir la llave, sin andar con ella.",
+      "simbolo": "🙋"
+    },
+    {
+      "termino": "Emisor",
+      "significado": "Quién emitió el token (el directorio de Entra ID de AndesPay).",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "emisor",
+      "como": "un cheque: quién lo firma, a nombre de quién y dónde se cobra.",
+      "simbolo": "🔎"
+    },
+    {
+      "termino": "Enmascarar",
+      "significado": "Reemplazar u ocultar un dato sensible para que no se pueda leer el valor real.",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "enmascarar"
+    },
+    {
+      "termino": "Entra ID",
+      "significado": "Microsoft Entra ID, el servicio de identidad de Azure (antes se llamaba Azure Active Directory o Azure AD): guarda los usuarios y decide quién puede entrar.",
+      "bloques": [
+        2,
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [
+        "Microsoft Entra ID",
+        "Azure Active Directory",
+        "Azure AD"
+      ],
+      "esencialDe": [
+        "G"
+      ],
+      "id": "entra-id",
+      "como": "la portería del edificio: tiene la lista de quién puede pasar.",
+      "simbolo": "🪪"
+    },
+    {
+      "termino": "Entra ID P2",
+      "significado": "Plan pagado de Microsoft Entra ID, el servicio de identidad de Azure. Incluye PIM y las reglas por riesgo (USD 10 por usuario al mes).",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [
+        "Microsoft Entra ID P2",
+        "Azure AD P2"
+      ],
+      "esencialDe": [],
+      "id": "entra-id-p2"
+    },
+    {
+      "termino": "Federación",
+      "significado": "Acuerdo de confianza: AWS acepta la identidad que ya verificó Entra ID, sin compartir claves.",
+      "bloques": [
+        3,
+        5
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [
+        "Federación de identidad"
+      ],
+      "esencialDe": [
+        "G",
+        "I5",
+        "I3"
+      ],
+      "id": "federacion",
+      "formal": "Confianza entre dos sistemas para que uno acepte la identidad que verificó el otro, sin compartir contraseñas.",
+      "enInforme": true,
+      "como": "entrar a un evento con tu carné: el guardia confía en quien lo emitió.",
+      "simbolo": "🤝"
+    },
+    {
+      "termino": "FIDO2",
+      "significado": "Llave de seguridad o passkey que resiste el phishing, porque solo responde al sitio verdadero.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "fido2",
+      "formal": "Estándar de llaves de seguridad y passkeys que resiste el phishing, porque la llave solo responde al sitio legítimo.",
+      "enInforme": true,
+      "como": "una llave que solo gira en la cerradura auténtica: en una puerta falsa no sirve.",
+      "simbolo": "🔑"
+    },
+    {
+      "termino": "Firma",
+      "significado": "Marca criptográfica que prueba que el token lo emitió Entra ID y no fue alterado.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "firma"
+    },
+    {
+      "termino": "Front Door",
+      "significado": "Servicio de Azure que recibe el tráfico de internet y lo reparte; es la única puerta pública del diseño.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "front-door",
+      "como": "la recepción con un guardia que revisa a todos antes de dejarlos pasar.",
+      "simbolo": "💂"
+    },
+    {
+      "termino": "H1 a H7",
+      "significado": "Los siete hallazgos del caso (H1: clave sin rotar; H3: MFA parcial; etc.).",
+      "bloques": [
+        1,
+        2
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G"
+      ],
+      "id": "h1-a-h7",
+      "como": "las observaciones de una inspección, numeradas.",
+      "simbolo": "📝"
+    },
+    {
+      "termino": "Huella (SHA-256)",
+      "significado": "Código que se calcula a partir de un contenido; si el contenido cambia, la huella cambia.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [
+        "SHA-256",
+        "Huella",
+        "Huella SHA-256"
+      ],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "huella-sha-256",
+      "formal": "Código que se calcula a partir de un contenido; si el contenido cambia, la huella también cambia.",
+      "enInforme": true,
+      "como": "el sello de un frasco: si alguien lo abrió, se nota. En AWS se comprueba con validate-logs."
+    },
+    {
+      "termino": "IAM",
+      "significado": "*Identity and Access Management*: gestión de identidades y accesos (quién es quién y qué puede hacer).",
+      "bloques": [
+        1,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "iam",
+      "formal": "Gestión de identidades y accesos; también es el nombre del servicio de AWS que la realiza.",
+      "enInforme": true
+    },
+    {
+      "termino": "Identidad administrada",
+      "significado": "Identidad de Azure para un programa, sin contraseña que guardar.",
+      "bloques": [
+        2,
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "identidad-administrada",
+      "formal": "Identidad de Azure para un programa, sin contraseña que guardar; Azure la crea y la renueva.",
+      "enInforme": true,
+      "como": "la credencial de un funcionario: se la da la empresa, no la inventa él.",
+      "simbolo": "🤖"
+    },
+    {
+      "termino": "Incidente",
+      "significado": "Hecho que daña o pone en peligro la seguridad y obliga a responder.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "incidente",
+      "como": "que suene la alarma de verdad: hay que actuar y guardar las pruebas.",
+      "simbolo": "🚨"
+    },
+    {
+      "termino": "Indicador",
+      "significado": "Medida con fórmula, meta y fuente, para saber si algo funciona.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "indicador",
+      "como": "el termómetro: un número que dice cómo vamos.",
+      "simbolo": "🌡️"
+    },
+    {
+      "termino": "Ingesta",
+      "significado": "Entrada de registros a la plataforma que los guarda y permite consultarlos.",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "ingesta"
+    },
+    {
+      "termino": "Key Vault",
+      "significado": "Servicio de Azure que guarda claves de cifrado, secretos y certificados, y controla quién puede usarlos.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [
+        "Almacén de claves"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "key-vault"
+    },
+    {
+      "termino": "KMS",
+      "significado": "Key Management Service: servicio de AWS que guarda y administra claves de cifrado. Es el equivalente de Key Vault en Azure.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "kms"
+    },
+    {
+      "termino": "KQL",
+      "significado": "Lenguaje de consulta de Log Analytics (Kusto Query Language).",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "kql"
+    },
+    {
+      "termino": "Lambda",
+      "significado": "Servicio de AWS que ejecuta un programa sin administrar servidores. Aquí ejecuta la conciliación.",
+      "bloques": [
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "lambda"
+    },
+    {
+      "termino": "Latencia",
+      "significado": "Demora que agrega un componente a una operación.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "latencia"
+    },
+    {
+      "termino": "Latencia p95",
+      "significado": "Tiempo de respuesta que no supera el 95 % de las solicitudes.",
+      "categoria": "red",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "latencia-p95"
+    },
+    {
+      "termino": "Lectura masiva",
+      "significado": "Leer muchas filas en poco tiempo (aquí, 135.000 filas de tokens a las 2:42).",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "lectura-masiva",
+      "como": "alguien que saca cajas de la bodega de madrugada.",
+      "simbolo": "🌙"
+    },
+    {
+      "termino": "Ley 21.663",
+      "significado": "Ley Marco de Ciberseguridad de Chile. Obliga a reportar los incidentes al CSIRT Nacional; el informe considera una alerta temprana dentro de 3 horas.",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "ley-21-663"
+    },
+    {
+      "termino": "Limitación de alcance",
+      "significado": "Lo que el auditor declara que no pudo revisar por falta de evidencia.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "limitacion-de-alcance",
+      "como": "un médico que dice: «sin exámenes del año pasado, no puedo opinar sobre ese año».",
+      "simbolo": "🚧"
+    },
+    {
+      "termino": "Línea base",
+      "significado": "Configuración o medición de referencia contra la que se comparan los cambios.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "linea-base"
+    },
+    {
+      "termino": "Log Analytics",
+      "significado": "Servicio de Azure que reúne los registros y permite consultarlos y crear alertas sobre ellos.",
+      "categoria": "auditoria",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "log-analytics"
+    },
+    {
+      "termino": "Lote nocturno",
+      "significado": "Conjunto de tareas que se ejecutan juntas de noche; aquí, la conciliación.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "lote-nocturno"
+    },
+    {
+      "termino": "MFA",
+      "significado": "Autenticación multifactor: pedir algo más que la contraseña (un código, una llave).",
+      "bloques": [
+        1,
+        2
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "mfa",
+      "formal": "Autenticación multifactor: exige dos o más pruebas de identidad, como una contraseña y una llave de seguridad.",
+      "enInforme": true,
+      "como": "el cajero: tarjeta y además clave.",
+      "simbolo": "📱"
+    },
+    {
+      "termino": "Mínimo privilegio",
+      "significado": "Principio de dar a cada identidad solo los permisos que necesita para su función.",
+      "categoria": "identidad",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "minimo-privilegio"
+    },
+    {
+      "termino": "Muestreo",
+      "significado": "Revisar una parte de los accesos: el 100 % de los riesgosos y 5 al azar por mes.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "muestreo"
+    },
+    {
+      "termino": "NIST",
+      "significado": "Instituto de estándares de Estados Unidos; publica las guías de seguridad que usa el informe.",
+      "bloques": [
+        4,
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G"
+      ],
+      "id": "nist",
+      "como": "el organismo que escribe el manual que todos siguen.",
+      "simbolo": "📚"
+    },
+    {
+      "termino": "NSG",
+      "significado": "Grupo de seguridad de red de Azure: reglas que permiten o deniegan tráfico.",
+      "categoria": "red",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "nsg"
+    },
+    {
+      "termino": "Nube",
+      "significado": "Computadores y servicios de otra empresa que se usan por internet, en vez de tener servidores propios.",
+      "bloques": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G"
+      ],
+      "id": "nube",
+      "como": "arrendar un local en vez de construir el edificio.",
+      "simbolo": "☁️"
+    },
+    {
+      "termino": "Object Lock (modo cumplimiento)",
+      "significado": "Función de S3 que impide borrar un archivo antes de tiempo, incluso al administrador.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [
+        "Object Lock",
+        "Modo cumplimiento"
+      ],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "object-lock-modo-cumplimiento",
+      "formal": "Función de Amazon S3 que impide borrar o modificar un archivo durante el plazo fijado.",
+      "enInforme": true,
+      "como": "una caja fuerte con temporizador: no abre antes de la fecha, ni para el dueño.",
+      "simbolo": "🔒"
+    },
+    {
+      "termino": "OIDC",
+      "significado": "OpenID Connect: protocolo de federación con el que un proveedor de identidad emite tokens.",
+      "categoria": "federacion",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "oidc"
+    },
+    {
+      "termino": "PAN",
+      "significado": "Número completo de la tarjeta de pago.",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "pan"
+    },
+    {
+      "termino": "Papel de trabajo",
+      "significado": "Documento de cada prueba: consulta, resultado, fecha y huella.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "papel-de-trabajo",
+      "como": "el acta de una revisión: otro auditor puede repetirla.",
+      "simbolo": "📄"
+    },
+    {
+      "termino": "PDP",
+      "significado": "Punto de decisión de política: quien decide si se permite el acceso (Entra ID y STS).",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "pdp",
+      "formal": "Punto de decisión de política: decide si se permite el acceso.",
+      "como": "un evento: en la boletería deciden si tienes entrada (PDP) y el guardia de la puerta la hace cumplir (PEP)."
+    },
+    {
+      "termino": "PEP",
+      "significado": "Punto de aplicación de política: quien hace cumplir la decisión (WAF, APIM, bucket, roles).",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "pep",
+      "formal": "Punto de aplicación de política: hace cumplir la decisión.",
+      "como": "un evento: en la boletería deciden si tienes entrada (PDP) y el guardia de la puerta la hace cumplir (PEP)."
+    },
+    {
+      "termino": "Phishing",
+      "significado": "Engaño para robar credenciales con un sitio o mensaje falso.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "phishing",
+      "formal": "Engaño que usa un sitio o mensaje falso para robar credenciales.",
+      "enInforme": true
+    },
+    {
+      "termino": "Pilar",
+      "significado": "Cada uno de los cinco temas del marco de Azure: seguridad, confiabilidad, costos, operación y rendimiento.",
+      "bloques": [
+        2
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "pilar",
+      "como": "las asignaturas de una libreta de notas: se mira cada una por separado.",
+      "simbolo": "🏛️"
+    },
+    {
+      "termino": "PIM",
+      "significado": "*Privileged Identity Management*: función de Entra ID (Azure) que da un permiso alto por tiempo limitado, con motivo y aprobación.",
+      "bloques": [
+        2,
+        3,
+        5
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I5",
+        "I3"
+      ],
+      "id": "pim",
+      "formal": "Privileged Identity Management: entrega privilegios por tiempo limitado, con justificación y aprobación.",
+      "enInforme": true,
+      "como": "pedir prestada la llave maestra: te la pasan 2 horas y se devuelve sola.",
+      "simbolo": "🔑"
+    },
+    {
+      "termino": "Pipeline",
+      "significado": "Cadena automática que toma el código y lo instala (despliega) en los servidores.",
+      "bloques": [
+        1,
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [
+        "Canalización de despliegue"
+      ],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "pipeline",
+      "formal": "Secuencia automática de pasos que lleva el código hasta el ambiente donde se ejecuta.",
+      "enInforme": true,
+      "como": "una línea de montaje: entra el código y sale instalado.",
+      "simbolo": "⚙️"
+    },
+    {
+      "termino": "PKI",
+      "significado": "Infraestructura que emite y administra certificados digitales.",
+      "categoria": "identidad",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "pki"
+    },
+    {
+      "termino": "Política de confianza",
+      "significado": "Regla del rol en AWS que dice quién puede asumirlo: exige emisor, audiencia y sujeto exactos.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "politica-de-confianza",
+      "como": "una lista de invitados con nombre y apellido, no «cualquiera de la familia».",
+      "simbolo": "📋"
+    },
+    {
+      "termino": "Políticas heredadas",
+      "significado": "Reglas puestas arriba en la jerarquía que se aplican solas a todo lo que está debajo.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "politicas-heredadas"
+    },
+    {
+      "termino": "Preproducción y laboratorio",
+      "significado": "Ambientes de prueba, separados de producción, que es donde operan los pagos reales.",
+      "bloques": [
+        1,
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [
+        "Preproducción"
+      ],
+      "esencialDe": [],
+      "id": "preproduccion-y-laboratorio"
+    },
+    {
+      "termino": "Privilegio permanente",
+      "significado": "Permiso alto que se tiene siempre, se use o no. Es lo que se elimina.",
+      "bloques": [
+        1,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "privilegio-permanente"
+    },
+    {
+      "termino": "Propietario (Owner)",
+      "significado": "El rol más alto de Azure: puede hacer todo, incluso dar permisos a otros.",
+      "bloques": [
+        1,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [
+        "Propietario",
+        "Owner"
+      ],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "propietario-owner",
+      "formal": "Rol de Azure con control total sobre un recurso, incluida la asignación de permisos a otros.",
+      "enInforme": true,
+      "como": "tener la llave maestra del edificio para siempre.",
+      "simbolo": "👑"
+    },
+    {
+      "termino": "Punto de enlace (endpoint)",
+      "significado": "Dirección de un servicio a la que se conecta un programa.",
+      "categoria": "red",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [
+        "Endpoint",
+        "Punto de enlace"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "punto-de-enlace-endpoint"
+    },
+    {
+      "termino": "Punto de enlace privado",
+      "significado": "Conexión a un servicio por una red privada, sin pasar por internet.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "punto-de-enlace-privado",
+      "formal": "Conexión a un servicio de la nube por una red privada, sin pasar por internet.",
+      "enInforme": true,
+      "como": "una puerta interior entre dos oficinas: no hace falta salir a la calle.",
+      "simbolo": "🔌"
+    },
+    {
+      "termino": "RAN",
+      "significado": "Recopilación Actualizada de Normas de la CMF. El informe cita sus capítulos 20-7, 20-8 y 20-10.",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "ran"
+    },
+    {
+      "termino": "RBAC",
+      "significado": "Control de acceso basado en roles: el permiso se da a un rol y el rol a la identidad.",
+      "categoria": "identidad",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "rbac"
+    },
+    {
+      "termino": "Recertificación",
+      "significado": "Revisión periódica para confirmar que cada persona sigue necesitando su acceso.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "recertificacion",
+      "formal": "Revisión periódica en la que se confirma o se retira el acceso de cada identidad.",
+      "enInforme": true
+    },
+    {
+      "termino": "Red virtual (VNet, VPC)",
+      "significado": "Red privada dentro de la nube: VNet en Azure y VPC en AWS.",
+      "categoria": "red",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [
+        "VNet",
+        "VPC",
+        "Red virtual"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "red-virtual-vnet-vpc"
+    },
+    {
+      "termino": "Registros (logs)",
+      "significado": "Anotaciones automáticas de lo que ocurre: quién entró, qué hizo y cuándo.",
+      "bloques": [
+        1,
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [
+        "Registros",
+        "Logs"
+      ],
+      "esencialDe": [
+        "G"
+      ],
+      "id": "registros-logs",
+      "como": "el libro de novedades de un conserje.",
+      "simbolo": "📒"
+    },
+    {
+      "termino": "Remediación",
+      "significado": "Plan para corregir cada hallazgo, con responsable, plazo y criterio de cierre.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "remediacion",
+      "como": "la lista de arreglos de una casa: quién, cuándo y cómo se sabe que quedó bien.",
+      "simbolo": "🛠️"
+    },
+    {
+      "termino": "Responsabilidad compartida",
+      "significado": "El proveedor protege la infraestructura; el cliente, sus identidades, permisos y datos.",
+      "bloques": [
+        1
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "responsabilidad-compartida",
+      "como": "arrendar un departamento: el edificio pone el conserje, pero tú cierras tu puerta.",
+      "simbolo": "🤝"
+    },
+    {
+      "termino": "Retención",
+      "significado": "Cuánto tiempo se guardan los registros: 90 días consultables y 400 en total.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "retencion",
+      "como": "guardar las boletas: unas a mano y el resto archivado.",
+      "simbolo": "🗓️"
+    },
+    {
+      "termino": "Riesgo = probabilidad × impacto",
+      "significado": "Fórmula del informe, en escala de 1 a 3. Es un juicio, no una estadística.",
+      "bloques": [
+        1
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [
+        "Riesgo"
+      ],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "riesgo-probabilidad-impacto",
+      "como": "decidir qué arreglar primero en una casa: lo que más probablemente falle y más daño haría."
+    },
+    {
+      "termino": "Rol",
+      "significado": "Conjunto de permisos que se asigna a una persona o a un programa.",
+      "bloques": [
+        2,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "rol"
+    },
+    {
+      "termino": "RS256",
+      "significado": "Algoritmo de firma de los tokens: RSA con SHA-256. El emisor firma con su clave privada y quien recibe el token verifica con la clave pública.",
+      "categoria": "federacion",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "rs256"
+    },
+    {
+      "termino": "S3",
+      "significado": "Servicio de AWS para guardar archivos.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "s3"
+    },
+    {
+      "termino": "SDL",
+      "significado": "Ciclo de desarrollo seguro (Security Development Lifecycle): prácticas de seguridad en cada etapa del desarrollo.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sdl"
+    },
+    {
+      "termino": "SE:01 a SE:12",
+      "significado": "Los doce ítems de la lista de verificación del pilar Seguridad de Azure Well-Architected Framework.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "se-01-a-se-12"
+    },
+    {
+      "termino": "SE:06",
+      "significado": "Ítem 6 de la lista de verificación de seguridad de Azure (red y segmentación); respalda quitar los accesos públicos.",
+      "bloques": [
+        2
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "se-06",
+      "como": "el punto 6 de una pauta de revisión.",
+      "simbolo": "✅"
+    },
+    {
+      "termino": "Sellar",
+      "significado": "Guardar la huella de cada hora en el archivo inmutable, para comparar después.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "sellar",
+      "como": "el sello de un frasco: si alguien lo abrió, se nota. En AWS se comprueba con validate-logs."
+    },
+    {
+      "termino": "Semilla",
+      "significado": "Valor fijo que permite repetir exactamente la misma muestra al azar.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I4"
+      ],
+      "id": "semilla",
+      "como": "sacar los mismos números de una tómbola cada vez que se repite el sorteo.",
+      "simbolo": "🎯"
+    },
+    {
+      "termino": "Separación de funciones",
+      "significado": "Que una sola persona no pueda pedir y aprobar, ni operar y borrar sus huellas.",
+      "bloques": [
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "separacion-de-funciones",
+      "como": "un cheque con dos firmas: nadie se paga a sí mismo.",
+      "simbolo": "⚖️"
+    },
+    {
+      "termino": "Service Bus",
+      "significado": "Servicio de mensajería de Azure: los programas se dejan mensajes en una cola en vez de llamarse directamente. AndesPay lo usa para la conciliación.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "service-bus"
+    },
+    {
+      "termino": "SIEM",
+      "significado": "Sistema que reúne y correlaciona registros de seguridad para detectar incidentes.",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "siem"
+    },
+    {
+      "termino": "Sin comodines",
+      "significado": "La regla nombra una identidad exacta, no un patrón como «cualquiera que empiece con…».",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "sin-comodines"
+    },
+    {
+      "termino": "Sin servidor (serverless)",
+      "significado": "Servicio que ejecuta código sin que la empresa administre servidores (por ejemplo, Lambda).",
+      "categoria": "nubes",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [
+        "Serverless",
+        "Sin servidor"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sin-servidor-serverless"
+    },
+    {
+      "termino": "SKU",
+      "significado": "Nivel o variante comercial de un servicio, que define sus características y su precio.",
+      "categoria": "nubes",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sku"
+    },
+    {
+      "termino": "SNS",
+      "significado": "Simple Notification Service: servicio de avisos de AWS. Checkov sugiere usarlo con CloudTrail; el diseño lo omite con una justificación escrita.",
+      "categoria": "nubes",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sns"
+    },
+    {
+      "termino": "SP 800-207",
+      "significado": "Publicación de NIST que define la arquitectura de confianza cero (Zero Trust).",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sp-800-207"
+    },
+    {
+      "termino": "SP 800-53",
+      "significado": "Publicación de NIST con el catálogo de controles de seguridad (AC, IA, AU, SC y otras familias). El informe usa la revisión 5.",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [
+        "SP 800-53 Rev. 5"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sp-800-53"
+    },
+    {
+      "termino": "SP 800-53A",
+      "significado": "Guía de NIST para evaluar controles con tres métodos: examinar, entrevistar y probar.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "sp-800-53a",
+      "como": "revisar un auto: mirar los papeles, preguntar al dueño y probar los frenos.",
+      "simbolo": "📘"
+    },
+    {
+      "termino": "SP 800-63B",
+      "significado": "Publicación de NIST sobre autenticación; define los niveles AAL1 a AAL3. El informe usa la versión 63B-4.",
+      "categoria": "marcos",
+      "origen": "nuevo",
+      "alias": [
+        "SP 800-63B-4"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sp-800-63b"
+    },
+    {
+      "termino": "SQL",
+      "significado": "Lenguaje para consultar bases de datos. Las pruebas de auditoría son consultas SQL.",
+      "categoria": "auditoria",
+      "origen": "nuevo",
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "sql"
+    },
+    {
+      "termino": "STRIDE",
+      "significado": "Técnica de Microsoft para pensar amenazas en seis tipos: suplantación, manipulación, repudio, divulgación, denegación de servicio y elevación de privilegios.",
+      "bloques": [
+        1
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "stride",
+      "formal": "Modelo de Microsoft que clasifica las amenazas en seis categorías: suplantación, manipulación, repudio, divulgación, denegación de servicio y elevación de privilegios.",
+      "enInforme": true,
+      "como": "una lista de chequeo: se recorre cada componente preguntando qué podría salir mal.",
+      "simbolo": "🧭"
+    },
+    {
+      "termino": "STS",
+      "significado": "*Security Token Service* de AWS: revisa el token y entrega credenciales temporales.",
+      "bloques": [
+        2,
+        3,
+        5
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I3"
+      ],
+      "id": "sts",
+      "formal": "Servicio de AWS que entrega credenciales temporales a quien presenta un token válido de un proveedor de identidad registrado.",
+      "enInforme": true,
+      "como": "la ventanilla que cambia tu pase por una pulsera válida por 15 minutos.",
+      "simbolo": "🛂"
+    },
+    {
+      "termino": "Sujeto",
+      "significado": "A quién identifica el token: la identidad exacta del trabajador.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "sujeto",
+      "como": "un cheque: quién lo firma, a nombre de quién y dónde se cobra.",
+      "simbolo": "🔎"
+    },
+    {
+      "termino": "Suscripción / cuenta",
+      "significado": "Unidad en que Azure (suscripción) y AWS (cuenta) agrupan y cobran los recursos.",
+      "bloques": [
+        2,
+        4
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [
+        "Suscripción"
+      ],
+      "esencialDe": [],
+      "id": "suscripcion-cuenta"
+    },
+    {
+      "termino": "svc_deploy",
+      "significado": "Cuenta compartida de AndesPay para desplegar; todo Operaciones conoce su contraseña.",
+      "bloques": [
+        1,
+        3
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I1"
+      ],
+      "id": "svc-deploy",
+      "como": "una sola tarjeta de acceso que usa todo el equipo: no se sabe quién entró.",
+      "simbolo": "👥"
+    },
+    {
+      "termino": "Techo",
+      "significado": "El 93 % es lo máximo esperable: quien sembró los casos escribió las pruebas.",
+      "bloques": [
+        5
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I5"
+      ],
+      "id": "techo",
+      "como": "corregir tu propia prueba: la nota real no será más alta que esa.",
+      "simbolo": "📏"
+    },
+    {
+      "termino": "Terraform",
+      "significado": "Herramienta que describe la infraestructura en archivos de texto (código) y la crea a partir de ellos.",
+      "bloques": [
+        3
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "terraform",
+      "enInforme": true,
+      "como": "el plano de una casa: se revisa antes de construir y se puede repetir igual.",
+      "simbolo": "📐"
+    },
+    {
+      "termino": "Ticket",
+      "significado": "Número de solicitud que justifica un acceso o un cambio.",
+      "bloques": [
+        3,
+        4
+      ],
+      "categoria": "identidad",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "ticket"
+    },
+    {
+      "termino": "TLS",
+      "significado": "Protocolo que cifra la comunicación entre dos sistemas.",
+      "categoria": "red",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "tls"
+    },
+    {
+      "termino": "Token de tarjeta",
+      "significado": "Código que reemplaza al número real de la tarjeta, para no guardar ese número.",
+      "bloques": [
+        1,
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "G",
+        "I1"
+      ],
+      "id": "token-de-tarjeta",
+      "como": "la ficha del guardarropa: sirve para retirar el abrigo, pero no es el abrigo.",
+      "simbolo": "🎟️"
+    },
+    {
+      "termino": "Token (JWT)",
+      "significado": "Comprobante firmado que emite Entra ID y dice quién es el portador y para qué sirve.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [
+        "Token",
+        "JWT",
+        "Token JWT"
+      ],
+      "esencialDe": [
+        "I3"
+      ],
+      "id": "token-jwt",
+      "formal": "Comprobante firmado que emite un proveedor de identidad y que indica quién es su portador y para qué sirve.",
+      "enInforme": true,
+      "como": "un pase con timbre: dice quién eres y para qué sirve.",
+      "simbolo": "🪪"
+    },
+    {
+      "termino": "Token versión 1",
+      "significado": "Formato de token que se fija para que AWS lea bien la audiencia.",
+      "bloques": [
+        3
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "token-version-1"
+    },
+    {
+      "termino": "TOTP",
+      "significado": "Código de un solo uso que cambia cada cierto tiempo, generado por una aplicación.",
+      "categoria": "identidad",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "totp"
+    },
+    {
+      "termino": "Trabajador de conciliación",
+      "significado": "El programa de Azure que intercambia archivos con el bucket de AWS.",
+      "bloques": [
+        3,
+        5
+      ],
+      "categoria": "federacion",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "trabajador-de-conciliacion"
+    },
+    {
+      "termino": "Trade-off (compromiso)",
+      "significado": "Lo que se pierde en un pilar al ganar en otro; por ejemplo, más seguridad cuesta USD 220 al mes.",
+      "bloques": [
+        2
+      ],
+      "categoria": "marcos",
+      "origen": "banco",
+      "alias": [
+        "Trade-off"
+      ],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "trade-off-compromiso",
+      "como": "poner una reja: más seguridad, pero cuesta plata y hay una llave más que cuidar.",
+      "simbolo": "⚖️"
+    },
+    {
+      "termino": "validate-logs",
+      "significado": "Comando de AWS que comprueba que los registros de CloudTrail no fueron alterados.",
+      "bloques": [
+        4
+      ],
+      "categoria": "auditoria",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [],
+      "id": "validate-logs"
+    },
+    {
+      "termino": "VPN",
+      "significado": "Túnel cifrado entre dos redes. Aquí une Azure con AWS, con dos túneles por si uno falla.",
+      "bloques": [
+        2,
+        5
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "vpn",
+      "formal": "Conexión cifrada entre dos redes a través de internet.",
+      "enInforme": true,
+      "como": "un túnel privado entre dos edificios, con un segundo túnel de repuesto.",
+      "simbolo": "🚇"
+    },
+    {
+      "termino": "WAF",
+      "significado": "*Web Application Firewall*: filtro que bloquea ataques web antes de que lleguen a la aplicación.",
+      "bloques": [
+        2
+      ],
+      "categoria": "nubes",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "waf",
+      "formal": "Cortafuegos de aplicaciones web: filtra las solicitudes maliciosas antes de que lleguen a la aplicación.",
+      "enInforme": true,
+      "como": "la recepción con un guardia que revisa a todos antes de dejarlos pasar.",
+      "simbolo": "💂"
+    },
+    {
+      "termino": "WORM",
+      "significado": "Almacenamiento que se escribe una vez y no se puede modificar (write once, read many).",
+      "categoria": "auditoria",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "worm"
+    },
+    {
+      "termino": "Zero Trust (confianza cero)",
+      "significado": "Enfoque que no confía en ninguna solicitud por su origen: cada acceso se verifica.",
+      "categoria": "marcos",
+      "origen": "informe",
+      "enInforme": true,
+      "alias": [
+        "Zero Trust",
+        "Confianza cero"
+      ],
+      "bloques": [],
+      "esencialDe": [],
+      "id": "zero-trust-confianza-cero"
+    },
+    {
+      "termino": "Zona de confianza",
+      "significado": "Parte de la arquitectura con el mismo nivel de protección; pasar de una a otra exige un control.",
+      "bloques": [
+        2
+      ],
+      "categoria": "red",
+      "origen": "banco",
+      "alias": [],
+      "esencialDe": [
+        "I2"
+      ],
+      "id": "zona-de-confianza",
+      "como": "las áreas de un aeropuerto: para pasar de una a otra hay un control.",
+      "simbolo": "🧱"
+    }
+  ],
+  "nist": [
+    {
+      "codigo": "AC-2",
+      "nombre": "Account Management",
+      "exige": "Gestión de cuentas: crear, revisar y dar de baja las cuentas.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-2(6)",
+      "nombre": "Dynamic Privilege Management",
+      "exige": "Gestión dinámica de privilegios: el permiso se entrega y se retira según la necesidad.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-2(12)",
+      "nombre": "Account Monitoring for Atypical Usage",
+      "exige": "Monitoreo de uso atípico de cuentas; sustenta la alerta de las cuentas de emergencia.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-3",
+      "nombre": "Access Enforcement",
+      "exige": "Aplicación del acceso: el sistema hace cumplir lo autorizado.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-4",
+      "nombre": "Information Flow Enforcement",
+      "exige": "Control del flujo de información entre zonas.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-5",
+      "nombre": "Separation of Duties",
+      "exige": "Separación de funciones.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-6",
+      "nombre": "Least Privilege",
+      "exige": "Mínimo privilegio.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-6(5)",
+      "nombre": "Privileged Accounts",
+      "exige": "Cuentas con privilegios: limitarlas a quienes las necesitan.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-6(7)",
+      "nombre": "Review of User Privileges",
+      "exige": "Revisión periódica de privilegios.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-6(9)",
+      "nombre": "Log Use of Privileged Functions",
+      "exige": "Registro del uso de funciones privilegiadas.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AC-17",
+      "nombre": "Remote Access",
+      "exige": "Acceso remoto.",
+      "familia": "Control de acceso"
+    },
+    {
+      "codigo": "AU-2",
+      "nombre": "Event Logging",
+      "exige": "Eventos registrables: decidir qué se registra.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-3",
+      "nombre": "Content of Audit Records",
+      "exige": "Contenido de los registros: quién, qué, cuándo y dónde.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-5",
+      "nombre": "Response to Audit Logging Process Failures",
+      "exige": "Respuesta a fallas del registro.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-6",
+      "nombre": "Audit Record Review, Analysis, and Reporting",
+      "exige": "Revisión, análisis y reporte de registros.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-9",
+      "nombre": "Protection of Audit Information",
+      "exige": "Protección de la información de auditoría: que los registros no se alteren.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-9(2)",
+      "nombre": "Store on Separate Physical Systems or Components",
+      "exige": "Almacenamiento de los registros en un sistema físicamente distinto.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-9(3)",
+      "nombre": "Cryptographic Protection",
+      "exige": "Protección criptográfica de los registros (huellas y firmas).",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-10",
+      "nombre": "Non-repudiation",
+      "exige": "No repudio: cada acción queda atribuida a una identidad.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-11",
+      "nombre": "Audit Record Retention",
+      "exige": "Retención de los registros.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "AU-12",
+      "nombre": "Audit Record Generation",
+      "exige": "Generación de registros.",
+      "familia": "Auditoría y rendición de cuentas"
+    },
+    {
+      "codigo": "CM-2",
+      "nombre": "Baseline Configuration",
+      "exige": "Configuración de línea base.",
+      "familia": "Gestión de la configuración"
+    },
+    {
+      "codigo": "CM-7",
+      "nombre": "Least Functionality",
+      "exige": "Funcionalidad mínima: solo lo necesario queda habilitado.",
+      "familia": "Gestión de la configuración"
+    },
+    {
+      "codigo": "CP-9",
+      "nombre": "System Backup",
+      "exige": "Respaldo del sistema. El informe declara que no lo evaluó.",
+      "familia": "Planes de contingencia"
+    },
+    {
+      "codigo": "IA-2",
+      "nombre": "Identification and Authentication (Organizational Users)",
+      "exige": "Identificación única de cada usuario.",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IA-2(1)",
+      "nombre": "Multi-factor Authentication to Privileged Accounts",
+      "exige": "Multifactor en cuentas con privilegios.",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IA-2(2)",
+      "nombre": "Multi-factor Authentication to Non-privileged Accounts",
+      "exige": "Multifactor en cuentas sin privilegios.",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IA-5",
+      "nombre": "Authenticator Management",
+      "exige": "Gestión de autenticadores: claves, contraseñas y llaves, y su rotación.",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IA-5(1)",
+      "nombre": "Password-based Authentication",
+      "exige": "Autenticación basada en contraseña.",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IA-9",
+      "nombre": "Service Identification and Authentication",
+      "exige": "Identificación y autenticación de servicios (programas, no personas).",
+      "familia": "Identificación y autenticación"
+    },
+    {
+      "codigo": "IR-4",
+      "nombre": "Incident Handling",
+      "exige": "Manejo de incidentes.",
+      "familia": "Respuesta a incidentes"
+    },
+    {
+      "codigo": "IR-5",
+      "nombre": "Incident Monitoring",
+      "exige": "Seguimiento de incidentes.",
+      "familia": "Respuesta a incidentes"
+    },
+    {
+      "codigo": "PT-2",
+      "nombre": "Authority to Process Personally Identifiable Information",
+      "exige": "Autoridad para tratar datos personales.",
+      "familia": "Tratamiento de datos personales"
+    },
+    {
+      "codigo": "SC-7",
+      "nombre": "Boundary Protection",
+      "exige": "Protección de límites: controlar lo que cruza el borde de la red.",
+      "familia": "Protección de sistemas y comunicaciones"
+    },
+    {
+      "codigo": "SC-8",
+      "nombre": "Transmission Confidentiality and Integrity",
+      "exige": "Confidencialidad e integridad en tránsito. El informe declara que no lo evaluó.",
+      "familia": "Protección de sistemas y comunicaciones"
+    },
+    {
+      "codigo": "SC-28",
+      "nombre": "Protection of Information at Rest",
+      "exige": "Protección de la información en reposo (cifrado).",
+      "familia": "Protección de sistemas y comunicaciones"
+    },
+    {
+      "codigo": "SI-4",
+      "nombre": "System Monitoring",
+      "exige": "Monitoreo del sistema.",
+      "familia": "Integridad del sistema y de la información"
+    }
+  ],
+  "se": [
+    {
+      "codigo": "SE:01",
+      "tema": "Línea base de seguridad"
+    },
+    {
+      "codigo": "SE:02",
+      "tema": "Desarrollo seguro"
+    },
+    {
+      "codigo": "SE:03",
+      "tema": "Clasificación de datos"
+    },
+    {
+      "codigo": "SE:04",
+      "tema": "Segmentación"
+    },
+    {
+      "codigo": "SE:05",
+      "tema": "Identidad y acceso"
+    },
+    {
+      "codigo": "SE:06",
+      "tema": "Red"
+    },
+    {
+      "codigo": "SE:07",
+      "tema": "Cifrado"
+    },
+    {
+      "codigo": "SE:08",
+      "tema": "Endurecimiento"
+    },
+    {
+      "codigo": "SE:09",
+      "tema": "Secretos"
+    },
+    {
+      "codigo": "SE:10",
+      "tema": "Monitoreo y detección"
+    },
+    {
+      "codigo": "SE:11",
+      "tema": "Pruebas de seguridad"
+    },
+    {
+      "codigo": "SE:12",
+      "tema": "Respuesta a incidentes"
+    }
+  ]
+}

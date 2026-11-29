@@ -1,0 +1,48 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import { VIDEOS } from '../../data/andespay/videos.js';
+
+const grupos = [...new Set(VIDEOS.map((v) => v.grupo))];
+---
+
+<AndespayLayout title="Videos">
+  <h1>Videos</h1>
+  <p class="ap-lead">Todos los videos están en YouTube; cada tarjeta abre el suyo en una pestaña nueva.</p>
+
+  {
+    grupos.map((g) => (
+      <>
+        <h2>{g}</h2>
+        <ul class="ap-videos">
+          {VIDEOS.filter((v) => v.grupo === g).map((v) => (
+            <li>
+              {v.url ? (
+                <a href={v.url} target="_blank" rel="noopener noreferrer">
+                  <span class="ap-play" aria-hidden="true">▶</span>
+                  <span>
+                    <b>{v.titulo}</b>
+                    <small>{v.detalle}</small>
+                  </span>
+                  <span class="ap-dur">{v.duracion}</span>
+                </a>
+              ) : (
+                <a aria-disabled="true">
+                  <span class="ap-play" aria-hidden="true">…</span>
+                  <span>
+                    <b>{v.titulo}</b>
+                    <small>Pendiente de publicar</small>
+                  </span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+
+  <div class="ap-nota">
+    Los términos de cada glosario en video también están por escrito en el <a href="/andespay/glosario/">glosario</a>,
+    marcados como esenciales de cada integrante.
+  </div>
+</AndespayLayout>

@@ -1,0 +1,133 @@
+Prueba de validación de las políticas en código · Caso 1, AndesPay
+Fecha: 28-11-2026 19:21
+Terraform v1.17.2
+
+=== Capa 1 · Validación de esquema contra los proveedores oficiales
+
+== Módulo aws (4 archivos, 569 líneas)
++ provider registry.terraform.io/hashicorp/aws v6.74.0
+$ terraform fmt -check
+Formato correcto.
+$ terraform validate
+Success! The configuration is valid.
+
+
+== Módulo azure (5 archivos, 541 líneas)
++ provider registry.terraform.io/hashicorp/azurerm v4.81.0
+$ terraform fmt -check
+Formato correcto.
+$ terraform validate
+Success! The configuration is valid.
+
+
+== Módulo entra (5 archivos, 348 líneas)
++ provider registry.terraform.io/hashicorp/azuread v3.10.0
+$ terraform fmt -check
+Formato correcto.
+$ terraform validate
+Success! The configuration is valid.
+
+
+== Módulo antes (1 archivos, 114 líneas)
++ provider registry.terraform.io/hashicorp/aws v6.74.0
++ provider registry.terraform.io/hashicorp/azurerm v4.81.0
+$ terraform fmt -check
+Formato correcto.
+$ terraform validate
+Success! The configuration is valid.
+
+
+=== Capa 2 · Análisis estático de seguridad (Checkov 3.4.11)
+Esperado: el estado actual falla controles; el diseño no falla ninguno.
+Las excepciones del diseño están justificadas en el código (#checkov:skip).
+
+Módulo   Aprobados  Fallidos  Omitidos
+antes            21        40         0
+aws              74         0        10
+azure            20         0         6
+(entra: Checkov no tiene controles para el proveedor azuread; se cubre con la capa 1.)
+
+Controles que falla el estado actual y que corresponden a hallazgos del caso:
+  CKV2_AWS_10  aws_cloudtrail.plataforma  Ensure CloudTrail trails are integrated with CloudWatch Logs
+  CKV2_AWS_61  aws_s3_bucket.conciliacion  Ensure that an S3 bucket has a lifecycle configuration
+  CKV2_AWS_62  aws_s3_bucket.conciliacion  Ensure S3 buckets should have event notifications enabled
+  CKV2_AWS_6  aws_s3_bucket.conciliacion  Ensure that S3 bucket has a Public Access block
+  CKV2_AZURE_1  azurerm_storage_account.datos  Ensure storage for critical data are encrypted with Customer Managed Key
+  CKV2_AZURE_27  azurerm_mssql_server.transacciones  Ensure Azure AD authentication is enabled for Azure SQL (MSSQL)
+  CKV2_AZURE_2  azurerm_mssql_server.transacciones  Ensure that Vulnerability Assessment (VA) is enabled on a SQL server by setting a Storage Account
+  CKV2_AZURE_32  azurerm_key_vault.secretos  Ensure private endpoint is configured to key vault
+  CKV2_AZURE_33  azurerm_storage_account.datos  Ensure storage account is configured with private endpoint
+  CKV2_AZURE_38  azurerm_storage_account.datos  Ensure soft-delete is enabled on Azure storage account
+  CKV2_AZURE_40  azurerm_storage_account.datos  Ensure storage account is not configured with Shared Key authorization
+  CKV2_AZURE_41  azurerm_storage_account.datos  Ensure storage account is configured with SAS expiration policy
+  CKV2_AZURE_45  azurerm_mssql_server.transacciones  Ensure Microsoft SQL server is configured with private endpoint
+  CKV2_AZURE_47  azurerm_storage_account.datos  Ensure storage account is configured without blob anonymous access
+  CKV_AWS_144  aws_s3_bucket.conciliacion  Ensure that S3 bucket has cross-region replication enabled
+  CKV_AWS_145  aws_s3_bucket.conciliacion  Ensure that S3 buckets are encrypted with KMS by default
+  CKV_AWS_18  aws_s3_bucket.conciliacion  Ensure the S3 bucket has access logging enabled
+  CKV_AWS_21  aws_s3_bucket.conciliacion  Ensure all data stored in the S3 bucket have versioning enabled
+  CKV_AWS_252  aws_cloudtrail.plataforma  Ensure CloudTrail defines an SNS Topic
+  CKV_AWS_273  aws_iam_user.integracion_azure  Ensure access is controlled through SSO and not AWS IAM defined users
+  CKV_AWS_288  aws_iam_user_policy.integracion_azure  Ensure IAM policies does not allow data exfiltration
+  CKV_AWS_289  aws_iam_user_policy.integracion_azure  Ensure IAM policies does not allow permissions management / resource exposure without constraints
+  CKV_AWS_290  aws_iam_user_policy.integracion_azure  Ensure IAM policies does not allow write access without constraints
+  CKV_AWS_355  aws_iam_user_policy.integracion_azure  Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions
+  CKV_AWS_35  aws_cloudtrail.plataforma  Ensure CloudTrail logs are encrypted at rest using KMS CMKs
+  CKV_AWS_36  aws_cloudtrail.plataforma  Ensure CloudTrail log file validation is enabled
+  CKV_AWS_40  aws_iam_user_policy.integracion_azure  Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)
+  CKV_AWS_67  aws_cloudtrail.plataforma  Ensure CloudTrail is enabled in all Regions
+  CKV_AZURE_109  azurerm_key_vault.secretos  Ensure that key vault allows firewall rules settings
+  CKV_AZURE_110  azurerm_key_vault.secretos  Ensure that key vault enables purge protection
+  CKV_AZURE_113  azurerm_mssql_server.transacciones  Ensure that SQL server disables public network access
+  CKV_AZURE_189  azurerm_key_vault.secretos  Ensure that Azure Key Vault disables public network access
+  CKV_AZURE_190  azurerm_storage_account.datos  Ensure that Storage blobs restrict public access
+  CKV_AZURE_206  azurerm_storage_account.datos  Ensure that Storage Accounts use replication
+  CKV_AZURE_23  azurerm_mssql_server.transacciones  Ensure that 'Auditing' is set to 'On' for SQL servers
+  CKV_AZURE_24  azurerm_mssql_server.transacciones  Ensure that 'Auditing' Retention is 'greater than 90 days' for SQL servers
+  CKV_AZURE_33  azurerm_storage_account.datos  Ensure Storage logging is enabled for Queue service for read, write and delete requests
+  CKV_AZURE_42  azurerm_key_vault.secretos  Ensure the key vault is recoverable
+  CKV_AZURE_44  azurerm_storage_account.datos  Ensure Storage Account is using the latest version of TLS encryption
+  CKV_AZURE_59  azurerm_storage_account.datos  Ensure that Storage accounts disallow public access
+
+Excepciones justificadas del diseño:
+  CKV2_AWS_10:La consulta y las alertas se hacen en Log Analytics (recolector dedicado, E3.5), no en CloudWatch.
+  CKV2_AWS_61:Ciclo de vida pendiente de la política de retención del contrato con el banco (no informada en el caso).
+  CKV2_AWS_61:No se aplica ciclo de vida que borre antes de 400 días; Object Lock fija la retención.
+  CKV2_AWS_62:Las notificaciones de eventos no son un control de seguridad aquí; la detección va por CloudTrail.
+  CKV2_AWS_62:Las notificaciones no son el mecanismo de detección; la integridad se verifica con validate-logs.
+  CKV2_AZURE_21:Las lecturas del archivo se registran con la configuración de diagnóstico de abajo (StorageRead).
+  CKV2_AZURE_21:Las lecturas se registran con la configuración de diagnóstico «lecturas-del-archivo» (StorageRead), que Checkov no reconoce.
+  CKV2_AZURE_32:Ver CKV_AZURE_189.
+  CKV_AWS_144:Object Lock en modo cumplimiento ya impide borrar; la replicación entre regiones queda fuera de alcance por costo.
+  CKV_AWS_144:Replicación entre regiones fuera de alcance: el banco conserva el original de cada archivo (costo, SE:12).
+  CKV_AWS_18:El registro de accesos lo cubren los eventos de datos de CloudTrail (03_auditoria.tf), con integridad validada.
+  CKV_AWS_18:Es el destino final de la evidencia; registrar sus accesos en sí mismo crearía un ciclo. Lo cubre CloudTrail de la cuenta de auditoría.
+  CKV_AWS_252:Sin tema SNS: la entrega de cada archivo no es un evento que revisar; las alertas salen de Log Analytics.
+  CKV_AZURE_109:Ver CKV_AZURE_189.
+  CKV_AZURE_189:El acceso al almacén se restringe con RBAC y el punto de enlace privado de la red de auditoría (variable subred_auditoria).
+  CKV_AZURE_33:La cuenta no usa colas.
+  CKV_AZURE_40:La clave se rota con una política de rotación de Key Vault (anual), no con una fecha de vencimiento fija.
+
+=== Capa 3 · Prueba de la federación Azure → AWS
+Prueba de la federación Azure → AWS (simulación de la validación de AWS STS)
+Fecha: 28-11-2026 19:21 · PyJWT 2.15.1
+Política evaluada: ../aws/politica-confianza.json.tftpl (1 regla)
+Condiciones: {"StringEquals": {"sts.windows.net/a1b2c3d4-0000-4000-8000-0000000a0d01/:aud": "api://andespay-aws-conciliacion", "sts.windows.net/a1b2c3d4-0000-4000-8000-0000000a0d01/:sub": "5c0f1a2b-0000-4000-8000-00000000c011"}}
+
+Caso Esperado   Observado  Conforme  Motivo / escenario
+C1   permite    permite    sí        Trabajador de conciliación, token v1 para la audiencia de AWS
+                                     → credenciales temporales por 900 s
+C2   deniega    deniega    sí        Otra identidad administrada (API de autorización) con la misma audiencia
+                                     → AccessDenied: condición sub no se cumple ('7a9b0c1d-0000-4000-8000-0000000a0a01')
+C3   deniega    deniega    sí        Token de otra carga para Microsoft Graph, reutilizado contra AWS
+                                     → InvalidIdentityToken: audiencia no registrada (https://graph.microsoft.com)
+C4   deniega    deniega    sí        Token emitido por otro inquilino de Entra ID
+                                     → InvalidIdentityToken: emisor no registrado (https://sts.windows.net/ffffffff-0000-4000-8000-000000000bad/)
+C5   deniega    deniega    sí        Token del trabajador ya vencido (robado de un registro antiguo)
+                                     → ExpiredTokenException: token vencido
+C6   deniega    deniega    sí        Repositorio de pipelines filtrado: el atacante fabrica un token con su clave
+                                     → InvalidIdentityToken: la firma no corresponde a las claves del emisor
+C7   deniega    deniega    sí        Token versión 2 con «azp» (por eso la aplicación fija la versión 1)
+                                     → InvalidIdentityToken: audiencia no registrada (c11e0000-0000-4000-8000-0000000c0001)
+
+Resultado: 7 de 7 casos conformes.

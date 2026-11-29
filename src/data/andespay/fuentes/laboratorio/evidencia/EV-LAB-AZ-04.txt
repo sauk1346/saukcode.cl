@@ -1,0 +1,11 @@
+Evidencia:  EV-LAB-AZ-04
+Fecha:      28-11-2026 16:58:04 -03
+Entorno:    Azure, suscripción Azure for Students, región chilecentral, Azure CLI 2.93.0
+Objetivo:   Entregable del caso: identidad administrada del lado primario con privilegio mínimo
+Esperado:   Una sola asignación: Key Vault Crypto Service Encryption User sobre el almacén de claves
+Comando:    az role assignment list --assignee 99830d04-ef33-4fef-975f-66c6790b9351 --all --query [].{rol:roleDefinitionName, alcance:scope} -o table
+Código de salida: 0
+--- Salida observada ---
+Rol                                       Alcance
+----------------------------------------  ------------------------------------------------------------------------------------------------------------------------------------------------
+Key Vault Crypto Service Encryption User  /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.KeyVault/vaults/kv-andespay-rzb0d

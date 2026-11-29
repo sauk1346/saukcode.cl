@@ -1,0 +1,11 @@
+Papel de trabajo P-09_uso_de_emergencia
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  3a3e45c5423f384354cd20cd98c1c7dbf0d9aa00ed5261a862e3f37e2162cb75
+SHA-256 del resultado:   78b7ad9ecbfec4f584dfa1e9efbf0f358b52b98f87bb1f72e5fb63bd4b0a992a
+
+┌─────────┬─────────────────────┬───────────────┬─────────────┬──────────┬──────────────────────┬──────────────────────┬──────────────┬───────────────────────────────────────────────────────────────────┬───────────┐
+│ cuenta  │  inicio_de_sesion   │      ip       │   metodo    │  alerta  │ minutos_hasta_alerta │ horas_hasta_revision │ revisado_por │                           clasificacion                           │ resultado │
+│ varchar │       varchar       │    varchar    │   varchar   │ varchar  │        double        │        double        │   varchar    │                              varchar                              │  varchar  │
+├─────────┼─────────────────────┼───────────────┼─────────────┼──────────┼──────────────────────┼──────────────────────┼──────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ EMERG-1 │ 14-06-2026 03:12:41 │ 198.51.100.23 │ llave FIDO2 │ 03:16:02 │                  3.4 │                  7.1 │ EMP-027      │ Emergencia real: acceso condicional bloqueó a los administradores │ cumple    │
+└─────────┴─────────────────────┴───────────────┴─────────────┴──────────┴──────────────────────┴──────────────────────┴──────────────┴───────────────────────────────────────────────────────────────────┴───────────┘

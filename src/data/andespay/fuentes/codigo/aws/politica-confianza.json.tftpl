@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SoloElTrabajadorDeConciliacionDeAzure",
+      "Effect": "Allow",
+      "Principal": { "Federated": "${proveedor_oidc_arn}" },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "${emisor_host}:aud": "${audiencia}",
+          "${emisor_host}:sub": "${sujeto}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Papel de trabajo P-06_cobertura_de_registros
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  78d20ad951d95beba8631dda49ea8429fa64cf72306b314d68769de2dcab12da
+SHA-256 del resultado:   ce7901f29e0aa7ec69058746008fd997bfc1e7d968c8ba7a42f24883e7ca0f67
+
+┌─────────────────────────────────┬────────────────┬────────────────┬────────────────┬───────────┐
+│             fuente              │ dias_con_datos │ dias_esperados │ dias_faltantes │ resultado │
+│             varchar             │     int64      │     int64      │     int64      │  varchar  │
+├─────────────────────────────────┼────────────────┼────────────────┼────────────────┼───────────┤
+│ AWS · CloudTrail administración │            365 │            365 │              0 │ cumple    │
+│ AWS · CloudTrail datos de S3    │            365 │            365 │              0 │ cumple    │
+│ Azure SQL · auditoría de datos  │            363 │            365 │              2 │ NO CUMPLE │
+│ Azure · registro de actividad   │            365 │            365 │              0 │ cumple    │
+│ Entra ID · auditoría y PIM      │            365 │            365 │              0 │ cumple    │
+│ Entra ID · inicios de sesión    │            365 │            365 │              0 │ cumple    │
+└─────────────────────────────────┴────────────────┴────────────────┴────────────────┴───────────┘
+┌────────────────────────────────┬───────────────┐
+│             fuente             │ dia_sin_datos │
+│            varchar             │    varchar    │
+├────────────────────────────────┼───────────────┤
+│ Azure SQL · auditoría de datos │ 14-03-2026    │
+│ Azure SQL · auditoría de datos │ 15-03-2026    │
+└────────────────────────────────┴───────────────┘

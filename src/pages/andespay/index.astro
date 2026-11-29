@@ -1,0 +1,86 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import { INTEGRANTES, BASE, glosario } from '../../lib/andespay.js';
+import { VIDEOS, videoGlosario } from '../../data/andespay/videos.js';
+
+const SECCIONES = [
+  ['instrucciones', 'Instrucciones', 'La guía del docente: el caso, las piezas exigidas, la pauta y la lista de admisibilidad.'],
+  ['informe', 'Informe', 'El PDF entregado (75 páginas), las siete piezas, los hallazgos y las dos figuras.'],
+  ['codigo', 'Código', 'Terraform de Azure (incluida su identidad, Entra ID) y AWS explicado bloque por bloque, para quien nunca lo ha visto.'],
+  ['auditoria', 'Auditoría', 'Las 14 consultas SQL: qué pregunta responde cada una, cómo lo hace y su resultado real.'],
+  ['laboratorio', 'Laboratorio', 'Lo que se desplegó de verdad en Azure, con sus evidencias y capturas.'],
+  ['defensa', 'Defensa', 'Reparto, guion por diapositiva, demostración en vivo y banco de preguntas.'],
+  ['glosario', 'Glosario', `${glosario.terminos.length} términos en simple, con buscador y filtro por bloque, más los controles NIST.`],
+  ['videos', 'Videos', `${VIDEOS.length} videos en YouTube: resumen, simulación de la defensa y un glosario por integrante.`],
+];
+const resumen = VIDEOS[0];
+---
+
+<AndespayLayout title="">
+  <div class="ap-eyebrow">Gestión de Seguridad de la Información · TI3V62 · Evaluación 2</div>
+  <h1>Caso 1 · AndesPay: seguridad multinube y auditoría de accesos</h1>
+  <p class="ap-lead">
+    Todo el material del grupo en un solo lugar: lo que pide la guía, el informe entregado, el código explicado, la
+    auditoría, la defensa y el glosario.
+  </p>
+
+  <div class="ap-nota">
+    <b>Defensa: 30-11-2026.</b> 15 minutos de exposición y 5 de preguntas; 3 minutos por integrante. La defensa vale
+    el 70 % de la nota.
+  </div>
+
+  <h2>El caso en un párrafo</h2>
+  <p>
+    AndesPay procesa pagos con tarjeta. Casi todo está en Azure, y la conciliación nocturna con el banco corre en AWS.
+    Una revisión encontró siete problemas: una clave fija entre las dos nubes sin cambiar en 34 meses, 14 cuentas con
+    el permiso más alto para siempre, una cuenta compartida, datos de tarjeta en un ambiente de prueba y registros que
+    duran 30 días. Un banco cliente exige un informe de quién accedió a los datos de tarjeta en los últimos doce
+    meses. El trabajo diseña la solución, la escribe como código, la prueba y audita los accesos.
+  </p>
+  <p>
+    <a href={resumen.url} target="_blank" rel="noopener noreferrer">▶ Ver el resumen en video ({resumen.duracion})</a>
+  </p>
+
+  <h2>Por dónde empezar</h2>
+  <ol>
+    <li>Mira el <a href={resumen.url} target="_blank" rel="noopener noreferrer">video de resumen</a> y luego el glosario en video de tu bloque (tabla de abajo).</li>
+    <li>Lee tu parte del <a href={`${BASE}/informe/`}>informe</a> y tu guion en <a href={`${BASE}/defensa/`}>Defensa</a>.</li>
+    <li>Si tu bloque muestra código o consultas, repasa su explicación en <a href={`${BASE}/codigo/`}>Código</a> o <a href={`${BASE}/auditoria/`}>Auditoría</a>.</li>
+    <li>Practica las respuestas del <a href={`${BASE}/defensa/#preguntas`}>banco de preguntas</a>; ante una palabra que no conozcas, búscala en el <a href={`${BASE}/glosario/`}>glosario</a>.</li>
+  </ol>
+
+  <h2>Quién presenta qué</h2>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th>Bloque</th><th>Integrante</th><th>Diapositivas</th><th>Para estudiar</th></tr></thead>
+      <tbody>
+        {
+          INTEGRANTES.map((i) => (
+            <tr>
+              <td>{i.n} · {i.bloque}</td>
+              <td>{i.nombre}</td>
+              <td>{i.diapositivas}</td>
+              <td>
+                <a href={`${BASE}/defensa/#bloque-${i.n}`}>Guion</a> ·{' '}
+                <a href={videoGlosario(i.id).url} target="_blank" rel="noopener noreferrer">Glosario en video</a> ·{' '}
+                <a href={`/andespay/docs/glosario-${i.n}.pdf`}>PDF</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Secciones</h2>
+  <div class="ap-grid">
+    {
+      SECCIONES.map(([ruta, titulo, detalle]) => (
+        <a class="ap-card ap-box" href={`${BASE}/${ruta}/`}>
+          <div class="ap-card-t">{titulo}</div>
+          <div class="ap-card-d">{detalle}</div>
+        </a>
+      ))
+    }
+  </div>
+</AndespayLayout>

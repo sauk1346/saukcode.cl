@@ -1,0 +1,15 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import ModuloExplicado from '../../components/features/andespay/ModuloExplicado.astro';
+import { formato } from '../../lib/andespay.js';
+import modulo from '../../data/andespay/explicaciones/auditoria.js';
+---
+
+<AndespayLayout title="Auditoría" ancho="ancho">
+  <h1>{modulo.titulo}</h1>
+  <p class="ap-lead" set:html={formato(modulo.resumen)} />
+  <div class="ap-como" style="max-width:44rem">
+    <b>Es como</b> <span set:html={formato(modulo.comoEs)} />
+  </div>
+  <ModuloExplicado modulo={modulo} />
+</AndespayLayout>

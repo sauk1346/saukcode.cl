@@ -1,0 +1,29 @@
+Papel de trabajo M-01_muestra_para_el_banco
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  fb1b2f42075fe5598a400ca39dc5c5deeaedd8a8f32453e40733deb4e06eafac
+SHA-256 del resultado:   2840183e0c7b502455f9d05d649b3a768111fc26c3793a29bc97103d61df95d4
+
+┌──────────┬─────────────────────────────┬───────────────────┬────────────────┬────────────────────┐
+│ universo │ alto_riesgo_revisado_100pct │ muestra_aleatoria │ total_revisado │ muestra_sin_ticket │
+│  int64   │            int64            │       int64       │     int64      │       int64        │
+├──────────┼─────────────────────────────┼───────────────────┼────────────────┼────────────────────┤
+│     3103 │                          96 │                60 │            156 │                 18 │
+└──────────┴─────────────────────────────┴───────────────────┴────────────────┴────────────────────┘
+┌──────────────────┬───────────┬────────────────┬─────────┬───────┬───────────┬───────────────────────┐
+│      fecha       │ identidad │     objeto     │ accion  │ filas │  ticket   │       resultado       │
+│     varchar      │  varchar  │    varchar     │ varchar │ int32 │  varchar  │        varchar        │
+├──────────────────┼───────────┼────────────────┼─────────┼───────┼───────────┼───────────────────────┤
+│ 05-12-2025 10:31 │ EMP-023   │ transacciones  │ SELECT  │   196 │ CHG-20023 │ conforme              │
+│ 12-01-2026 14:34 │ EMP-020   │ transacciones  │ SELECT  │   351 │ —         │ observado: sin ticket │
+│ 27-02-2026 10:34 │ EMP-023   │ tokens_tarjeta │ SELECT  │   227 │ —         │ observado: sin ticket │
+│ 18-03-2026 16:45 │ EMP-023   │ tokens_tarjeta │ SELECT  │    42 │ CHG-20333 │ conforme              │
+│ 10-04-2026 10:19 │ EMP-024   │ tokens_tarjeta │ SELECT  │   192 │ CHG-20402 │ conforme              │
+│ 29-05-2026 13:25 │ EMP-024   │ tokens_tarjeta │ SELECT  │   122 │ CHG-20548 │ conforme              │
+│ 04-06-2026 10:45 │ EMP-025   │ transacciones  │ SELECT  │   366 │ CHG-20565 │ conforme              │
+│ 24-07-2026 13:23 │ EMP-023   │ transacciones  │ SELECT  │   204 │ —         │ observado: sin ticket │
+│ 31-08-2026 14:20 │ EMP-025   │ tokens_tarjeta │ SELECT  │   265 │ CHG-20829 │ conforme              │
+│ 23-09-2026 09:47 │ EMP-018   │ transacciones  │ SELECT  │   140 │ CHG-20900 │ conforme              │
+│ 20-10-2026 13:34 │ EMP-018   │ transacciones  │ SELECT  │   343 │ CHG-20980 │ conforme              │
+│ 04-11-2026 14:22 │ EMP-022   │ tokens_tarjeta │ SELECT  │   303 │ CHG-21026 │ conforme              │
+└──────────────────┴───────────┴────────────────┴─────────┴───────┴───────────┴───────────────────────┘
+  12 rows                                                                                   7 columns

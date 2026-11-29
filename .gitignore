@@ -11,3 +11,5 @@ flashcards.db-wal
 scripts/inacap/.env
 scripts/inacap/.auth/
 scripts/inacap/salida/
+# subsitio provisional /andespay: PDF e imágenes (suben con sync-assets.sh)
+public/andespay/

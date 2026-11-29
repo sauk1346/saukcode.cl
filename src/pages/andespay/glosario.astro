@@ -1,0 +1,226 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import { glosario, INTEGRANTES, normalizar, formato } from '../../lib/andespay.js';
+import { videoGlosario } from '../../data/andespay/videos.js';
+
+const CATEGORIAS = {
+  nubes: 'Las nubes y sus servicios',
+  identidad: 'Identidad y acceso',
+  federacion: 'Federación entre Azure y AWS',
+  red: 'Red y arquitectura',
+  auditoria: 'Registros y auditoría',
+  marcos: 'Riesgo, marcos y evaluación',
+};
+const ORIGEN = {
+  informe: { texto: 'Solo en el informe', titulo: 'Definición del glosario del informe (Anexo); no está en el banco de conceptos' },
+  nuevo: { texto: 'Definición del sitio', titulo: 'El informe usa el término sin definirlo; esta definición se redactó para este sitio' },
+  video: { texto: 'De los glosarios en video', titulo: 'Término que aparece en el glosario en video' },
+};
+
+const terminos = glosario.terminos.map((t) => {
+  const letra = normalizar(t.termino)[0].toUpperCase();
+  return {
+    ...t,
+    letra: /[A-Z]/.test(letra) ? letra : '#',
+    buscar: normalizar([t.termino, ...(t.alias ?? []), t.significado, t.formal ?? ''].join(' ')),
+    esenciales: (t.esencialDe ?? []).filter((o) => o !== 'G'),
+  };
+});
+const letras = [...new Set(terminos.map((t) => t.letra))];
+const familias = [...new Set(glosario.nist.map((c) => c.familia))];
+---
+
+<AndespayLayout title="Glosario">
+  <h1>Glosario</h1>
+  <p class="ap-lead">
+    {terminos.length} términos del caso en un solo lugar: los del banco de conceptos, los del glosario del informe y
+    las siglas que el informe usa sin definir. Al final están los controles NIST y los ítems SE.
+  </p>
+
+  <div class="ap-buscador">
+    <input type="search" id="ap-q" placeholder="Buscar un término o una sigla…" aria-label="Buscar en el glosario" autocomplete="off" />
+    <div class="ap-filtros" role="group" aria-label="Filtrar por bloque">
+      <button type="button" data-f="" aria-pressed="true">Todos</button>
+      {
+        INTEGRANTES.map((i) => (
+          <button type="button" data-f={String(i.n)} aria-pressed="false" title={`Bloque ${i.n} · ${i.bloque}`}>
+            {i.n} · {i.nombre.split(' ')[0]}
+          </button>
+        ))
+      }
+      <button type="button" data-f="esencial" aria-pressed="false" title="Los términos de los glosarios en video">★ Esenciales</button>
+    </div>
+    <div class="ap-letras" id="ap-letras">
+      {letras.map((l) => <a href={`#letra-${l}`}>{l}</a>)}
+      <a href="#nist">NIST</a>
+      <a href="#se">SE</a>
+      <a href="#codigos">Códigos</a>
+    </div>
+  </div>
+
+  <div id="ap-lista">
+    {
+      letras.map((l) => (
+        <section data-letra>
+          <div class="ap-letra-h" id={`letra-${l}`}>{l}</div>
+          {terminos
+            .filter((t) => t.letra === l)
+            .map((t) => (
+              <article
+                class="ap-termino"
+                id={t.id}
+                data-buscar={t.buscar}
+                data-bloques={t.bloques.join(',')}
+                data-esencial={t.esenciales.length ? '1' : ''}
+              >
+                <h3>
+                  {t.simbolo && <span aria-hidden="true">{t.simbolo}</span>}
+                  {t.termino}
+                  {t.bloques.length === 5 ? (
+                    <span class="ap-chip" title="Lo usan todos los bloques">Todos</span>
+                  ) : (
+                    t.bloques.map((b) => (
+                      <span class="ap-chip" title={`Bloque ${b} · ${INTEGRANTES[b - 1].nombre}`}>B{b}</span>
+                    ))
+                  )}
+                  {ORIGEN[t.origen] && (
+                    <span class="ap-chip ap-chip-nuevo" title={ORIGEN[t.origen].titulo}>{ORIGEN[t.origen].texto}</span>
+                  )}
+                </h3>
+                <p set:html={formato(t.significado)} />
+                {t.como && (
+                  <div class="ap-como">
+                    <b>Es como</b> {t.como}
+                  </div>
+                )}
+                {t.formal && (
+                  <p class="ap-formal">
+                    <b>En el informe:</b> {t.formal}
+                  </p>
+                )}
+                <p class="ap-formal">
+                  {CATEGORIAS[t.categoria]}
+                  {(t.alias ?? []).length > 0 && <> · También: {t.alias.join(', ')}</>}
+                  {t.esenciales.map((o) => {
+                    const i = INTEGRANTES.find((x) => x.id === o);
+                    const v = videoGlosario(o);
+                    return (
+                      <>
+                        {' · '}
+                        <a href={v?.url} target="_blank" rel="noopener noreferrer">★ video de {i.nombre.split(' ')[0]}</a>
+                      </>
+                    );
+                  })}
+                </p>
+              </article>
+            ))}
+        </section>
+      ))
+    }
+    <p class="ap-vacio" id="ap-vacio" hidden>Ningún término coincide con la búsqueda.</p>
+  </div>
+
+  <h2 id="nist">Controles NIST SP 800-53 Rev. 5</h2>
+  <p>
+    Los {glosario.nist.length} controles que citan el informe y el código. El nombre oficial está en inglés, como en el
+    catálogo; la tercera columna dice en simple qué exige.
+  </p>
+  {
+    familias.map((f) => (
+      <>
+        <h3>{f}</h3>
+        <div class="ap-scroll">
+          <table class="ap-tabla">
+            <thead>
+              <tr><th style="width:6rem">Código</th><th style="width:38%">Nombre oficial</th><th>Qué exige</th></tr>
+            </thead>
+            <tbody>
+              {glosario.nist.filter((c) => c.familia === f).map((c) => (
+                <tr id={`nist-${c.codigo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`}>
+                  <td><code>{c.codigo}</code></td>
+                  <td>{c.nombre}</td>
+                  <td>{c.exige}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+
+  <h2 id="se">Ítems SE del pilar Seguridad (Azure Well-Architected Framework)</h2>
+  <p>Los doce ítems de la lista de verificación contra los que el informe mide las brechas (pieza E2).</p>
+  <div class="ap-scroll">
+    <table class="ap-tabla" style="max-width:30rem">
+      <thead><tr><th style="width:6rem">Ítem</th><th>Tema</th></tr></thead>
+      <tbody>
+        {glosario.se.map((s) => <tr><td><code>{s.codigo}</code></td><td>{s.tema}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="codigos">Códigos propios del trabajo</h2>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th style="width:11rem">Código</th><th>Qué identifica</th><th style="width:11rem">Dónde verlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>H1</code> a <code>H7</code></td><td>Los siete hallazgos de la revisión preliminar del caso.</td><td><a href="/andespay/informe/#hallazgos">Informe</a></td></tr>
+        <tr><td><code>E1</code> a <code>E7</code></td><td>Las siete piezas que la guía exige en el informe.</td><td><a href="/andespay/informe/#piezas">Informe</a></td></tr>
+        <tr><td><code>AND-01</code> a <code>AND-06</code></td><td>Las reglas de acceso condicional de Entra ID (incluye AND-02b).</td><td><a href="/andespay/codigo/entra/#02-acceso-condicional">Código · Entra</a></td></tr>
+        <tr><td><code>C1</code> a <code>C7</code></td><td>Los siete casos de la prueba de federación entre Azure y AWS.</td><td><a href="/andespay/codigo/pruebas/">Código · Pruebas</a></td></tr>
+        <tr><td><code>P-01</code> a <code>P-10</code></td><td>Las diez pruebas de auditoría (papeles de trabajo).</td><td><a href="/andespay/auditoria/">Auditoría</a></td></tr>
+        <tr><td><code>M-01</code>, <code>C-01</code>, <code>V-01</code>, <code>E-01</code></td><td>Consultas de apoyo: muestra para el banco, costo de los registros, pruebas de acceso y eficacia del procedimiento.</td><td><a href="/andespay/auditoria/">Auditoría</a></td></tr>
+        <tr><td><code>S-01</code> a <code>S-15</code></td><td>Los quince casos sembrados en los datos sintéticos.</td><td><a href="/andespay/auditoria/#01-generar-datos">Auditoría</a></td></tr>
+        <tr><td><code>EV-LAB-AZ-00</code> a <code>05</code></td><td>Las evidencias del laboratorio desplegado en Azure.</td><td><a href="/andespay/laboratorio/">Laboratorio</a></td></tr>
+        <tr><td><code>CAP-01</code> a <code>CAP-04</code></td><td>Las capturas del portal de Azure tomadas en el laboratorio.</td><td><a href="/andespay/laboratorio/#capturas">Laboratorio</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>En PDF</h2>
+  <ul class="ap-descargas">
+    <li><a href="/andespay/docs/banco-conceptos.pdf"><span class="ap-ext">PDF</span><span>Banco de conceptos<small>Los 99 términos de la presentación</small></span></a></li>
+    <li><a href="/andespay/docs/glosario-0.pdf"><span class="ap-ext">PDF</span><span>Glosario general<small>Los términos comunes a todos</small></span></a></li>
+    {
+      INTEGRANTES.map((i) => (
+        <li><a href={`/andespay/docs/glosario-${i.n}.pdf`}><span class="ap-ext">PDF</span><span>Glosario {i.n} · {i.nombre}<small>{i.bloque}</small></span></a></li>
+      ))
+    }
+  </ul>
+</AndespayLayout>
+
+<script>
+  const q = document.getElementById('ap-q') as HTMLInputElement;
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('.ap-filtros button')];
+  const items = [...document.querySelectorAll<HTMLElement>('.ap-termino')];
+  const vacio = document.getElementById('ap-vacio')!;
+  let filtro = '';
+  const norm = (s: string) =>
+    s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+  function aplicar() {
+    const texto = norm(q.value);
+    let visibles = 0;
+    for (const el of items) {
+      const okTexto = !texto || el.dataset.buscar!.includes(texto);
+      const okFiltro =
+        !filtro ||
+        (filtro === 'esencial' ? el.dataset.esencial === '1' : el.dataset.bloques!.split(',').includes(filtro));
+      el.hidden = !(okTexto && okFiltro);
+      if (!el.hidden) visibles++;
+    }
+    document.querySelectorAll<HTMLElement>('[data-letra]').forEach((s) => {
+      s.hidden = !s.querySelector('.ap-termino:not([hidden])');
+    });
+    vacio.hidden = visibles > 0;
+  }
+  q.addEventListener('input', aplicar);
+  botones.forEach((b) =>
+    b.addEventListener('click', () => {
+      filtro = b.dataset.f!;
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      aplicar();
+    })
+  );
+</script>

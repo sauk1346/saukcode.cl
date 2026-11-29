@@ -1,0 +1,32 @@
+Papel de trabajo E-01_eficacia_del_procedimiento
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  69cf5a9b97c912a4853cb5098300cbbda34d1c609a67bf50d24abd76bb440a4f
+SHA-256 del resultado:   3a6cbcfeb61e7e1fd303c4fa74cc5a282471607c843c35a01dc58a90d5f2e16c
+
+┌─────────┬─────────┬────────────────────────────────────────────────────────────────────────────────────────┬──────────────┐
+│  caso   │ prueba  │                                      descripcion                                       │  resultado   │
+│ varchar │ varchar │                                        varchar                                         │   varchar    │
+├─────────┼─────────┼────────────────────────────────────────────────────────────────────────────────────────┼──────────────┤
+│ S-01    │ P-01    │ Clave IAM con 34 meses sin rotación, replicada en 4 lugares                            │ detectado    │
+│ S-02    │ P-01    │ Clave IAM usada desde una dirección que no es de Azure                                 │ detectado    │
+│ S-03    │ P-02    │ 14 propietarios permanentes sin aprobación, vigencia ni revisión                       │ detectado    │
+│ S-04    │ P-03    │ Proveedores con un solo factor durante 11 meses                                        │ detectado    │
+│ S-05    │ P-03    │ Administradores sin MFA desde la red corporativa                                       │ detectado    │
+│ S-06    │ P-04    │ Despliegues de producción sin ejecutor individual                                      │ detectado    │
+│ S-07    │ P-04    │ svc_deploy usada de forma interactiva desde redes externas                             │ detectado    │
+│ S-08    │ P-05    │ Exportación masiva desde la copia sin enmascarar                                       │ detectado    │
+│ S-09    │ P-06    │ Dos días sin auditoría de Azure SQL                                                    │ detectado    │
+│ S-10    │ P-07    │ Tres eventos borrados después del sellado                                              │ detectado    │
+│ S-11    │ P-08    │ 1.240 alertas sin responsable ni cierre                                                │ detectado    │
+│ S-12    │ P-09    │ Uso de una cuenta de emergencia                                                        │ detectado    │
+│ S-13    │ P-10    │ Lectura masiva de tokens fuera de horario                                              │ detectado    │
+│ S-14    │ P-10    │ Proveedor consulta transacciones sin ticket                                            │ detectado    │
+│ S-15    │ ninguna │ Lectura anómala de la propia API de autorización (fuera del alcance del procedimiento) │ NO detectado │
+└─────────┴─────────┴────────────────────────────────────────────────────────────────────────────────────────┴──────────────┘
+  15 rows                                                                                                         4 columns
+┌───────────┬────────────┬──────────────┐
+│ sembrados │ detectados │ pct_eficacia │
+│   int64   │   int64    │    double    │
+├───────────┼────────────┼──────────────┤
+│        15 │         14 │         93.3 │
+└───────────┴────────────┴──────────────┘

@@ -1,0 +1,111 @@
+---
+import AndespayLayout from '../../../layouts/AndespayLayout.astro';
+import { HALLAZGOS, BASE, formato } from '../../../lib/andespay.js';
+import antes from '../../../data/andespay/explicaciones/antes.js';
+import entra from '../../../data/andespay/explicaciones/entra.js';
+import azure from '../../../data/andespay/explicaciones/azure.js';
+import aws from '../../../data/andespay/explicaciones/aws.js';
+import pruebas from '../../../data/andespay/explicaciones/pruebas.js';
+import auditoria from '../../../data/andespay/explicaciones/auditoria.js';
+
+const MODULOS = [antes, entra, azure, aws, pruebas];
+const PASOS = { antes: 'El punto de partida', entra: 'Quién eres', azure: 'Qué puedes tocar', aws: 'Entrar sin claves guardadas', pruebas: 'Comprobar que funciona' };
+const slug = (ruta) => ruta.split('/').pop().replace(/\.[a-z.]+$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const nombre = (ruta) => ruta.split('/').pop();
+const lineas = (m) => m.archivos.reduce((a, f) => a + f.bloques.at(-1).hasta, 0);
+
+const traza = HALLAZGOS.map((h) => ({
+  ...h,
+  codigo: [entra, azure, aws].flatMap((m) =>
+    m.archivos.filter((a) => (a.remedia ?? []).includes(h.id)).map((a) => ({ href: `${BASE}/codigo/${m.id}/#${slug(a.ruta)}`, texto: `${m.id}/${nombre(a.ruta)}` }))
+  ),
+  consultas: auditoria.archivos
+    .filter((a) => a.ruta.includes('/consultas/') && (a.remedia ?? []).includes(h.id))
+    .map((a) => ({ href: `${BASE}/auditoria/#${slug(a.ruta)}`, texto: nombre(a.ruta).split('_')[0] })),
+}));
+---
+
+<AndespayLayout title="Código">
+  <h1>Código explicado</h1>
+  <p class="ap-lead">
+    La solución está escrita como código: archivos de texto que describen cómo deben quedar las dos nubes. Aquí cada
+    archivo se recorre por bloques, con una explicación al lado, para que cualquiera del grupo pueda decir qué hace.
+  </p>
+
+  <h2>El mapa</h2>
+  <p>Son cinco carpetas. Conviene leerlas en este orden:</p>
+  <div class="ap-mapa">
+    {
+      MODULOS.map((m, i) => (
+        <a class="ap-box" href={`${BASE}/codigo/${m.id}/`}>
+          <div class="ap-mapa-paso">{i + 1} · {PASOS[m.id]}</div>
+          <div class="ap-card-t">{m.titulo}</div>
+          <div class="ap-card-d">{m.archivos.length} {m.archivos.length === 1 ? 'archivo' : 'archivos'} · {lineas(m)} líneas</div>
+          <div class="ap-card-d" style="margin-top:.4rem">Es como {m.comoEs}</div>
+        </a>
+      ))
+    }
+  </div>
+  <p>
+    El código tiene dos compañeros: las consultas de la <a href={`${BASE}/auditoria/`}>auditoría</a>, que revisan los
+    registros, y el <a href={`${BASE}/laboratorio/`}>laboratorio</a>, la parte que se desplegó de verdad en Azure.
+  </p>
+
+  <div class="ap-nota">
+    <b>Hasta dónde llega cada cosa.</b> Validado, probado y desplegado no son lo mismo. Todo el código está
+    <em>validado</em> (pasa las revisiones automáticas); la federación y la auditoría están <em>probadas</em> en
+    simulación, con datos sintéticos; y solo una parte está <em>desplegada</em>: el laboratorio de Azure.
+  </div>
+
+  <h2 id="trazabilidad">Del hallazgo al código y a la prueba</h2>
+  <p>Cada hallazgo del caso tiene un archivo que lo remedia y una consulta que lo comprueba.</p>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th style="width:3.5rem">N.º</th><th style="width:26%">Hallazgo</th><th>Archivos que lo remedian</th><th style="width:22%">Consultas que lo comprueban</th></tr></thead>
+      <tbody>
+        {
+          traza.map((h) => (
+            <tr>
+              <td><a class="ap-chip ap-chip-h" href={`${BASE}/informe/#${h.id.toLowerCase()}`} title={h.texto}>{h.id}</a></td>
+              <td>{h.corto}</td>
+              <td>{h.codigo.length ? h.codigo.map((c, i) => <>{i > 0 && <br />}<a href={c.href}><code>{c.texto}</code></a></>) : '—'}</td>
+              <td>{h.consultas.length ? h.consultas.map((c, i) => <>{i > 0 && ' · '}<a href={c.href}>{c.texto}</a></>) : '—'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    La tabla sale de lo que declara cada archivo en su encabezado. El archivo de la carpeta <a href={`${BASE}/codigo/antes/`}><code>antes</code></a>
+    no remedia nada: representa los problemas tal como están hoy.
+  </p>
+
+  <h2 id="terraform">Cómo leer Terraform en cinco minutos</h2>
+  <p>
+    Terraform describe el <strong>resultado</strong> que se quiere, no los pasos para llegar a él. Tú escribes «debe
+    existir esta regla» y la herramienta se encarga de crearla. Es como el plano de una casa: se revisa antes de
+    construir y se puede repetir igual.
+  </p>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th style="width:11rem">Si ves…</th><th>Significa</th></tr></thead>
+      <tbody>
+        <tr><td><code>resource "tipo" "nombre"</code></td><td>Algo que debe existir en la nube: una regla, un grupo, un bucket. El primer texto es el tipo; el segundo, el apodo con que el resto del código lo nombra.</td></tr>
+        <tr><td><code>variable "nombre"</code></td><td>Un dato que se entrega desde fuera, como el identificador de una suscripción. Así el mismo código sirve en otro ambiente.</td></tr>
+        <tr><td><code>data "tipo" "nombre"</code></td><td>Una consulta a algo que ya existe; no crea nada.</td></tr>
+        <tr><td><code>locals</code></td><td>Valores con nombre para no repetirlos.</td></tr>
+        <tr><td><code>output</code></td><td>Un dato que el módulo entrega al terminar, para que otro lo use.</td></tr>
+        <tr><td><code>provider</code></td><td>La conexión con una nube: los recursos de Azure (<code>azurerm</code>), la identidad de Azure, Entra ID (<code>azuread</code>), o AWS (<code>aws</code>).</td></tr>
+        <tr><td><code>tipo.nombre.atributo</code></td><td>Una referencia a otro recurso; por ejemplo, <code>azuread_group.emergencia.object_id</code> es el identificador del grupo de emergencia.</td></tr>
+        <tr><td><code># texto</code></td><td>Un comentario. En este código, el encabezado de cada archivo dice qué hallazgo remedia y qué control NIST lo respalda.</td></tr>
+        <tr><td><code>#checkov:skip=…</code></td><td>Una excepción justificada: se le dice a Checkov, el revisor automático, por qué ese control no se aplica aquí.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Cada página de módulo muestra el código a la derecha y la explicación a la izquierda. Los términos subrayados con
+    puntos llevan al <a href={`${BASE}/glosario/`}>glosario</a>, y «Detalle técnico» guarda el dato fino para quien
+    defiende ese bloque.
+  </p>
+</AndespayLayout>

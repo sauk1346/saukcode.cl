@@ -1,0 +1,50 @@
+Evidencia:  EV-LAB-AZ-02
+Fecha:      28-11-2026 16:57:18 -03
+Entorno:    Azure, suscripción Azure for Students, región chilecentral, Azure CLI 2.93.0
+Objetivo:   Requerimiento 4: impedir un recurso de datos sin cifrado con clave del cliente
+Esperado:   RequestDisallowedByPolicy, citando solo la asignación andespay-exigir-cmk
+Comando:    az storage account create -n stsincmk165714 -g rg-andespay-laboratorio -l chilecentral --sku Standard_LRS --kind StorageV2 --public-network-access Disabled
+Código de salida: 1
+--- Salida observada ---
+ERROR: (RequestDisallowedByPolicy) Resource 'stsincmk165714' was disallowed by policy. Reasons: 'AndesPay (SE:07): las cuentas de almacenamiento deben cifrarse con una clave administrada por el cliente.'. See error details for policy resource IDs.
+Code: RequestDisallowedByPolicy
+Message: Resource 'stsincmk165714' was disallowed by policy. Reasons: 'AndesPay (SE:07): las cuentas de almacenamiento deben cifrarse con una clave administrada por el cliente.'. See error details for policy resource IDs.
+Target: stsincmk165714
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "type",
+                "path": "type",
+                "expressionValue": "Microsoft.Storage/storageAccounts",
+                "targetValue": "Microsoft.Storage/storageAccounts",
+                "operator": "Equals"
+            },
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "Microsoft.Storage/storageAccounts/encryption.keySource",
+                "path": "properties.encryption.keySource",
+                "expressionValue": "Microsoft.Storage",
+                "targetValue": "Microsoft.Keyvault",
+                "operator": "NotEquals"
+            }
+        ],
+        "reason": "AndesPay (SE:07): las cuentas de almacenamiento deben cifrarse con una clave administrada por el cliente."
+    },
+    "policyDefinitionId": "/subscriptions/<suscripcion>/providers/Microsoft.Authorization/policyDefinitions/andespay-exigir-cmk-almacenamiento",
+    "policyDefinitionName": "andespay-exigir-cmk-almacenamiento",
+    "policyDefinitionDisplayName": "AndesPay \u00b7 Exigir clave administrada por el cliente en almacenamiento",
+    "policyDefinitionVersion": "1.0.0",
+    "policyDefinitionEffect": "deny",
+    "policyAssignmentId": "/subscriptions/<suscripcion>/providers/Microsoft.Authorization/policyAssignments/andespay-exigir-cmk",
+    "policyAssignmentName": "andespay-exigir-cmk",
+    "policyAssignmentDisplayName": "AndesPay \u00b7 Cifrado con clave del cliente",
+    "policyAssignmentScope": "/subscriptions/<suscripcion>",
+    "policyAssignmentParameters": {},
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}

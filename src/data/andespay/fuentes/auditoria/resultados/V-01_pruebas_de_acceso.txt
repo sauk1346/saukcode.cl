@@ -1,0 +1,35 @@
+Papel de trabajo V-01_pruebas_de_acceso
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  a69769de80d77bed97b7c3e8f97d1b4b159f9640f1e1e6e83885ab96c1934f43
+SHA-256 del resultado:   76b8ca8c0d24a4792a4d48237ea34b25a3754b0780e245019efb1746cbd390f3
+
+┌─────────┬─────────────────────────┬───────────────┬──────────────────────┬──────────────────────────┬──────────┬──────────┬───────────┐
+│ intento │         perfil          │   ambiente    │       recurso        │         permiso          │ esperado │ obtenido │ resultado │
+│  int32  │         varchar         │    varchar    │       varchar        │         varchar          │ varchar  │ varchar  │  varchar  │
+├─────────┼─────────────────────────┼───────────────┼──────────────────────┼──────────────────────────┼──────────┼──────────┼───────────┤
+│       1 │ desarrollo              │ produccion    │ Azure SQL            │ leer                     │ deniega  │ deniega  │ conforme  │
+│       2 │ desarrollo              │ preproduccion │ todos                │ escribir                 │ permite  │ permite  │ conforme  │
+│       3 │ desarrollo              │ produccion    │ métricas             │ leer                     │ permite  │ permite  │ conforme  │
+│       4 │ soporte-proveedores     │ produccion    │ Azure SQL            │ leer                     │ deniega  │ deniega  │ conforme  │
+│       5 │ soporte-proveedores     │ produccion    │ AKS                  │ leer (elegible, 2 h)     │ permite  │ permite  │ conforme  │
+│       6 │ operacion-plataforma    │ produccion    │ Azure SQL            │ escribir                 │ deniega  │ deniega  │ conforme  │
+│       7 │ operacion-plataforma    │ produccion    │ AKS y Service Bus    │ escribir (elegible, 2 h) │ permite  │ permite  │ conforme  │
+│       8 │ administracion-datos    │ produccion    │ Azure SQL            │ escribir (elegible, 2 h) │ permite  │ permite  │ conforme  │
+│       9 │ administracion-datos    │ auditoria     │ registros            │ administrar              │ deniega  │ deniega  │ conforme  │
+│      10 │ seguridad-auditoria     │ produccion    │ Azure SQL            │ escribir                 │ deniega  │ deniega  │ conforme  │
+│      11 │ seguridad-auditoria     │ auditoria     │ registros            │ administrar              │ permite  │ permite  │ conforme  │
+│      12 │ pipeline-produccion     │ produccion    │ Azure SQL            │ escribir                 │ deniega  │ deniega  │ conforme  │
+│      13 │ pipeline-produccion     │ produccion    │ AKS                  │ desplegar                │ permite  │ permite  │ conforme  │
+│      14 │ pipeline-produccion     │ auditoria     │ registros            │ administrar              │ deniega  │ deniega  │ conforme  │
+│      15 │ trabajador-conciliacion │ aws           │ bucket banco/        │ leer                     │ permite  │ permite  │ conforme  │
+│      16 │ trabajador-conciliacion │ aws           │ bucket banco/        │ borrar                   │ deniega  │ deniega  │ conforme  │
+│      17 │ trabajador-conciliacion │ aws           │ bucket conciliacion/ │ escribir                 │ permite  │ permite  │ conforme  │
+│      18 │ trabajador-conciliacion │ produccion    │ Azure SQL            │ leer                     │ deniega  │ deniega  │ conforme  │
+└─────────┴─────────────────────────┴───────────────┴──────────────────────┴──────────────────────────┴──────────┴──────────┴───────────┘
+  18 rows                                                                                                                     8 columns
+┌──────────┬─────────────────────┬───────────┐
+│ intentos │ denegados_esperados │ conformes │
+│  int64   │        int64        │   int64   │
+├──────────┼─────────────────────┼───────────┤
+│       18 │                   9 │        18 │
+└──────────┴─────────────────────┴───────────┘

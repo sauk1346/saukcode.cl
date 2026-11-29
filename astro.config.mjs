@@ -16,7 +16,12 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://saukcode.cl',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    // /andespay es un subsitio provisional: fuera del sitemap (lleva noindex)
+    sitemap({ filter: (page) => !page.includes('/andespay') }),
+  ],
   redirects: {
     // Como en Next: el índice de flashcards redirige al detalle del ramo
     '/inacap/[courseId]/flashcards': '/inacap/[courseId]',

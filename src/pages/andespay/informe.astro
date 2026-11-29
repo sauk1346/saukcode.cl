@@ -1,0 +1,69 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import { HALLAZGOS, BASE } from '../../lib/andespay.js';
+
+// Contenido mínimo de cada pieza: texto de la guía (pág. 5), abreviado al primer punto.
+const PIEZAS = [
+  ['E1', 'Caracterización del escenario y modelo de amenazas', 'Activos y su clasificación, actores, superficie de exposición, amenazas con STRIDE y responsabilidad compartida.', 1],
+  ['E2', 'Matriz de brechas contra el pilar Seguridad', 'Los doce ítems SE:01 a SE:12: estado actual, brecha, control propuesto, pilares afectados y trade-off aceptado.', 2],
+  ['E3', 'Arquitectura objetivo', 'Diagrama con zonas de confianza, flujos, puntos de decisión y de aplicación de política; tabla de servicios con su alternativa descartada.', 2],
+  ['E4', 'Selección de métodos de acceso y control de usuarios', 'Por cada decisión: tres alternativas, criterios, método elegido, supuestos y riesgo residual.', 3],
+  ['E5', 'Diseño IAM aplicado', 'Matriz de roles, separación de funciones, privilegio temporal con aprobación, acceso de emergencia y ciclo de vida de la identidad.', 3],
+  ['E6', 'Procedimiento de auditoría de accesos y datos', 'Alcance, controles NIST, fuentes de registro, consultas, responsables y papeles de trabajo con pruebas ejecutadas.', 4],
+  ['E7', 'Evaluación del procedimiento de auditoría', 'Cobertura de controles, indicadores con fórmula y meta, limitaciones, hallazgos y plan de remediación.', 5],
+];
+---
+
+<AndespayLayout title="Informe">
+  <h1>Informe entregado</h1>
+  <p class="ap-lead">
+    «Arquitectura y seguridad multinube · Caso 1: AndesPay». 75 páginas: el desarrollo (E1 a E7), las referencias y
+    los anexos con el código, las consultas y las evidencias.
+  </p>
+
+  <ul class="ap-descargas">
+    <li>
+      <a href="/andespay/docs/informe-caso-1-andespay.pdf">
+        <span class="ap-ext">PDF</span>
+        <span>Informe del caso 1<small>Mismo texto que la versión del aula virtual · 75 páginas · con nombre y correo tapados en las capturas del anexo C</small></span>
+      </a>
+    </li>
+  </ul>
+
+  <h2 id="piezas">Las siete piezas</h2>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th style="width:3.5rem">N.º</th><th style="width:32%">Pieza</th><th>Qué contiene</th><th style="width:7rem">Bloque que la defiende</th></tr></thead>
+      <tbody>
+        {PIEZAS.map(([n, pieza, contenido, bloque]) => (
+          <tr><td><code>{n}</code></td><td>{pieza}</td><td>{contenido}</td><td><a href={`${BASE}/defensa/#bloque-${bloque}`}>Bloque {bloque}</a></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>El texto completo de lo que exige cada pieza está en <a href={`${BASE}/instrucciones/`}>Instrucciones</a>.</p>
+
+  <h2 id="hallazgos">Los siete hallazgos del caso</h2>
+  <p>Así los entrega la guía. Todo el trabajo se ordena alrededor de ellos.</p>
+  <div class="ap-scroll">
+    <table class="ap-tabla">
+      <thead><tr><th style="width:3.5rem">N.º</th><th style="width:26%">En corto</th><th>Texto de la guía</th></tr></thead>
+      <tbody>
+        {HALLAZGOS.map((h) => (
+          <tr id={h.id.toLowerCase()}><td><span class="ap-chip ap-chip-h">{h.id}</span></td><td>{h.corto}</td><td>{h.texto}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Qué archivo de código remedia cada hallazgo y qué consulta lo comprueba: <a href={`${BASE}/codigo/#trazabilidad`}>tabla de trazabilidad</a>.</p>
+
+  <h2 id="figuras">Las dos figuras</h2>
+  <figure class="ap-fig">
+    <a href="/andespay/img/figura-1-arquitectura.png"><img src="/andespay/img/figura-1-arquitectura.png" alt="Diagrama de la arquitectura objetivo con sus zonas de confianza" loading="lazy" /></a>
+    <figcaption>Figura 1 · Arquitectura objetivo con zonas de confianza (pieza E3). Clic para ampliar.</figcaption>
+  </figure>
+  <figure class="ap-fig">
+    <a href="/andespay/img/figura-2-federacion.png"><img src="/andespay/img/figura-2-federacion.png" alt="Diagrama del flujo de federación de identidad entre Azure y AWS" loading="lazy" /></a>
+    <figcaption>Figura 2 · Federación de identidad entre Azure y AWS: emisión del token y validación de la confianza. Clic para ampliar.</figcaption>
+  </figure>
+</AndespayLayout>

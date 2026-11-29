@@ -1,0 +1,49 @@
+---
+import AndespayLayout from '../../../layouts/AndespayLayout.astro';
+import ModuloExplicado from '../../../components/features/andespay/ModuloExplicado.astro';
+import { formato, BASE } from '../../../lib/andespay.js';
+import antes from '../../../data/andespay/explicaciones/antes.js';
+import entra from '../../../data/andespay/explicaciones/entra.js';
+import azure from '../../../data/andespay/explicaciones/azure.js';
+import aws from '../../../data/andespay/explicaciones/aws.js';
+import pruebas from '../../../data/andespay/explicaciones/pruebas.js';
+
+export function getStaticPaths() {
+  const modulos = [antes, entra, azure, aws, pruebas];
+  return modulos.map((m, i) => ({
+    params: { modulo: m.id },
+    props: { modulo: m, previo: modulos[i - 1] ?? null, siguiente: modulos[i + 1] ?? null },
+  }));
+}
+
+const { modulo, previo, siguiente } = Astro.props;
+---
+
+<AndespayLayout title={`Código · ${modulo.titulo}`} ancho="ancho">
+  <div class="ap-migas"><a href={`${BASE}/codigo/`}>Código</a> › {modulo.titulo}</div>
+  <h1>{modulo.titulo}</h1>
+  <p class="ap-lead" set:html={formato(modulo.resumen)} />
+  <div class="ap-como" style="max-width:44rem">
+    <b>Es como</b> <span set:html={formato(modulo.comoEs)} />
+  </div>
+
+  {
+    modulo.comoLeerValidacion && (
+      <div class="ap-box" style="max-width:52rem;margin:1.5rem 0">
+        <strong>Cómo leer <a href="#validar">validacion.txt</a></strong>
+        <ul style="margin-top:.5rem">
+          {modulo.comoLeerValidacion.map((p) => (
+            <li set:html={formato(p)} />
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <ModuloExplicado modulo={modulo} />
+
+  <p style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+    {previo ? <a href={`${BASE}/codigo/${previo.id}/`}>← {previo.titulo}</a> : <span />}
+    {siguiente ? <a href={`${BASE}/codigo/${siguiente.id}/`}>{siguiente.titulo} →</a> : <a href={`${BASE}/auditoria/`}>Auditoría →</a>}
+  </p>
+</AndespayLayout>

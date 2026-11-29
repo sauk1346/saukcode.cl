@@ -1,0 +1,17 @@
+Papel de trabajo P-07_integridad_del_registro
+Ejecutado: 28-11-2026 19:21 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  f66d39a09ccfc67aa350faa310d4fcdfa7edeb19d62b6b755aea77b73afc4330
+SHA-256 del resultado:   2eef9e5b4ee3375f08fde00d11e203704c6730affb244db59abafb3f62e4808b
+
+┌────────────────┬────────────────┬─────────────────┐
+│ horas_selladas │ horas_integras │ horas_alteradas │
+│     int64      │     int64      │      int64      │
+├────────────────┼────────────────┼─────────────────┤
+│           1828 │           1827 │               1 │
+└────────────────┴────────────────┴─────────────────┘
+┌──────────────────┬──────────────────┬──────────────────┬───────────────────┬───────────────────┬───────────────────┐
+│  hora_alterada   │ eventos_sellados │ eventos_actuales │ eventos_faltantes │  huella_sellada   │   huella_actual   │
+│     varchar      │      int64       │      int64       │       int64       │      varchar      │      varchar      │
+├──────────────────┼──────────────────┼──────────────────┼───────────────────┼───────────────────┼───────────────────┤
+│ 03-09-2026 02:00 │               12 │                9 │                 3 │ f0405a3658f75790… │ 660f19e82044907c… │
+└──────────────────┴──────────────────┴──────────────────┴───────────────────┴───────────────────┴───────────────────┘

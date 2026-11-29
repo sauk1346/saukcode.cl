@@ -1,0 +1,20 @@
+Papel de trabajo P-01_credenciales_estaticas
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  a4f9a01270c873f99cc125942291d25eb2dd1db7af3b3d0a8fe972923c2319bd
+SHA-256 del resultado:   b0b5bf115606d29bbb82089cee6a90e32c602033e0bfcb33533d76b0272dba31
+
+┌───────────────────┬─────────────────────────────────────┬────────────┬─────────────────┬─────────────────┬─────────┬───────────────────────────────────────┬───────────┐
+│    credencial     │                tipo                 │   creada   │ ultima_rotacion │ meses_sin_rotar │ lugares │                alcance                │ resultado │
+│      varchar      │               varchar               │    date    │     varchar     │      int64      │  int64  │                varchar                │  varchar  │
+├───────────────────┼─────────────────────────────────────┼────────────┼─────────────────┼─────────────────┼─────────┼───────────────────────────────────────┼───────────┤
+│ integracion-azure │ clave de acceso IAM (AWS)           │ 2023-12-29 │ sin registro    │              34 │       4 │ s3:* sobre el bucket de conciliación  │ NO CUMPLE │
+│ svc_deploy        │ contraseña de cuenta compartida     │ 2022-08-10 │ 2024-06-03      │              29 │       1 │ Owner de la suscripción de producción │ NO CUMPLE │
+│ certificado-api   │ certificado TLS en Key Vault        │ 2025-12-15 │ 2025-12-15      │              11 │       1 │ borde público de la API               │ cumple    │
+│ certificado-banco │ certificado de cliente en Key Vault │ 2026-02-20 │ 2026-02-20      │               9 │       1 │ canal con el banco                    │ cumple    │
+└───────────────────┴─────────────────────────────────────┴────────────┴─────────────────┴─────────────────┴─────────┴───────────────────────────────────────┴───────────┘
+┌──────────────────┬──────────────────┬──────────────┬─────────────┬───────────────────────┬──────────┐
+│      desde       │      hasta       │      ip      │ solicitudes │       acciones        │ prefijos │
+│     varchar      │     varchar      │   varchar    │    int64    │        varchar        │ varchar  │
+├──────────────────┼──────────────────┼──────────────┼─────────────┼───────────────────────┼──────────┤
+│ 07-04-2026 19:22 │ 07-04-2026 19:27 │ 203.0.113.45 │          36 │ GetObject, ListBucket │ banco/   │
+└──────────────────┴──────────────────┴──────────────┴─────────────┴───────────────────────┴──────────┘

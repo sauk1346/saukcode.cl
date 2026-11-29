@@ -1,0 +1,22 @@
+Papel de trabajo P-08_alertas_sin_cierre
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  7263ff345e49186ef90809770c086ac8ae91d63919e8b1ae05899895f7418f5c
+SHA-256 del resultado:   8bedeeff5cebaf2eaa16e7ce1e23c678aad5bb96621a00e2237f4d46f9d4ed61
+
+┌─────────────────────────┬─────────────────┬──────────┬─────────────────┬───────────────────────┐
+│ alertas_ultimos_3_meses │ con_responsable │ cerradas │ nunca_revisadas │ mediana_dias_abiertas │
+│          int64          │      int64      │  int64   │      int64      │        double         │
+├─────────────────────────┼─────────────────┼──────────┼─────────────────┼───────────────────────┤
+│                    1240 │               0 │        0 │            1003 │                  45.0 │
+└─────────────────────────┴─────────────────┴──────────┴─────────────────┴───────────────────────┘
+┌──────────────────────────────────────────┬─────────┬────────────────┬──────────┐
+│                  regla                   │ alertas │ severidad_alta │ cerradas │
+│                 varchar                  │  int64  │     int64      │  int64   │
+├──────────────────────────────────────────┼─────────┼────────────────┼──────────┤
+│ Asignación de rol                        │     222 │             78 │        0 │
+│ Lectura inusual en base de datos         │     212 │             75 │        0 │
+│ Cambio de regla de firewall              │     207 │             64 │        0 │
+│ Fallo de autenticación repetido          │     200 │             64 │        0 │
+│ Inicio de sesión desde ubicación inusual │     200 │             67 │        0 │
+│ Escaneo de puertos en el borde           │     199 │             55 │        0 │
+└──────────────────────────────────────────┴─────────┴────────────────┴──────────┘

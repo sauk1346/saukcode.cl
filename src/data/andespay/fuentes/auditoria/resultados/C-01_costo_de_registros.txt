@@ -1,0 +1,33 @@
+Papel de trabajo C-01_costo_de_registros
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  87958ca1170d29049e667d0c7219363005fac0956d2365f9184c62f29f62f2f7
+SHA-256 del resultado:   d97f4c71489321bd09c78093cebf4f355b1d800217230dba9d91f6cbc82b7bb9
+
+┌───────────────────────────────────────────┬─────────────┬──────────────┬────────┐
+│                  fuente                   │ eventos_dia │  kb_evento   │ gb_mes │
+│                  varchar                  │    int32    │ decimal(2,1) │ double │
+├───────────────────────────────────────────┼─────────────┼──────────────┼────────┤
+│ Azure SQL · auditoría de datos de tarjeta │      320000 │          1.0 │    9.6 │
+│ AWS · CloudTrail (copia normalizada)      │        5500 │          1.5 │   0.25 │
+│ Entra ID · inicios de sesión              │        1500 │          3.0 │   0.14 │
+│ Azure · registro de actividad             │        2000 │          2.0 │   0.12 │
+│ Entra ID · auditoría y PIM                │         300 │          3.0 │   0.03 │
+└───────────────────────────────────────────┴─────────────┴──────────────┴────────┘
+┌──────────────┬─────────────┬────────┬─────────┬───────────────────┬──────────────────────┬─────────────────┬─────────────────────┬───────────────┐
+│    region    │  escenario  │ gb_mes │ ingesta │ retencion_90_dias │ largo_plazo_400_dias │ copia_inmutable │ aws_cloudtrail_y_s3 │ total_usd_mes │
+│   varchar    │   varchar   │ double │ double  │      double       │        double        │     double      │       double        │    double     │
+├──────────────┼─────────────┼────────┼─────────┼───────────────────┼──────────────────────┼─────────────────┼─────────────────────┼───────────────┤
+│ Brazil South │ bajo (×0,5) │    5.1 │    23.0 │               2.0 │                  2.0 │             1.0 │                0.07 │          29.0 │
+│ Brazil South │ base        │   10.1 │    47.0 │               4.0 │                  4.0 │             2.0 │                0.15 │          57.0 │
+│ Brazil South │ alto (×2)   │   20.3 │    93.0 │               8.0 │                  8.0 │             5.0 │                 0.3 │         115.0 │
+│ East US      │ bajo (×0,5) │    5.1 │    12.0 │               1.0 │                  1.0 │             1.0 │                0.07 │          15.0 │
+│ East US      │ base        │   10.1 │    23.0 │               2.0 │                  2.0 │             2.0 │                0.15 │          30.0 │
+│ East US      │ alto (×2)   │   20.3 │    47.0 │               4.0 │                  4.0 │             4.0 │                 0.3 │          59.0 │
+└──────────────┴─────────────┴────────┴─────────┴───────────────────┴──────────────────────┴─────────────────┴─────────────────────┴───────────────┘
+┌─────────────────────────────────┬────────────┬─────────────────┐
+│      alcance_auditoria_sql      │ gb_mes_sql │ ingesta_east_us │
+│             varchar             │   double   │     double      │
+├─────────────────────────────────┼────────────┼─────────────────┤
+│ solo tablas de tarjeta (diseño) │        9.6 │            22.0 │
+│ todas las sentencias            │       48.0 │           110.0 │
+└─────────────────────────────────┴────────────┴─────────────────┘

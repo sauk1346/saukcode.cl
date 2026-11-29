@@ -1,0 +1,16 @@
+Evidencia:  EV-LAB-AZ-03
+Fecha:      28-11-2026 16:57:52 -03
+Entorno:    Azure, suscripción Azure for Students, región chilecentral, Azure CLI 2.93.0
+Objetivo:   Requerimiento 4 (prueba positiva): un recurso que cumple ambas reglas sí se despliega
+Esperado:   Creación exitosa; publicNetworkAccess = Disabled y keySource = Microsoft.Keyvault
+Comando:    az storage account create -n stcumple165723 -g rg-andespay-laboratorio -l chilecentral --sku Standard_LRS --kind StorageV2 --public-network-access Disabled --min-tls-version TLS1_2 --allow-blob-public-access false --identity-type UserAssigned --user-identity-id /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-andespay-conciliacion-lab --encryption-key-source Microsoft.Keyvault --encryption-key-vault https://kv-andespay-rzb0d.vault.azure.net/ --encryption-key-name cmk-almacenamiento --key-vault-user-identity-id /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-andespay-conciliacion-lab --query {nombre:name, accesoPublico:publicNetworkAccess, tlsMinimo:minimumTlsVersion, origenClave:encryption.keySource, almacenClaves:encryption.keyVaultProperties.keyVaultUri, identidad:encryption.encryptionIdentity.encryptionUserAssignedIdentity}
+Código de salida: 0
+--- Salida observada ---
+{
+  "accesoPublico": "Disabled",
+  "almacenClaves": "https://kv-andespay-rzb0d.vault.azure.net/",
+  "identidad": "/subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-andespay-conciliacion-lab",
+  "nombre": "stcumple165723",
+  "origenClave": "Microsoft.Keyvault",
+  "tlsMinimo": "TLS1_2"
+}

@@ -1,0 +1,17 @@
+Papel de trabajo P-05_datos_fuera_de_produccion
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  069c9121ec15faa72bc8599773bf5766e255654d37003da1f3f0120f3a391e58
+SHA-256 del resultado:   2a1881be56f2d1b7cb941d5c168533479a350710575fcf5391584f659b1d5b01
+
+┌──────────────────┬───────────┬─────────────┬──────────────┬────────────────┐
+│ primera_consulta │ consultas │ identidades │ filas_leidas │ mayor_consulta │
+│     varchar      │   int64   │    int64    │    int128    │     int32      │
+├──────────────────┼───────────┼─────────────┼──────────────┼────────────────┤
+│ 26-10-2026       │       183 │          18 │        65815 │          48000 │
+└──────────────────┴───────────┴─────────────┴──────────────┴────────────────┘
+┌──────────────────┬─────────┬────────────┬───────┬────────────┐
+│     momento      │ codigo  │  funcion   │ filas │     ip     │
+│     varchar      │ varchar │  varchar   │ int32 │  varchar   │
+├──────────────────┼─────────┼────────────┼───────┼────────────┤
+│ 10-11-2026 16:44 │ EMP-007 │ desarrollo │ 48000 │ 10.30.4.77 │
+└──────────────────┴─────────┴────────────┴───────┴────────────┘

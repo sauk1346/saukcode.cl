@@ -1,0 +1,31 @@
+Papel de trabajo P-02_propietarios_permanentes
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  6f37707713f6ab3d8bcf51e418f085f1993e1dfbc6f1464055b06fe23bbc5afa
+SHA-256 del resultado:   ae9c137af1d0feccf4157d56b552195ad3da967b3336cb6684fb748b4242f07f
+
+┌──────────────────────────┬────────────────┬──────────────┬──────────────┬────────────────┬─────────────────────┐
+│ propietarios_permanentes │ sin_aprobacion │ sin_vigencia │ sin_revision │ de_proveedores │ cuentas_compartidas │
+│          int64           │     int64      │    int64     │    int64     │     int64      │        int64        │
+├──────────────────────────┼────────────────┼──────────────┼──────────────┼────────────────┼─────────────────────┤
+│                       14 │             14 │           14 │           14 │              2 │                   1 │
+└──────────────────────────┴────────────────┴──────────────┴──────────────┴────────────────┴─────────────────────┘
+┌───────────┬────────────┬───────────────────┬────────────┬──────────────────┬──────────────┬──────────┐
+│ id_matriz │   codigo   │       tipo        │   inicio   │ meses_con_el_rol │ aprobado_por │ vigencia │
+│  varchar  │  varchar   │      varchar      │    date    │      int64       │   varchar    │ varchar  │
+├───────────┼────────────┼───────────────────┼────────────┼──────────────────┼──────────────┼──────────┤
+│ P-01      │ svc_deploy │ cuenta compartida │ 2023-04-09 │               43 │ —            │ sin fin  │
+│ P-02      │ PROV-A     │ proveedor         │ 2022-09-21 │               50 │ —            │ sin fin  │
+│ P-03      │ PROV-B     │ proveedor         │ 2024-04-22 │               31 │ —            │ sin fin  │
+│ P-04      │ EMP-015    │ persona           │ 2022-08-29 │               50 │ —            │ sin fin  │
+│ P-05      │ EMP-016    │ persona           │ 2021-05-24 │               66 │ —            │ sin fin  │
+│ P-06      │ EMP-017    │ persona           │ 2023-12-11 │               35 │ —            │ sin fin  │
+│ P-07      │ EMP-018    │ persona           │ 2024-03-20 │               32 │ —            │ sin fin  │
+│ P-08      │ EMP-019    │ persona           │ 2022-08-15 │               51 │ —            │ sin fin  │
+│ P-09      │ EMP-020    │ persona           │ 2023-07-14 │               40 │ —            │ sin fin  │
+│ P-10      │ EMP-021    │ persona           │ 2023-05-15 │               42 │ —            │ sin fin  │
+│ P-11      │ EMP-022    │ persona           │ 2021-10-03 │               61 │ —            │ sin fin  │
+│ P-12      │ EMP-023    │ persona           │ 2021-11-02 │               60 │ —            │ sin fin  │
+│ P-13      │ EMP-024    │ persona           │ 2022-02-27 │               57 │ —            │ sin fin  │
+│ P-14      │ EMP-025    │ persona           │ 2023-02-11 │               45 │ —            │ sin fin  │
+└───────────┴────────────┴───────────────────┴────────────┴──────────────────┴──────────────┴──────────┘
+  14 rows                                                                                    7 columns

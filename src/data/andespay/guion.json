@@ -1,0 +1,235 @@
+{
+  "titulo": "Defensa · Arquitectura y seguridad multinube · Caso 1: AndesPay",
+  "oradores": {
+    "I1": "Diego Orellana",
+    "I2": "Alex Camus",
+    "I3": "Antonio Morales",
+    "I4": "Daniel Otero",
+    "I5": "Francisco Palacios"
+  },
+  "diapositivas": [
+    {
+      "id": "s01",
+      "orador": "I1",
+      "bloque": "Apertura",
+      "titulo": "Portada",
+      "segundos": 10,
+      "beats": [
+        "Buenas tardes, profesor. Presentamos el caso uno: AndesPay, una empresa que procesa pagos con tarjeta para ciento ochenta comercios en Chile, Perú y Colombia.",
+        "AndesPay opera en dos nubes: Azure, donde está casi todo, y AWS, donde cada noche concilia las cuentas con un banco.",
+        "Nuestro encargo fue diseñar la seguridad de esas dos nubes y un procedimiento para auditar quién accede a los datos de tarjeta."
+      ]
+    },
+    {
+      "id": "s02",
+      "orador": "I1",
+      "bloque": "Apertura",
+      "titulo": "La pregunta del banco",
+      "segundos": 25,
+      "beats": [
+        "El principal cliente bancario de AndesPay pone una condición para renovar el contrato: un informe de quién accedió a los datos de tarjeta en los últimos doce meses.",
+        "Hoy AndesPay no puede responder. Los accesos a la base de datos nunca se registraron y lo que existe dura treinta días.",
+        "En quince minutos mostramos por qué, qué cambiamos, cuánto cuesta y qué tiene que decidir la dirección."
+      ]
+    },
+    {
+      "id": "s03",
+      "orador": "I1",
+      "bloque": "1 · Escenario y riesgo",
+      "titulo": "Qué se protege y qué está abierto",
+      "segundos": 65,
+      "beats": [
+        "Lo que se protege son los datos de pago: 4,8 millones de transacciones al mes y el almacén de tokens de tarjeta. Los clasificamos como restringidos, junto con las credenciales y la evidencia.",
+        "El problema no es una vulnerabilidad aislada: son tres puertas abiertas a los mismos datos. Una clave entre nubes de 34 meses, 14 propietarios permanentes y una cuenta compartida cuya contraseña conoce todo Operaciones.",
+        "Y dos debilidades que impiden darse cuenta: registros de 30 días que se pueden borrar y 1.240 alertas que nadie cerró.",
+        "Modelamos las amenazas con STRIDE por componente y flujo, y el riesgo como probabilidad por el mayor impacto en confidencialidad, integridad o disponibilidad.",
+        "Para ordenar el análisis clasificamos siete activos en tres niveles: restringido, confidencial e interno. Restringido son los datos de pago, las credenciales y la evidencia, porque su exposición o su pérdida afecta directamente a los comercios y al banco."
+      ]
+    },
+    {
+      "id": "s04",
+      "orador": "I1",
+      "bloque": "1 · Escenario y riesgo",
+      "titulo": "Los tres riesgos priorizados",
+      "segundos": 80,
+      "beats": [
+        "Los cinco riesgos salen críticos con la escala, así que los ordenamos con un criterio declarado: primero lo que compromete directamente datos de pago y credenciales.",
+        "Primero, la clave IAM: 34 meses sin rotación, en cuatro lugares y con permisos de administrador del bucket. Quien la copie de un pipeline puede leer o borrar los archivos del banco.",
+        "Segundo, el abuso de privilegios: 14 propietarios permanentes, sin aprobación ni revisión, dos de ellos proveedores, y MFA solo fuera de la oficina.",
+        "Tercero, la copia de producción sin enmascarar en preproducción, de hace cinco semanas: datos de tarjeta reales donde trabajan desarrollo y calidad.",
+        "La pérdida de evidencia y la detección tardía se tratan en paralelo, porque de ellas depende la renovación del contrato.",
+        "Esta puntuación no es una probabilidad estadística: es un juicio del grupo, con una escala de uno a tres declarada en el informe.",
+        "Y la responsabilidad compartida no cambia el problema: Microsoft y Amazon protegen su infraestructura, pero las identidades, los permisos y los datos son responsabilidad de AndesPay, servicio por servicio."
+      ]
+    },
+    {
+      "id": "s05",
+      "orador": "I2",
+      "bloque": "2 · Arquitectura objetivo",
+      "titulo": "Arquitectura objetivo: zonas de confianza",
+      "segundos": 75,
+      "beats": [
+        "Mantuvimos lo que AndesPay ya tiene: Azure como nube principal y AWS para la conciliación. Lo que cambia es cómo se cruzan las zonas.",
+        "Hay un solo borde público, Front Door con WAF; todo lo demás es privado. La base de datos, el almacén de tokens y el bucket ya no aceptan tráfico de internet.",
+        "Entre Azure y AWS hay una VPN con dos túneles y un punto de enlace privado de S3. La única excepción declarada es el banco, que entrega desde su propia infraestructura con un rol acotado.",
+        "Y la evidencia vive aparte: una suscripción y una cuenta de auditoría que solo administra Seguridad. Operaciones genera los registros, pero no puede tocarlos.",
+        "Los puntos de decisión de política son Entra ID y STS; los de aplicación, el WAF, APIM, el bucket y los roles.",
+        "Preproducción y laboratorio replican solo lo necesario, en redes separadas y sin datos reales: trabajan con datos sintéticos.",
+        "Cada flecha del diagrama indica si transporta datos, identidad o registros, y cada zona tiene su punto de aplicación de política, para que ninguna conexión quede sin control."
+      ]
+    },
+    {
+      "id": "s06",
+      "orador": "I2",
+      "bloque": "2 · Arquitectura objetivo",
+      "titulo": "Cada decisión tiene un costo",
+      "segundos": 55,
+      "beats": [
+        "Quitar los accesos públicos se respalda en SE:06, red y segmentación, del pilar Seguridad.",
+        "El pilar perjudicado es Optimización de costos: la VPN cuesta del orden de 0,26 dólares por hora entre las dos nubes, unos 190 dólares al mes, más el punto de enlace. También Confiabilidad: es un componente más que puede fallar antes del cierre de las 06:00, y por eso son dos túneles.",
+        "Lo aceptamos porque la alternativa, filtrar por IP, deja el bucket alcanzable desde internet, que es justo el hallazgo de partida.",
+        "Las políticas heredadas impiden que alguien vuelva a crear un recurso público o sin clave propia.",
+        "La cifra sale de precios de lista: cerca de ciento noventa dólares por la VPN en las dos nubes y treinta y uno por el punto de enlace en dos zonas.",
+        "En rendimiento, la VPN agrega una latencia pequeña al lote nocturno, que se mide antes y después del cambio contra el cierre de las 06:00."
+      ]
+    },
+    {
+      "id": "s07",
+      "orador": "I2",
+      "bloque": "2 · Arquitectura objetivo",
+      "titulo": "Probado en Azure",
+      "segundos": 50,
+      "beats": [
+        "Esa regla no se quedó en el papel. La desplegamos en una suscripción de estudiante.",
+        "Azure rechazó una cuenta de almacenamiento pública y otra sin clave del cliente, y aceptó la que cumplía ambas. Los rechazos quedaron en el registro de actividad con usuario y hora.",
+        "Y hubo un resultado que no buscábamos: Azure no nos dejó crear nada hasta usar MFA. Es exactamente el criterio que proponemos para H3.",
+        "Lo que no pudimos probar en esa cuenta fue PIM ni el acceso condicional, porque exigen administrar el directorio, que es de INACAP. Lo declaramos en el informe: esas partes quedan validadas en código, no desplegadas.",
+        "Cada prueba quedó como evidencia en texto y con capturas del portal, y al terminar se eliminaron todos los recursos, para no dejar costos ni accesos abiertos."
+      ]
+    },
+    {
+      "id": "s08",
+      "orador": "I3",
+      "bloque": "3 · Identidad y acceso",
+      "titulo": "Federación: sin claves entre nubes",
+      "segundos": 80,
+      "beats": [
+        "La clave IAM se elimina. El trabajador de conciliación tiene una identidad administrada y pide a Entra ID un token para una audiencia dedicada a AWS.",
+        "STS valida firma, emisor, vigencia, audiencia y sujeto, y entrega credenciales por 900 segundos.",
+        "Hay dos barreras para que otra carga no asuma el rol: Entra ID solo emite ese token a esa identidad, y la política de confianza exige su sujeto exacto, sin comodines.",
+        "Si mañana se filtra el repositorio de pipelines, el atacante no encuentra claves. Si fabrica un token con su propia clave, la firma no corresponde y se rechaza. Lo probamos con siete casos y los siete dieron el resultado esperado.",
+        "Además, la aplicación de Entra ID fija tokens de la versión uno. Lo verificamos en la documentación de AWS: si el token trajera el campo de parte autorizada, STS lo usaría como audiencia y rechazaría al trabajador.",
+        "La Lambda, que corre dentro de AWS, tiene su propio rol de ejecución, y el pipeline que la despliega también se federa: ningún pipeline guarda claves de AWS."
+      ]
+    },
+    {
+      "id": "s09",
+      "orador": "I3",
+      "bloque": "3 · Identidad y acceso",
+      "titulo": "Nada permanente: una política en código",
+      "segundos": 60,
+      "beats": [
+        "De los 14 propietarios, ninguno queda permanente. svc_deploy se elimina; los proveedores pierden el rol y pasan a elegibles; las otras once cuentas, que el caso no identifica, se convierten en elegibles y se recertifican en treinta días.",
+        "Esta es la política en Terraform: activación de dos horas como máximo, con justificación, ticket, MFA resistente al phishing y aprobación de otra persona.",
+        "Para personas exigimos AAL2 con un factor resistente al phishing, FIDO2, para administradores y proveedores. No afirmamos AAL3.",
+        "La matriz de roles separa funciones: quien solicita no aprueba, quien administra identidades no opera producción, y Seguridad custodia los registros que genera Operaciones, sin que Operaciones pueda tocarlos.",
+        "El costo es la licencia: PIM y el acceso condicional por riesgo exigen Entra ID P2, diez dólares por usuario al mes. Por eso proponemos aplicar las reglas de riesgo solo a los perfiles privilegiados y a los proveedores."
+      ]
+    },
+    {
+      "id": "s10",
+      "orador": "I3",
+      "bloque": "3 · Identidad y acceso",
+      "titulo": "Acceso de emergencia",
+      "segundos": 40,
+      "beats": [
+        "Hay dos cuentas de emergencia, solo en la nube, con llaves FIDO2 guardadas en dos cajas fuertes por custodios que no son administradores.",
+        "Cualquier inicio de sesión dispara una alerta crítica. En los datos de prueba, el único uso del año se alertó en 3,4 minutos y Seguridad lo revisó en 7,1 horas.",
+        "La alerta se evalúa cada cinco minutos, con una meta de quince minutos hasta el aviso y veinticuatro horas hasta la revisión. Y cada noventa días se prueban las cuentas, para no descubrir en una emergencia real que una llave no funciona.",
+        "Las dos cuentas existen justamente para que, si falla el acceso condicional, AndesPay no quede sin administradores."
+      ]
+    },
+    {
+      "id": "s11",
+      "orador": "I4",
+      "bloque": "4 · Procedimiento de auditoría",
+      "titulo": "De 30 a 400 días de evidencia",
+      "segundos": 60,
+      "beats": [
+        "El plan de registros cubre cinco fuentes: inicios de sesión, actividad de Azure, auditoría de la base de datos, CloudTrail y alertas.",
+        "Noventa días consultables y cuatrocientos en total, con una copia que nadie puede borrar. Ninguna norma fija el plazo: los 400 días son nuestra decisión para cubrir los doce meses del banco con margen.",
+        "El costo estimado es de 30 a 57 dólares al mes. La decisión que lo contiene es auditar solo las tablas de tarjeta: auditar toda la base costaría cinco veces más.",
+        "Los registros se guardan en una suscripción y en una cuenta de auditoría separadas. En AWS, los originales quedan con Object Lock en modo cumplimiento, que nadie puede borrar antes de tiempo, ni siquiera el administrador principal de la cuenta.",
+        "El costo está calculado con supuestos explícitos: unas ciento sesenta mil transacciones al día, dos sentencias auditadas por transacción y un kilobyte por evento."
+      ]
+    },
+    {
+      "id": "s12",
+      "orador": "I4",
+      "bloque": "4 · Procedimiento de auditoría",
+      "titulo": "La respuesta al banco",
+      "segundos": 70,
+      "beats": [
+        "Esta es la consulta que responde la pregunta del banco. La ejecutamos ahora sobre doce meses de registros sintéticos.",
+        "Encuentra dos situaciones: una lectura de 135.000 filas de tokens a las 2:42 de la mañana y un proveedor que consultó transacciones sin ticket.",
+        "El informe al banco tiene dos partes. La primera dice la verdad: con lo que existe hoy no se puede opinar sobre el año pasado. La segunda muestra el procedimiento con su muestreo: el cien por ciento de lo riesgoso y cinco accesos al azar por mes, con una semilla que permite repetirlo.",
+        "Los datos son sintéticos, y lo decimos con claridad: el caso no entrega registros, y nadie puede reconstruir un año de accesos que nunca se registró. Por eso el generador siembra quince situaciones a propósito, y las pruebas demuestran que el procedimiento las encuentra.",
+        "En total ejecutamos once pruebas de auditoría, más del doble de las cinco exigidas, y cada una deja un papel de trabajo con su huella, para que otro auditor pueda repetirla."
+      ]
+    },
+    {
+      "id": "s13",
+      "orador": "I4",
+      "bloque": "4 · Procedimiento de auditoría",
+      "titulo": "¿Cómo sabe el banco que no se alteró?",
+      "segundos": 50,
+      "beats": [
+        "Cada hora se sella una huella del registro en el almacenamiento inmutable; en AWS, CloudTrail firma sus resúmenes y se comprueban con validate-logs.",
+        "La prueba recalculó las 1.828 huellas y encontró la única alterada: justo la hora de la lectura masiva, donde alguien borró tres eventos.",
+        "Los controles que lo sustentan son AU-9, protección de la información de auditoría, y AU-6, revisión y reporte.",
+        "Para el banco, la prueba de integridad es tan importante como la lista de accesos: una lista que se puede editar no demuestra nada."
+      ]
+    },
+    {
+      "id": "s14",
+      "orador": "I5",
+      "bloque": "5 · Evaluación y remediación",
+      "titulo": "¿Funciona el procedimiento?",
+      "segundos": 85,
+      "beats": [
+        "Evaluamos cada control con los métodos de SP 800-53A: examinar y probar. No hicimos entrevistas porque no hay a quién entrevistar, y lo declaramos.",
+        "El procedimiento detectó 14 de los 15 casos sembrados: 93 por ciento. Es un techo, no una medición independiente, porque los sembramos nosotros.",
+        "El que no detecta es el escenario que nos falta: un abuso hecho a través de la propia API de autorización, porque sus lecturas solo se miran como volumen diario. Para cubrirlo, proponemos un rango normal por comercio y una alerta sobre un 25 por ciento.",
+        "Medimos seis indicadores con fórmula, meta y fuente. Hoy, por ejemplo, ninguna de las 1.240 alertas está atendida.",
+        "La evaluación separa dos preguntas. La primera es si cada control se cumple hoy en AndesPay: según los hechos del caso, ninguno se cumple. La segunda es hasta dónde probamos el diseño: con simulación, con el laboratorio en Azure o con código validado.",
+        "De los veinticinco controles seleccionados, veintidós tienen una prueba ejecutada: ochenta y ocho por ciento de cobertura.",
+        "Cada indicador tiene fórmula, meta y fuente del dato, para que la dirección pueda revisar cada mes si el procedimiento funciona."
+      ]
+    },
+    {
+      "id": "s15",
+      "orador": "I5",
+      "bloque": "5 · Evaluación y remediación",
+      "titulo": "Remediación priorizada",
+      "segundos": 50,
+      "beats": [
+        "La remediación sigue la severidad: primero la clave IAM, en siete días, y la copia sin enmascarar, en cuarenta y ocho horas.",
+        "Cada hallazgo tiene responsable, plazo y un criterio de cierre que se puede verificar. Por ejemplo, la clave se cierra cuando, en AWS real, STS acepta al trabajador y rechaza a otra identidad.",
+        "El plazo de la clave tiene dos etapas: en siete días se activa la federación y se elimina la clave; en treinta, se completa la red privada con la VPN.",
+        "Y la lectura masiva con eventos borrados que vimos en los datos de prueba se trataría como un incidente: se preserva el archivo inmutable como evidencia y, si tiene efectos significativos, se reporta al CSIRT Nacional dentro de tres horas."
+      ]
+    },
+    {
+      "id": "s16",
+      "orador": "I5",
+      "bloque": "5 · Evaluación y remediación",
+      "titulo": "Lo que se pide a la dirección",
+      "segundos": 45,
+      "beats": [
+        "Pedimos cuatro decisiones: eliminar la clave IAM en siete días; retirar los catorce accesos permanentes en treinta, licenciando PIM; aprobar el plan de registros de 400 días y su costo; y nombrar a Seguridad responsable de las alertas y del informe al banco.",
+        "El diseño quedó validado en código, probado en simulación y, en parte, desplegado en Azure. Su eficacia real se comprobará con los criterios de cierre de cada hallazgo.",
+        "Con eso, de 34 meses pasamos a ninguna clave estática, de 14 a ningún propietario permanente y de 30 a 400 días de evidencia. Gracias."
+      ]
+    }
+  ]
+}

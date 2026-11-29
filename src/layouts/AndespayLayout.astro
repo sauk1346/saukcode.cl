@@ -1,0 +1,92 @@
+---
+// Layout del subsitio provisional /andespay (TI3V62, evaluación 2, caso 1).
+// Independiente del sitio: sin Navbar, sin buscador y fuera de buscadores
+// (noindex, sin data-pagefind-body y excluido del sitemap).
+import '../styles/global.css';
+import '../styles/andespay.css';
+import { BASE } from '../lib/andespay.js';
+
+const { title, description = 'Material de estudio del Caso 1 · AndesPay (TI3V62, evaluación 2).', ancho = 'normal' } = Astro.props;
+
+const SECCIONES = [
+  { href: `${BASE}/`, texto: 'Inicio' },
+  { href: `${BASE}/instrucciones/`, texto: 'Instrucciones' },
+  { href: `${BASE}/informe/`, texto: 'Informe' },
+  { href: `${BASE}/codigo/`, texto: 'Código' },
+  { href: `${BASE}/auditoria/`, texto: 'Auditoría' },
+  { href: `${BASE}/laboratorio/`, texto: 'Laboratorio' },
+  { href: `${BASE}/defensa/`, texto: 'Defensa' },
+  { href: `${BASE}/glosario/`, texto: 'Glosario' },
+  { href: `${BASE}/videos/`, texto: 'Videos' },
+];
+
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const activa = (href) => (href === `${BASE}/` ? ruta === href : ruta.startsWith(href));
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{title ? `${title} · AndesPay` : 'Caso 1 · AndesPay'}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark', 'dark-mode-override');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <header class="ap-header">
+      <div class="ap-header-in">
+        <a href={`${BASE}/`} class="ap-brand">
+          <span class="ap-brand-tag">TI3V62 · EVAL 2</span>
+          <span class="ap-brand-name">Caso 1 · AndesPay</span>
+        </a>
+        <button class="ap-theme pixel-press" aria-label="Cambiar entre tema claro y oscuro">
+          <span class="dark:hidden">Oscuro</span><span class="hidden dark:inline">Claro</span>
+        </button>
+      </div>
+      <nav class="ap-nav" aria-label="Secciones">
+        <ul>
+          {
+            SECCIONES.map((s) => (
+              <li>
+                <a href={s.href} aria-current={activa(s.href) ? 'page' : undefined}>
+                  {s.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main class:list={['ap-main', ancho === 'ancho' && 'ap-main-ancho']}>
+      <slot />
+    </main>
+
+    <footer class="ap-footer">
+      Material de estudio del grupo · Gestión de Seguridad de la Información (TI3V62) · Defensa: 30-11-2026 ·
+      Sitio provisional
+    </footer>
+
+    <script is:inline>
+      document.querySelector('.ap-theme').addEventListener('click', function () {
+        var el = document.documentElement;
+        var dark = el.classList.toggle('dark');
+        el.classList.toggle('dark-mode-override', dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+      // La sección activa queda a la vista en el menú horizontal del móvil
+      var act = document.querySelector('.ap-nav [aria-current]');
+      if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+    </script>
+  </body>
+</html>

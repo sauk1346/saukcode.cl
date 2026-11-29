@@ -1,0 +1,31 @@
+Papel de trabajo P-04_despliegues_no_atribuibles
+Ejecutado: 28-11-2026 18:33 · Motor: DuckDB v2.0.1 (Cyanoptera) 8d78114e90 · Datos: SINTÉTICOS (01_generar_datos.sql)
+SHA-256 de la consulta:  b4858f3e9617f05f7272a76569721206fc368caa8ece1e3abacf437e8e68a728
+SHA-256 del resultado:   83814ee0c4e8711b8921398b00207d19f775f6fb5b1727ac81dc5bbabc2dae36
+
+┌──────────┬─────────────┬─────────────────────────┬───────────────────┐
+│ ambiente │ despliegues │ sin_ejecutor_individual │ pct_no_atribuible │
+│ varchar  │    int64    │          int64          │      double       │
+├──────────┼─────────────┼─────────────────────────┼───────────────────┤
+│ lab      │         198 │                     198 │             100.0 │
+│ preprod  │         367 │                     367 │             100.0 │
+│ prod     │         197 │                     197 │             100.0 │
+└──────────┴─────────────┴─────────────────────────┴───────────────────┘
+┌──────────────────┬────────────────┬─────────┬─────────────────┬────────────┐
+│      inicio      │       ip       │   red   │   aplicacion    │   metodo   │
+│     varchar      │    varchar     │ varchar │     varchar     │  varchar   │
+├──────────────────┼────────────────┼─────────┼─────────────────┼────────────┤
+│ 06-02-2026 22:37 │ 186.39.102.126 │ externa │ Portal de Azure │ contraseña │
+│ 03-03-2026 22:02 │ 186.18.181.115 │ externa │ Portal de Azure │ contraseña │
+│ 28-03-2026 21:44 │ 186.56.1.183   │ externa │ Portal de Azure │ contraseña │
+│ 22-04-2026 22:59 │ 186.69.216.98  │ externa │ Portal de Azure │ contraseña │
+│ 17-05-2026 22:02 │ 186.50.161.9   │ externa │ Portal de Azure │ contraseña │
+│ 11-06-2026 21:52 │ 186.24.197.127 │ externa │ Portal de Azure │ contraseña │
+│ 06-07-2026 21:37 │ 186.67.108.122 │ externa │ Portal de Azure │ contraseña │
+│ 31-07-2026 22:45 │ 186.39.26.138  │ externa │ Portal de Azure │ contraseña │
+│ 25-08-2026 22:40 │ 186.40.131.243 │ externa │ Portal de Azure │ contraseña │
+│ 19-09-2026 21:31 │ 186.69.164.74  │ externa │ Portal de Azure │ contraseña │
+│ 14-10-2026 22:03 │ 186.85.20.74   │ externa │ Portal de Azure │ contraseña │
+│ 08-11-2026 22:56 │ 186.72.201.151 │ externa │ Portal de Azure │ contraseña │
+└──────────────────┴────────────────┴─────────┴─────────────────┴────────────┘
+  12 rows                                                          5 columns

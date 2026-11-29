@@ -1,0 +1,14 @@
+Evidencia:  EV-LAB-AZ-05
+Fecha:      28-11-2026 17:00:02 -03
+Entorno:    Azure, suscripción Azure for Students, región chilecentral, Azure CLI 2.93.0
+Objetivo:   Trazabilidad (SE:10): cada intento rechazado queda en el registro de actividad de Azure
+Esperado:   Eventos Microsoft.Authorization/policies/deny/action de las pruebas 1 y 2, con quién y cuándo
+Comando:    az monitor activity-log list -g rg-andespay-laboratorio --offset 2h --query [?operationName.value=='Microsoft.Authorization/policies/deny/action'].{fecha:eventTimestamp, operacion:operationName.value, quien:caller, recurso:resourceId, estado:status.value} -o table
+Código de salida: 0
+--- Salida observada ---
+Fecha                         Operacion                                     Quien                            Recurso                                                                                                                                                 Estado
+----------------------------  --------------------------------------------  -------------------------------  ------------------------------------------------------------------------------------------------------------------------------------------------------  --------
+2026-11-28T19:57:18.2028329Z  Microsoft.Authorization/policies/deny/action  <correo del integrante>  /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.Storage/storageAccounts/stsincmk165714   Failed
+2026-11-28T19:57:03.6071459Z  Microsoft.Authorization/policies/deny/action  <correo del integrante>  /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio/providers/Microsoft.Storage/storageAccounts/stpublica165700  Failed
+2026-11-28T19:49:27.2817145Z  Microsoft.Authorization/policies/deny/action  <correo del integrante>  /subscriptions/<suscripcion>/resourcegroups/rg-andespay-laboratorio                                                              Failed
+2026-11-28T19:37:01.4130322Z  Microsoft.Authorization/policies/deny/action  <correo del integrante>  /subscriptions/<suscripcion>/resourceGroups/rg-andespay-laboratorio                                                              Failed

@@ -1,0 +1,59 @@
+---
+import AndespayLayout from '../../layouts/AndespayLayout.astro';
+import ModuloExplicado from '../../components/features/andespay/ModuloExplicado.astro';
+import { formato, fuente, escapar } from '../../lib/andespay.js';
+import modulo from '../../data/andespay/explicaciones/laboratorio.js';
+
+const CAPTURAS = [
+  ['CAP-01_asignaciones_de_directivas.png', 'CAP-01', 'Las dos asignaciones de AndesPay en la suscripción, junto a la restricción de regiones que trae Azure for Students.', 'EV-LAB-AZ-01 y 02'],
+  ['CAP-02_regla_sin_acceso_publico.png', 'CAP-02', 'La regla «sin acceso público» en JSON, con notEquals Disabled y efecto deny.', 'Requerimiento 4'],
+  ['CAP-03_registro_de_actividad.png', 'CAP-03', 'Registro de actividad: las acciones «deny» de la política y la creación y eliminación de la cuenta conforme.', 'EV-LAB-AZ-05'],
+  ['CAP-04_roles_almacen_de_claves.png', 'CAP-04', 'Roles del almacén de claves: la identidad administrada tiene un solo rol, con alcance «Este recurso».', 'EV-LAB-AZ-04'],
+];
+---
+
+<AndespayLayout title="Laboratorio" ancho="ancho">
+  <h1>{modulo.titulo}</h1>
+  <p class="ap-lead" set:html={formato(modulo.resumen)} />
+  <div class="ap-como" style="max-width:44rem">
+    <b>Es como</b> <span set:html={formato(modulo.comoEs)} />
+  </div>
+
+  <div class="ap-nota" style="max-width:52rem">
+    <b>Qué no demuestra.</b> Grupos de administración, PIM, acceso condicional ni cuentas de emergencia: exigen
+    administrar el directorio, que es de INACAP. Las políticas se asignaron a la suscripción y no al grupo de
+    administración raíz del diseño; el mecanismo de herencia es el mismo. Solo se probaron cuentas de almacenamiento
+    como recurso representativo.
+  </div>
+
+  <h2 id="evidencias">Las seis evidencias</h2>
+  {
+    modulo.evidencias.map((e) => (
+      <details class="ap-det" id={e.id.toLowerCase()}>
+        <summary>
+          <span>
+            <code>{e.id}</code>
+            <span style="font-weight:400"> · <span set:html={formato(e.queMuestra)} /></span>
+          </span>
+        </summary>
+        <div class="ap-det-body">
+          <pre class="ap-plano" set:html={escapar(fuente(e.archivo))} />
+        </div>
+      </details>
+    ))
+  }
+
+  <h2 id="capturas">Capturas del portal de Azure</h2>
+  <p>Tomadas el 28-11-2026, antes de eliminar los recursos. En esta copia se taparon el nombre y el correo de la cuenta que ejecutó el laboratorio; el informe entregado los muestra como evidencia de autoría.</p>
+  {
+    CAPTURAS.map(([archivo, id, texto, respalda]) => (
+      <figure class="ap-fig" style="max-width:60rem">
+        <a href={`/andespay/img/${archivo}`}><img src={`/andespay/img/${archivo}`} alt={`${id}: ${texto}`} loading="lazy" /></a>
+        <figcaption><b>{id}</b> · {texto} Respalda: {respalda}.</figcaption>
+      </figure>
+    ))
+  }
+
+  <h2>El código desplegado</h2>
+  <ModuloExplicado modulo={modulo} />
+</AndespayLayout>
