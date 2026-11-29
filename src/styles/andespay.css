@@ -685,6 +685,10 @@ a.ap-term {
 .ap-dialogo-t {
   font-weight: 700;
   color: var(--primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 .ap-dialogo p {
   margin: 0.25rem 0 0.5rem;

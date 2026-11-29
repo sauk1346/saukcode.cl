@@ -12,7 +12,8 @@ const bloques = INTEGRANTES.map((i) => {
     .map((d, idx) => ({ ...d, numero: idx + 1 }))
     .filter((d) => d.orador === i.id);
   // Preguntas para armar el diálogo, con el número y título de sus diapositivas
-  const preguntas = (PREGUNTAS_DIALOGO[i.id] ?? []).map((g) => {
+  const dialogo = PREGUNTAS_DIALOGO[i.id];
+  const preguntas = (dialogo?.grupos ?? []).map((g) => {
     const ds = g.diapositivas.map((id) => diapositivas.find((d) => d.id === id));
     if (ds.includes(undefined)) throw new Error(`andespay: diapositiva inexistente en las preguntas de ${i.id}`);
     const nums = ds.map((d) => d.numero);
@@ -21,7 +22,7 @@ const bloques = INTEGRANTES.map((i) => {
       etiqueta: `${nums.length > 1 ? 'Diapositivas' : 'Diapositiva'} ${nums.join(' y ')} · ${ds.map((d) => d.titulo).join(' · ')}`,
     };
   });
-  return { ...i, diapositivas, preguntas, segundos: diapositivas.reduce((a, d) => a + d.segundos, 0) };
+  return { ...i, diapositivas, preguntas, propuesta: dialogo?.origen === 'propuesta', segundos: diapositivas.reduce((a, d) => a + d.segundos, 0) };
 });
 const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
 ---
@@ -76,8 +77,18 @@ const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
         <h3 id={`bloque-${b.n}`}>Bloque {b.n} · {b.bloque} <span class="ap-chip">{b.nombre}</span></h3>
         {b.preguntas.length > 0 && (
           <div class="ap-box ap-dialogo" id={`dialogo-${b.n}`}>
-            <div class="ap-dialogo-t">Preguntas para armar tu diálogo</div>
-            <p>Respóndelas con tus palabras: tus respuestas son lo que dices en esas diapositivas.</p>
+            <div class="ap-dialogo-t">
+              Preguntas para armar tu diálogo
+              {b.propuesta && (
+                <span class="ap-chip ap-chip-nuevo" title="Redactadas a partir del guion; el grupo aún no las revisa">
+                  Propuesta · por revisar
+                </span>
+              )}
+            </div>
+            <p>
+              Respóndelas con tus palabras: tus respuestas son lo que dices en esas diapositivas.
+              {b.propuesta && ' Estas preguntas salen del guion y aún no las revisa el grupo: cámbialas si no calzan con tu parte.'}
+            </p>
             {b.preguntas.map((g) => (
               <>
                 <div class="ap-dialogo-g">{g.etiqueta}</div>
