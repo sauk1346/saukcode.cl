@@ -1,7 +1,7 @@
 ---
 import AndespayLayout from '../../layouts/AndespayLayout.astro';
 import ModuloExplicado from '../../components/features/andespay/ModuloExplicado.astro';
-import { formato, fuente, escapar } from '../../lib/andespay.js';
+import { formato, fuente, escapar, BASE } from '../../lib/andespay.js';
 import modulo from '../../data/andespay/explicaciones/laboratorio.js';
 
 const CAPTURAS = [
@@ -48,7 +48,7 @@ const CAPTURAS = [
   {
     CAPTURAS.map(([archivo, id, texto, respalda]) => (
       <figure class="ap-fig" style="max-width:60rem">
-        <a href={`/andespay/img/${archivo}`}><img src={`/andespay/img/${archivo}`} alt={`${id}: ${texto}`} loading="lazy" /></a>
+        <a href={`${BASE}/img/${archivo}`}><img src={`${BASE}/img/${archivo}`} alt={`${id}: ${texto}`} loading="lazy" /></a>
         <figcaption><b>{id}</b> · {texto} Respalda: {respalda}.</figcaption>
       </figure>
     ))

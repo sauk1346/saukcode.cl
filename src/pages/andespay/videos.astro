@@ -1,4 +1,5 @@
 ---
+import { BASE } from '../../lib/andespay.js';
 import AndespayLayout from '../../layouts/AndespayLayout.astro';
 import { VIDEOS } from '../../data/andespay/videos.js';
 
@@ -42,7 +43,7 @@ const grupos = [...new Set(VIDEOS.map((v) => v.grupo))];
   }
 
   <div class="ap-nota">
-    Los términos de cada glosario en video también están por escrito en el <a href="/andespay/glosario/">glosario</a>,
+    Los términos de cada glosario en video también están por escrito en el <a href={`${BASE}/glosario/`}>glosario</a>,
     marcados como esenciales de cada integrante.
   </div>
 </AndespayLayout>

@@ -1,5 +1,5 @@
 ---
-// Layout del subsitio provisional /andespay (TI3V62, evaluación 2, caso 1).
+// Layout del subsitio provisional andespay.saukcode.cl (TI3V62, evaluación 2, caso 1).
 // Independiente del sitio: sin Navbar, sin buscador y fuera de buscadores
 // (noindex, sin data-pagefind-body y excluido del sitemap).
 import '../styles/global.css';
@@ -20,7 +20,8 @@ const SECCIONES = [
   { href: `${BASE}/videos/`, texto: 'Videos' },
 ];
 
-const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+// Las páginas se generan bajo /andespay/; se compara contra la ruta pública
+const ruta = Astro.url.pathname.replace(/^\/andespay(?=\/|$)/, BASE).replace(/\/?$/, '/');
 const activa = (href) => (href === `${BASE}/` ? ruta === href : ruta.startsWith(href));
 ---
 

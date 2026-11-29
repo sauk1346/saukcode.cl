@@ -23,7 +23,7 @@ const PIEZAS = [
 
   <ul class="ap-descargas">
     <li>
-      <a href="/andespay/docs/informe-caso-1-andespay.pdf">
+      <a href={`${BASE}/docs/informe-caso-1-andespay.pdf`}>
         <span class="ap-ext">PDF</span>
         <span>Informe del caso 1<small>Mismo texto que la versión del aula virtual · 75 páginas · con nombre y correo tapados en las capturas del anexo C</small></span>
       </a>
@@ -59,11 +59,11 @@ const PIEZAS = [
 
   <h2 id="figuras">Las dos figuras</h2>
   <figure class="ap-fig">
-    <a href="/andespay/img/figura-1-arquitectura.png"><img src="/andespay/img/figura-1-arquitectura.png" alt="Diagrama de la arquitectura objetivo con sus zonas de confianza" loading="lazy" /></a>
+    <a href={`${BASE}/img/figura-1-arquitectura.png`}><img src={`${BASE}/img/figura-1-arquitectura.png`} alt="Diagrama de la arquitectura objetivo con sus zonas de confianza" loading="lazy" /></a>
     <figcaption>Figura 1 · Arquitectura objetivo con zonas de confianza (pieza E3). Clic para ampliar.</figcaption>
   </figure>
   <figure class="ap-fig">
-    <a href="/andespay/img/figura-2-federacion.png"><img src="/andespay/img/figura-2-federacion.png" alt="Diagrama del flujo de federación de identidad entre Azure y AWS" loading="lazy" /></a>
+    <a href={`${BASE}/img/figura-2-federacion.png`}><img src={`${BASE}/img/figura-2-federacion.png`} alt="Diagrama del flujo de federación de identidad entre Azure y AWS" loading="lazy" /></a>
     <figcaption>Figura 2 · Federación de identidad entre Azure y AWS: emisión del token y validación de la confianza. Clic para ampliar.</figcaption>
   </figure>
 </AndespayLayout>

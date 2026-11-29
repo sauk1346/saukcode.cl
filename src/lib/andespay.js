@@ -9,7 +9,10 @@ import 'prismjs/components/prism-bash.js';
 import 'prismjs/components/prism-json.js';
 import glosario from '../data/andespay/glosario.json';
 
-export const BASE = '/andespay';
+// Base de los enlaces. En producción el subsitio se sirve en la raíz de
+// andespay.saukcode.cl (nginx apunta a dist/andespay/), así que va vacía; en
+// desarrollo las páginas siguen en localhost:4321/andespay/.
+export const BASE = import.meta.env.DEV ? '/andespay' : '';
 
 export const INTEGRANTES = [
   { id: 'I1', n: 1, nombre: 'Diego Orellana', bloque: 'Escenario y riesgo', diapositivas: '1 a 4', enVivo: '—' },

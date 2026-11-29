@@ -23,11 +23,11 @@ const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
   </p>
 
   <ul class="ap-descargas">
-    <li><a href="/andespay/docs/defensa.pdf"><span class="ap-ext">PDF</span><span>Presentación<small>16 diapositivas</small></span></a></li>
-    <li><a href="/andespay/docs/defensa.pptx"><span class="ap-ext">PPTX</span><span>Presentación editable<small>Lo que dice cada uno está en las notas</small></span></a></li>
-    <li><a href="/andespay/docs/transcripcion-defensa.pdf"><span class="ap-ext">PDF</span><span>Transcripción del video<small>Cada frase con su minuto, por integrante</small></span></a></li>
-    <li><a href="/andespay/docs/banco-preguntas.pdf"><span class="ap-ext">PDF</span><span>Banco de preguntas<small>Las 5 del caso y las probables por bloque</small></span></a></li>
-    <li><a href="/andespay/docs/contexto.pdf"><span class="ap-ext">PDF</span><span>Resumen del caso<small>Diapositivas del video de contexto</small></span></a></li>
+    <li><a href={`${BASE}/docs/defensa.pdf`}><span class="ap-ext">PDF</span><span>Presentación<small>16 diapositivas</small></span></a></li>
+    <li><a href={`${BASE}/docs/defensa.pptx`}><span class="ap-ext">PPTX</span><span>Presentación editable<small>Lo que dice cada uno está en las notas</small></span></a></li>
+    <li><a href={`${BASE}/docs/transcripcion-defensa.pdf`}><span class="ap-ext">PDF</span><span>Transcripción del video<small>Cada frase con su minuto, por integrante</small></span></a></li>
+    <li><a href={`${BASE}/docs/banco-preguntas.pdf`}><span class="ap-ext">PDF</span><span>Banco de preguntas<small>Las 5 del caso y las probables por bloque</small></span></a></li>
+    <li><a href={`${BASE}/docs/contexto.pdf`}><span class="ap-ext">PDF</span><span>Resumen del caso<small>Diapositivas del video de contexto</small></span></a></li>
     <li><a href={simulacion.url} target="_blank" rel="noopener noreferrer"><span class="ap-ext">VIDEO</span><span>Simulación de la defensa<small>YouTube · {simulacion.duracion}</small></span></a></li>
   </ul>
 
@@ -46,7 +46,7 @@ const simulacion = VIDEOS.find((v) => v.grupo === 'Defensa');
               <td>{b.diapositivas.map((d) => d.numero).join(", ")}</td>
               <td>{mmss(b.segundos)}</td>
               <td>{b.enVivo}</td>
-              <td><a href={videoGlosario(b.id).url} target="_blank" rel="noopener noreferrer">Video</a> · <a href={`/andespay/docs/glosario-${b.n}.pdf`}>PDF</a></td>
+              <td><a href={videoGlosario(b.id).url} target="_blank" rel="noopener noreferrer">Video</a> · <a href={`${BASE}/docs/glosario-${b.n}.pdf`}>PDF</a></td>
             </tr>
           ))
         }

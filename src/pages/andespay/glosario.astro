@@ -1,6 +1,6 @@
 ---
 import AndespayLayout from '../../layouts/AndespayLayout.astro';
-import { glosario, INTEGRANTES, normalizar, formato } from '../../lib/andespay.js';
+import { glosario, INTEGRANTES, normalizar, formato, BASE } from '../../lib/andespay.js';
 import { videoGlosario } from '../../data/andespay/videos.js';
 
 const CATEGORIAS = {
@@ -165,26 +165,26 @@ const familias = [...new Set(glosario.nist.map((c) => c.familia))];
     <table class="ap-tabla">
       <thead><tr><th style="width:11rem">Código</th><th>Qué identifica</th><th style="width:11rem">Dónde verlo</th></tr></thead>
       <tbody>
-        <tr><td><code>H1</code> a <code>H7</code></td><td>Los siete hallazgos de la revisión preliminar del caso.</td><td><a href="/andespay/informe/#hallazgos">Informe</a></td></tr>
-        <tr><td><code>E1</code> a <code>E7</code></td><td>Las siete piezas que la guía exige en el informe.</td><td><a href="/andespay/informe/#piezas">Informe</a></td></tr>
-        <tr><td><code>AND-01</code> a <code>AND-06</code></td><td>Las reglas de acceso condicional de Entra ID (incluye AND-02b).</td><td><a href="/andespay/codigo/entra/#02-acceso-condicional">Código · Entra</a></td></tr>
-        <tr><td><code>C1</code> a <code>C7</code></td><td>Los siete casos de la prueba de federación entre Azure y AWS.</td><td><a href="/andespay/codigo/pruebas/">Código · Pruebas</a></td></tr>
-        <tr><td><code>P-01</code> a <code>P-10</code></td><td>Las diez pruebas de auditoría (papeles de trabajo).</td><td><a href="/andespay/auditoria/">Auditoría</a></td></tr>
-        <tr><td><code>M-01</code>, <code>C-01</code>, <code>V-01</code>, <code>E-01</code></td><td>Consultas de apoyo: muestra para el banco, costo de los registros, pruebas de acceso y eficacia del procedimiento.</td><td><a href="/andespay/auditoria/">Auditoría</a></td></tr>
-        <tr><td><code>S-01</code> a <code>S-15</code></td><td>Los quince casos sembrados en los datos sintéticos.</td><td><a href="/andespay/auditoria/#01-generar-datos">Auditoría</a></td></tr>
-        <tr><td><code>EV-LAB-AZ-00</code> a <code>05</code></td><td>Las evidencias del laboratorio desplegado en Azure.</td><td><a href="/andespay/laboratorio/">Laboratorio</a></td></tr>
-        <tr><td><code>CAP-01</code> a <code>CAP-04</code></td><td>Las capturas del portal de Azure tomadas en el laboratorio.</td><td><a href="/andespay/laboratorio/#capturas">Laboratorio</a></td></tr>
+        <tr><td><code>H1</code> a <code>H7</code></td><td>Los siete hallazgos de la revisión preliminar del caso.</td><td><a href={`${BASE}/informe/#hallazgos`}>Informe</a></td></tr>
+        <tr><td><code>E1</code> a <code>E7</code></td><td>Las siete piezas que la guía exige en el informe.</td><td><a href={`${BASE}/informe/#piezas`}>Informe</a></td></tr>
+        <tr><td><code>AND-01</code> a <code>AND-06</code></td><td>Las reglas de acceso condicional de Entra ID (incluye AND-02b).</td><td><a href={`${BASE}/codigo/entra/#02-acceso-condicional`}>Código · Entra</a></td></tr>
+        <tr><td><code>C1</code> a <code>C7</code></td><td>Los siete casos de la prueba de federación entre Azure y AWS.</td><td><a href={`${BASE}/codigo/pruebas/`}>Código · Pruebas</a></td></tr>
+        <tr><td><code>P-01</code> a <code>P-10</code></td><td>Las diez pruebas de auditoría (papeles de trabajo).</td><td><a href={`${BASE}/auditoria/`}>Auditoría</a></td></tr>
+        <tr><td><code>M-01</code>, <code>C-01</code>, <code>V-01</code>, <code>E-01</code></td><td>Consultas de apoyo: muestra para el banco, costo de los registros, pruebas de acceso y eficacia del procedimiento.</td><td><a href={`${BASE}/auditoria/`}>Auditoría</a></td></tr>
+        <tr><td><code>S-01</code> a <code>S-15</code></td><td>Los quince casos sembrados en los datos sintéticos.</td><td><a href={`${BASE}/auditoria/#01-generar-datos`}>Auditoría</a></td></tr>
+        <tr><td><code>EV-LAB-AZ-00</code> a <code>05</code></td><td>Las evidencias del laboratorio desplegado en Azure.</td><td><a href={`${BASE}/laboratorio/`}>Laboratorio</a></td></tr>
+        <tr><td><code>CAP-01</code> a <code>CAP-04</code></td><td>Las capturas del portal de Azure tomadas en el laboratorio.</td><td><a href={`${BASE}/laboratorio/#capturas`}>Laboratorio</a></td></tr>
       </tbody>
     </table>
   </div>
 
   <h2>En PDF</h2>
   <ul class="ap-descargas">
-    <li><a href="/andespay/docs/banco-conceptos.pdf"><span class="ap-ext">PDF</span><span>Banco de conceptos<small>Los 99 términos de la presentación</small></span></a></li>
-    <li><a href="/andespay/docs/glosario-0.pdf"><span class="ap-ext">PDF</span><span>Glosario general<small>Los términos comunes a todos</small></span></a></li>
+    <li><a href={`${BASE}/docs/banco-conceptos.pdf`}><span class="ap-ext">PDF</span><span>Banco de conceptos<small>Los 99 términos de la presentación</small></span></a></li>
+    <li><a href={`${BASE}/docs/glosario-0.pdf`}><span class="ap-ext">PDF</span><span>Glosario general<small>Los términos comunes a todos</small></span></a></li>
     {
       INTEGRANTES.map((i) => (
-        <li><a href={`/andespay/docs/glosario-${i.n}.pdf`}><span class="ap-ext">PDF</span><span>Glosario {i.n} · {i.nombre}<small>{i.bloque}</small></span></a></li>
+        <li><a href={`${BASE}/docs/glosario-${i.n}.pdf`}><span class="ap-ext">PDF</span><span>Glosario {i.n} · {i.nombre}<small>{i.bloque}</small></span></a></li>
       ))
     }
   </ul>

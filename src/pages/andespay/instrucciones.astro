@@ -1,4 +1,5 @@
 ---
+import { BASE } from '../../lib/andespay.js';
 import AndespayLayout from '../../layouts/AndespayLayout.astro';
 
 const modulos = import.meta.glob('../../data/andespay/reglas/*.md', { eager: true });
@@ -30,7 +31,7 @@ const secciones = Object.keys(TITULOS).map((clave) => {
 
   <ul class="ap-descargas">
     <li>
-      <a href="/andespay/docs/guia-evaluacion-2.pdf">
+      <a href={`${BASE}/docs/guia-evaluacion-2.pdf`}>
         <span class="ap-ext">PDF</span>
         <span>Guía de la evaluación 2<small>Documento original del docente, 20 páginas</small></span>
       </a>
