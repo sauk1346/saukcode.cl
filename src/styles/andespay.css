@@ -10,7 +10,15 @@
    valores solo rigen si no corre el script. */
 :root {
   --ap-header-h: 5.6rem;
-  --ap-buscador-h: 8.5rem;
+  --ap-buscador-h: 9.4rem;
+}
+@media (max-width: 40rem) {
+  :root {
+    --ap-header-h: 7.45rem;
+  }
+}
+html.ap-cargando {
+  scroll-behavior: auto !important;
 }
 /* Los anclajes no quedan escondidos bajo el encabezado (:where deja la
    especificidad en cero para que el glosario sume su barra fija) */

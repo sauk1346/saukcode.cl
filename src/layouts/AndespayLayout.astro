@@ -25,7 +25,7 @@ const ruta = Astro.url.pathname.replace(/^\/andespay(?=\/|$)/, BASE).replace(/\/
 const activa = (href) => (href === `${BASE}/` ? ruta === href : ruta.startsWith(href));
 ---
 
-<html lang="es">
+<html lang="es" class="ap-cargando">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -98,6 +98,15 @@ const activa = (href) => (href === `${BASE}/` ? ruta === href : ruta.startsWith(
           new ResizeObserver(medir).observe(el);
         });
       }
+      // Si se llegó con un anclaje, el navegador saltó antes de conocer esas
+      // alturas: al terminar de cargar se vuelve a ubicar el destino
+      // (mientras carga, .ap-cargando apaga el desplazamiento suave para que
+      // la animación del navegador no choque con este ajuste)
+      window.addEventListener('load', function () {
+        var destino = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (destino) destino.scrollIntoView({ block: 'start' });
+        document.documentElement.classList.remove('ap-cargando');
+      });
       // La sección activa queda a la vista en el menú horizontal del móvil
       var act = document.querySelector('.ap-nav [aria-current]');
       if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });
