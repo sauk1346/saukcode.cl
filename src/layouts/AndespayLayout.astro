@@ -85,6 +85,19 @@ const activa = (href) => (href === `${BASE}/` ? ruta === href : ruta.startsWith(
         el.classList.toggle('dark-mode-override', dark);
         try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
       });
+      // Altura real del encabezado y de la barra del glosario, para la barra
+      // fija y los márgenes de los anclajes
+      if (window.ResizeObserver) {
+        [['.ap-header', '--ap-header-h'], ['.ap-buscador', '--ap-buscador-h']].forEach(function (par) {
+          var el = document.querySelector(par[0]);
+          if (!el) return;
+          var medir = function () {
+            document.documentElement.style.setProperty(par[1], el.offsetHeight + 'px');
+          };
+          medir();
+          new ResizeObserver(medir).observe(el);
+        });
+      }
       // La sección activa queda a la vista en el menú horizontal del móvil
       var act = document.querySelector('.ap-nav [aria-current]');
       if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'center' });

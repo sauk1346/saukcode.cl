@@ -5,6 +5,19 @@
    ============================================================ */
 @import './code-theme.css';
 
+/* Altura real del encabezado fijo y de la barra del glosario. Las mide el
+   layout con ResizeObserver (el encabezado ocupa dos líneas en celular); estos
+   valores solo rigen si no corre el script. */
+:root {
+  --ap-header-h: 5.6rem;
+  --ap-buscador-h: 8.5rem;
+}
+/* Los anclajes no quedan escondidos bajo el encabezado (:where deja la
+   especificidad en cero para que el glosario sume su barra fija) */
+:where(.ap-main [id]) {
+  scroll-margin-top: calc(var(--ap-header-h) + 1rem);
+}
+
 /* --- Chrome ------------------------------------------------- */
 .ap-header {
   position: sticky;
@@ -115,13 +128,11 @@
   margin: 2.75rem 0 0.9rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--border-color);
-  scroll-margin-top: 6.5rem;
 }
 .ap-main h3 {
   font-size: 1.08rem;
   font-weight: 700;
   margin: 1.75rem 0 0.5rem;
-  scroll-margin-top: 6.5rem;
 }
 .ap-main p,
 .ap-main li {
@@ -425,7 +436,7 @@ details.ap-det[open] > summary {
   }
   .ap-bloque-txt {
     position: sticky;
-    top: 6.5rem;
+    top: calc(var(--ap-header-h) + 0.9rem);
   }
 }
 .ap-bloque-n {
@@ -551,7 +562,7 @@ a.ap-term {
 /* --- Glosario ------------------------------------------------- */
 .ap-buscador {
   position: sticky;
-  top: 5.6rem;
+  top: var(--ap-header-h);
   z-index: 5;
   background: var(--background);
   padding: 0.75rem 0;
@@ -601,7 +612,7 @@ a.ap-term {
 .ap-termino {
   padding: 0.85rem 0;
   border-bottom: 1px dashed var(--border-color);
-  scroll-margin-top: 14rem;
+  scroll-margin-top: calc(var(--ap-header-h) + var(--ap-buscador-h) + 0.75rem);
 }
 .ap-termino:target {
   background: color-mix(in srgb, var(--warning-fill) 14%, transparent);
@@ -633,7 +644,26 @@ a.ap-term {
   font-size: 1.1rem;
   color: var(--error);
   margin: 1.75rem 0 0.25rem;
-  scroll-margin-top: 14rem;
+  scroll-margin-top: calc(var(--ap-header-h) + var(--ap-buscador-h) + 0.75rem);
+}
+/* En celular, filtros y abecedario en una sola fila deslizable: la barra fija
+   ocupa menos pantalla */
+@media (max-width: 40rem) {
+  .ap-filtros,
+  .ap-letras {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.1rem;
+  }
+  .ap-filtros::-webkit-scrollbar,
+  .ap-letras::-webkit-scrollbar {
+    display: none;
+  }
+  .ap-filtros button,
+  .ap-letras a {
+    flex: none;
+  }
 }
 .ap-vacio {
   padding: 2rem 0;
