@@ -1,8 +1,8 @@
 // Preguntas por diapositiva para que cada integrante arme su diálogo a partir
 // de sus respuestas. La página Defensa las muestra al inicio de cada bloque.
 // `diapositivas` usa los id de guion.json (s01…s16).
-// `origen`: 'grupo' = escritas o aprobadas por el grupo (I1, texto del grupo;
-//           I2 a I5, redactadas desde el guion y aprobadas el 29-11-2026);
+// `origen`: 'grupo' = escritas o aprobadas por el grupo (I1, mejoradas desde las
+//           del grupo; I2 a I5, desde el guion; aprobadas el 29-11-2026);
 //           'propuesta' = redactadas por el sitio y aún sin revisar (la página
 //           lo indica con una etiqueta).
 export const PREGUNTAS_DIALOGO = {
@@ -10,20 +10,40 @@ export const PREGUNTAS_DIALOGO = {
     origen: 'grupo',
     grupos: [
       {
-        diapositivas: ['s01', 's02'],
-        preguntas: ['¿Qué es AndesPay?', '¿Cómo opera?', '¿De qué nos encargamos?', '¿Cuál es el problema actual?'],
+        diapositivas: ['s01'],
+        preguntas: [
+          '¿Qué es AndesPay y dónde opera?',
+          '¿Para qué usa cada una de sus dos nubes?',
+          '¿Cuál fue nuestro encargo?',
+        ],
+      },
+      {
+        diapositivas: ['s02'],
+        preguntas: [
+          '¿Qué le exige el banco a AndesPay para renovar el contrato?',
+          '¿Por qué hoy AndesPay no puede responderle?',
+          '¿Qué vamos a mostrar en estos quince minutos?',
+        ],
       },
       {
         diapositivas: ['s03'],
         preguntas: [
-          '¿Qué se protege y qué está abierto actualmente?',
-          '¿Cómo modelamos las amenazas?',
-          '¿Cómo clasificamos los activos?',
+          '¿Qué datos protegemos?',
+          '¿Cuáles son las tres puertas abiertas a esos datos?',
+          '¿Qué impide que AndesPay se dé cuenta de un ataque?',
+          '¿Cómo modelamos las amenazas y cómo calculamos el riesgo?',
+          '¿Cómo clasificamos los activos y por qué esos quedan como restringidos?',
         ],
       },
       {
         diapositivas: ['s04'],
-        preguntas: ['¿Cuáles son los riesgos encontrados?', '¿Cómo ordenamos estos riesgos?'],
+        preguntas: [
+          '¿Cómo ordenamos los riesgos si todos salen críticos?',
+          '¿Cuáles son los tres riesgos priorizados y qué puede pasar con cada uno?',
+          '¿Qué hacemos con la pérdida de evidencia y la detección tardía?',
+          '¿La puntuación del riesgo es una estadística?',
+          '¿Por qué el problema es de AndesPay y no de Microsoft o Amazon?',
+        ],
       },
     ],
   },
