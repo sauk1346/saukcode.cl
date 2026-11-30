@@ -67,7 +67,7 @@ export const PREGUNTAS_DIALOGO = {
           { p: '¿Qué queda expuesto a internet y qué no?', r: ['s05.2'] },
           { p: '¿Cómo se conectan Azure y AWS?', r: ['s05.3'] },
           { p: '¿Dónde se guarda la evidencia y quién la controla?', r: ['s05.4'] },
-          { p: '¿Quién decide y quién aplica las reglas de acceso?', r: ['s05.5', 's05.7'] },
+          { p: '¿Cómo se organizan las zonas y qué regla siguen?', r: ['s05.5', 's05.7'] },
         ],
       },
       {
@@ -95,7 +95,8 @@ export const PREGUNTAS_DIALOGO = {
         diapositivas: ['s08'],
         preguntas: [
           { p: '¿Cómo reemplazamos la clave entre nubes?', r: ['s08.1', 's08.6'] },
-          { p: '¿Qué revisa AWS antes de dar acceso?', r: ['s08.2', 's08.3', 's08.5'] },
+          { p: '¿Qué revisa AWS antes de dar acceso?', r: ['s08.2', 's08.3'] },
+          { p: '¿Cómo se lo explicamos a la dirección?', r: ['s08.5'] },
           { p: '¿Qué pasa si se filtra el repositorio o alguien fabrica un token?', r: ['s08.4'] },
           {
             p: '¿Cómo lo probamos?',

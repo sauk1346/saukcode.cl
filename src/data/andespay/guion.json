@@ -73,9 +73,9 @@
         "Hay un solo borde público, Front Door con WAF; todo lo demás es privado. La base de datos, el almacén de tokens y el bucket ya no aceptan tráfico de internet.",
         "Entre Azure y AWS hay una VPN con dos túneles y un punto de enlace privado de S3. La única excepción declarada es el banco, que entrega desde su propia infraestructura con un rol acotado.",
         "Y la evidencia vive aparte: una suscripción y una cuenta de auditoría que solo administra Seguridad. Operaciones genera los registros, pero no puede tocarlos.",
-        "Los puntos de decisión de política son Entra ID y STS; los de aplicación, el WAF, APIM, el bucket y los roles.",
+        "El diagrama muestra seis zonas de confianza. Cada caja tiene una sola función, y entre ellas solo existen las conexiones que están dibujadas: no hay ningún otro camino.",
         "Preproducción y laboratorio replican solo lo necesario, en redes separadas y sin datos reales: trabajan con datos sintéticos.",
-        "Cada flecha del diagrama indica si transporta datos, identidad o registros, y cada zona tiene su punto de aplicación de política, para que ninguna conexión quede sin control."
+        "El detalle de cada componente está en la figura uno del informe. Aquí importa la regla: una sola puerta de entrada, y la evidencia fuera del alcance de quien opera."
       ]
     },
     {
@@ -118,7 +118,7 @@
         "STS valida firma, emisor, vigencia, audiencia y sujeto, y entrega credenciales por 900 segundos.",
         "Hay dos barreras para que otra carga no asuma el rol: Entra ID solo emite ese token a esa identidad, y la política de confianza exige su sujeto exacto, sin comodines.",
         "Si mañana se filtra el repositorio de pipelines, el atacante no encuentra claves. Si fabrica un token con su propia clave, la firma no corresponde y se rechaza. Lo probamos con siete casos y los siete dieron el resultado esperado.",
-        "Además, la aplicación de Entra ID fija tokens de la versión uno. Lo verificamos en la documentación de AWS: si el token trajera el campo de parte autorizada, STS lo usaría como audiencia y rechazaría al trabajador.",
+        "Para la dirección, el cambio se resume así: hoy existe una clave que sirve durante años. Con la federación, cada permiso dura quince minutos y se entrega solo a quien demuestra ser el trabajador de conciliación.",
         "La Lambda, que corre dentro de AWS, tiene su propio rol de ejecución, y el pipeline que la despliega también se federa: ningún pipeline guarda claves de AWS."
       ]
     },
