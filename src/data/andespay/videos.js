@@ -12,8 +12,8 @@ export const VIDEOS = [
     grupo: 'Defensa',
     titulo: 'Simulación de la defensa completa',
     detalle: 'Las 16 diapositivas con la voz de cada integrante. Sirve para ensayar los 3 minutos por bloque.',
-    duracion: '15:18',
-    url: 'https://www.youtube.com/watch?v=ccKbyiU6Mj4',
+    duracion: '15:13',
+    url: 'https://www.youtube.com/watch?v=sNIVF7xm-1A',
   },
   {
     grupo: 'Glosarios por integrante',
