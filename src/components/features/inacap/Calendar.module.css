@@ -178,8 +178,7 @@
 }
 
 :global(html[data-blink='1']) .today:not(.selected) .calendarioDayHeader,
-:global(html[data-blink='1']) .today:not(.selected) .calendarioEvents,
-:global(html[data-blink='1']) .today:not(.selected) .calendarioEvent {
+:global(html[data-blink='1']) .today:not(.selected) .calendarioEvents {
   color: var(--primary);
 }
 
@@ -242,8 +241,14 @@
   text-overflow: ellipsis;
 }
 
-/* Dentro de "hoy" o "seleccionado" (fondos de color pleno), el chip se neutraliza */
-.today .calendarioEvent {
+/* Hoy conserva el color del ramo en las dos fases del intermitente. Un filete
+   del color de fondo separa el chip aunque su color coincida con el del día
+   (programación = primario). Hoy y seleccionado a la vez: el chip se neutraliza. */
+.today:not(.selected) .calendarioEvent {
+  box-shadow: inset 0 0 0 1px var(--background);
+}
+
+.today.selected .calendarioEvent {
   background: color-mix(in srgb, var(--background) 25%, transparent);
   color: var(--background);
 }
