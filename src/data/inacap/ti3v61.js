@@ -86,7 +86,7 @@ const courseData = {
     {
       title: 'Banco de preguntas de R',
       href: 'banco-r',
-      meta: 'Unidad 2 · 532 preguntas · 18 temas',
+      meta: 'Unidad 2 · 519 preguntas · 18 temas',
       description: 'Preparación de la interrogación sobre R: escribir código, predecir la salida, explicar y encontrar errores, con respuestas verificadas en R.',
     },
     {
