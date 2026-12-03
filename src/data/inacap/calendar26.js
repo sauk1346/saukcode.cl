@@ -847,7 +847,7 @@ export const calendar26 = [
   },
   {
     id: 143,
-    fecha: "2026-11-30",
+    fecha: "2026-12-3",
     titulo: "[TI3V61] Evaluación 02",
     description: "Minería de Datos"
   },

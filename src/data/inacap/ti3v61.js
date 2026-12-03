@@ -32,7 +32,7 @@ const courseData = {
     },
     {
       evaluationNumber: 2,
-      date: '',
+      date: 'Jue 03, Dic 2026',
       weighting: '35%',
       description: {
         text: 'Interrogación sobre R',
@@ -304,7 +304,7 @@ const courseData = {
       date: 'Lun 30, Nov 2026', 
       description: [
         {
-          text: 'Evaluación 02',
+          text: '',
           href: ''
         }
       ]
@@ -315,7 +315,7 @@ const courseData = {
       date: 'Jue 03, Dic 2026', 
       description: [
         {
-          text: '',
+          text: 'Evaluación 02',
           href: ''
         }
       ]
