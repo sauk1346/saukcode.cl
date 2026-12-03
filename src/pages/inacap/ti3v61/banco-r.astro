@@ -1,0 +1,1022 @@
+---
+// Banco de preguntas de R (Unidad 2 de TI3V61): todas las preguntas se
+// escriben en el HTML al compilar (para el buscador del sitio) y el script del
+// final muestra el tema que pide el hash, filtra por forma y origen y arma la
+// ruleta de preguntas. Los datos vienen de src/labs/ti3v61/banco-r/ (ver README).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/code-theme.css';
+import '../../../styles/components.css';
+import BANCO from '../../../labs/ti3v61/banco-r/preguntas.json';
+import { esc, pregunta, codigoR, FORMAS, GRUPOS } from '../../../labs/ti3v61/banco-r/render.js';
+
+const { temas, preguntas, datosLista } = BANCO;
+const DATA = '/inacap/ti3v61/data/';
+const CSV = [
+  ['Advertising.csv', 'Publicidad en TV, radio y diarios, y ventas'],
+  ['cafeteria.csv', 'Transacciones de una cafetería'],
+  ['covid_pais.csv', 'Casos de COVID por país'],
+  ['datos.csv', 'Clientes de un banco (separado por «;», en Latin-1)'],
+  ['datos_compras.csv', 'Compras: fecha, producto, cantidad, precio y total (separado por «;»)'],
+  ['datosDemograficos.csv', 'Natalidad, internet y grupo de ingresos por país'],
+  ['fifa_data_clase2.csv', 'Jugadores de FIFA'],
+  ['groceries.csv', 'Ítems por factura de un supermercado'],
+  ['paises.csv', 'País, continente y región'],
+  ['paises_regiones.csv', 'Código y región de cada país'],
+  ['Pokemon.csv', 'Estadísticas de Pokémon'],
+  ['reviews_sentiment.csv', 'Reseñas con su sentimiento (separado por «;»)'],
+  ['titanic.csv', 'Pasajeros del Titanic'],
+  ['vinos.csv', 'Propiedades químicas de vinos (separado por «;»)'],
+];
+
+const porTema = Object.fromEntries(temas.map((t) => [t.n, []]));
+for (const q of preguntas) porTema[q.tema].push(q);
+const cuenta = (lista, f) => lista.filter(f).length;
+const total = preguntas.length;
+const profesor = cuenta(preguntas, (q) => q.grupo !== 'nueva');
+const rutas = [
+  { r: 'inicio', t: 'Inicio' },
+  { r: 'practica', t: 'Ruleta de preguntas' },
+  { r: 'datos', t: 'Datos' },
+  ...temas.map((t) => ({ r: `t${t.n}`, t: t.nombre })),
+];
+const vecinos = (r) => {
+  const n = rutas.findIndex((x) => x.r === r);
+  return { prev: rutas[n - 1], next: rutas[n + 1] };
+};
+---
+
+<BaseLayout
+  title="Banco de preguntas de R | TI3V61"
+  description="Banco de preguntas de R para la interrogación de Minería de Datos (TI3V61): escribir código, predecir la salida, explicar y encontrar errores, con respuestas verificadas en R."
+>
+  <div class="brlab" data-forma="todas" data-origen="todas">
+    <aside class="br-side" aria-label="Índice del banco">
+      <button type="button" class="br-idx-btn" aria-expanded="false" aria-controls="br-idx">
+        <span>Índice</span><span class="br-where" id="br-where">Inicio</span>
+      </button>
+      <nav id="br-idx" class="br-idx" data-pagefind-ignore>
+        <a class="br-item" href="#inicio"><span class="n">⌂</span><span>Inicio</span></a>
+        <a class="br-item" href="#practica"><span class="n">◔</span><span>Ruleta de preguntas</span></a>
+        <a class="br-item" href="#datos"><span class="n">▤</span><span>Datos</span></a>
+        <div class="br-grp-t">Temas</div>
+        {
+          temas.map((t) => (
+            <a class="br-item" href={`#t${t.n}`}>
+              <span class="n">{t.n}</span>
+              <span>{t.nombre}</span>
+              <span class="br-cnt">{porTema[t.n].length}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <div class="br-main">
+      <div class="br-bar" data-pagefind-ignore>
+        <div class="br-chips" role="group" aria-label="Forma de la pregunta">
+          <span class="br-bar-t">Forma</span>
+          <button type="button" data-k="forma" data-v="todas" aria-pressed="true">Todas</button>
+          {Object.entries(FORMAS).map(([k, f]) => (
+            <button type="button" data-k="forma" data-v={k} aria-pressed="false">{f.corto}</button>
+          ))}
+        </div>
+        <div class="br-chips" role="group" aria-label="Origen de la pregunta">
+          <span class="br-bar-t">Origen</span>
+          <button type="button" data-k="origen" data-v="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-k="origen" data-v="profesor" aria-pressed="false">Profesor</button>
+          <button type="button" data-k="origen" data-v="nueva" aria-pressed="false">Nuevas</button>
+        </div>
+        <label class="br-toggle"><input type="checkbox" id="br-abrir" /> Mostrar respuestas</label>
+      </div>
+
+      <!-- Inicio -->
+      <section class="br-lam on" data-r="inicio" data-t="Inicio">
+        <header class="br-head">
+          <div class="br-meta"><span class="br-badge">TI3V61</span><span>Minería de Datos · Unidad 2</span></div>
+          <h1 id="inicio">Banco de preguntas de R</h1>
+          <p class="br-muted">
+            Preguntas para preparar la interrogación sobre R. Cubren toda la materia de la unidad: los notebooks de
+            clase, la Lista de comandos, los ejercicios y los simuladores. Cada respuesta con salida se ejecutó en R
+            4.6.1.
+          </p>
+        </header>
+        <div class="br-body">
+          <div class="br-stats">
+            <div><b>{total}</b><span>preguntas</span></div>
+            <div><b>{profesor}</b><span>del material del profesor</span></div>
+            <div><b>{total - profesor}</b><span>nuevas</span></div>
+            <div><b>{temas.length}</b><span>temas</span></div>
+          </div>
+          <h3>Cuatro formas de preguntar</h3>
+          <ul>
+            <li><b>Escribe el código:</b> la tarea en palabras; la respuesta es el código y lo que imprime.</li>
+            <li><b>Predice la salida:</b> se muestra un código y debes decir qué imprime R antes de abrir la respuesta.</li>
+            <li><b>Explica:</b> un concepto, una diferencia o un resultado que hay que justificar.</li>
+            <li><b>Encuentra el error:</b> un código que falla o da un resultado equivocado; la respuesta lo corrige.</li>
+          </ul>
+          <p>
+            Usa la barra de arriba para ver solo una forma o solo las preguntas del profesor.
+            En la <a href="#practica">Ruleta de preguntas</a> giras una rueda con los temas y te toca una pregunta a la
+            vez, con la respuesta oculta, como en la interrogación.
+          </p>
+          <h3>Temas</h3>
+          <div class="br-cards">
+            {
+              temas.map((t) => (
+                <a class="br-card pixel-box pixel-press" href={`#t${t.n}`}>
+                  <span class="br-badge">Tema {t.n} · {porTema[t.n].length}</span>
+                  <b>{t.nombre}</b>
+                  <span>{t.contenidos.slice(0, 4).map((c) => c.nombre).join(' · ')}{t.contenidos.length > 4 ? ' …' : ''}</span>
+                </a>
+              ))
+            }
+          </div>
+          <h3>Antes de empezar</h3>
+          <div class="br-tip">
+            <b>Bases de datos.</b> Casi todas las preguntas usan <code>mtcars</code> (viene con R) y <code>mpg</code>
+            (viene con <code>ggplot2</code>: ejecuta <code>library(ggplot2)</code>). Las de carga de datos usan los CSV de
+            la carpeta DATOS del aula, que puedes descargar en <a href="#datos">Datos</a>.
+          </div>
+          <div class="br-tip">
+            <b>Colab y R 4.6.1.</b> En Colab un error se ve como <code>Error in eval(expr, envir, enclos): …</code> y en
+            la consola de R como <code>Error: …</code>; es el mismo error. <code>summary()</code> también puede verse
+            distinto según la versión (por ejemplo <code>NA's</code> o <code>NAs</code>).
+          </div>
+        </div>
+        <nav class="br-pager" aria-label="Paginación">
+          <a class="next pixel-press" href="#practica"><small>Siguiente →</small><span>Ruleta de preguntas</span></a>
+        </nav>
+      </section>
+
+      <!-- Ruleta: un sector por tema; al detenerse muestra una pregunta al azar de ese tema -->
+      <section class="br-lam" data-r="practica" data-t="Ruleta de preguntas">
+        <header class="br-head">
+          <div class="br-meta"><span class="br-badge">Práctica</span></div>
+          <h2 id="practica">Ruleta de preguntas</h2>
+          <p class="br-muted">
+            Gira la ruleta: cae en un tema y te toca una pregunta al azar de ese tema, respetando los filtros de la
+            barra. Respóndela antes de abrir la respuesta.
+          </p>
+        </header>
+        <div class="br-body" data-pagefind-ignore>
+          <div class="br-ruleta">
+            <div class="br-rueda-box">
+              <span class="br-puntero" aria-hidden="true"></span>
+              <svg class="br-rueda" id="br-rueda" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+              <button type="button" class="br-centro" id="br-centro" aria-label="Girar la ruleta">GIRAR</button>
+            </div>
+            <div class="br-ruleta-ctl">
+              <button type="button" class="br-btn pixel-press" id="br-girar">Girar la ruleta</button>
+              <button type="button" class="br-btn br-btn-2 pixel-press" id="br-otra" disabled>Otra del mismo tema</button>
+              <p class="br-resultado" id="br-resultado" aria-live="polite">Presiona «Girar la ruleta» para empezar.</p>
+              <p class="br-muted" id="br-prac-info"></p>
+            </div>
+          </div>
+          <div id="br-prac"></div>
+        </div>
+        <nav class="br-pager" aria-label="Paginación">
+          <a class="prev pixel-press" href="#inicio"><small>← Anterior</small><span>Inicio</span></a>
+          <a class="next pixel-press" href="#datos"><small>Siguiente →</small><span>Datos</span></a>
+        </nav>
+      </section>
+
+      <!-- Datos -->
+      <section class="br-lam" data-r="datos" data-t="Datos">
+        <header class="br-head">
+          <div class="br-meta"><span class="br-badge">Datos</span></div>
+          <h2 id="datos">Datos de las preguntas</h2>
+        </header>
+        <div class="br-body">
+          <h3>CSV de la carpeta DATOS</h3>
+          <p>
+            Descárgalos y déjalos en tu directorio de trabajo (en Colab, súbelos a <code>/content/</code>). Las preguntas
+            los leen por su nombre, por ejemplo <code>read.csv("titanic.csv")</code>.
+          </p>
+          <ul class="br-files">
+            {CSV.map(([f, d]) => (
+              <li><a href={DATA + f} download>{f}</a><span class="br-muted">{d}</span></li>
+            ))}
+          </ul>
+          <h3 id="datos-lista">Datos de la Lista de comandos</h3>
+          <p>
+            Las preguntas de la Lista de comandos hablan de <code>clientes</code>, <code>ventas</code>,
+            <code>notas</code>, <code>m</code>, <code>A</code>… pero la Lista no trae esos datos. Para que cada pregunta
+            tenga una respuesta comprobable, este código los crea con los mismos nombres. <b>Los valores son
+            inventados</b>: ejecútalo antes de practicar esas preguntas.
+          </p>
+          <Fragment set:html={codigoR(datosLista)} />
+        </div>
+        <nav class="br-pager" aria-label="Paginación">
+          <a class="prev pixel-press" href="#practica"><small>← Anterior</small><span>Ruleta de preguntas</span></a>
+          <a class="next pixel-press" href="#t01"><small>Siguiente →</small><span>{temas[0].nombre}</span></a>
+        </nav>
+      </section>
+
+      <!-- Un tema por lámina -->
+      {
+        temas.map((t) => {
+          const qs = porTema[t.n];
+          const { prev, next } = vecinos(`t${t.n}`);
+          return (
+            <section class="br-lam" data-r={`t${t.n}`} data-t={t.nombre}>
+              <header class="br-head">
+                <div class="br-meta">
+                  <span class="br-badge">Tema {t.n}</span>
+                  <span class="br-count" data-total={qs.length}>{qs.length} preguntas</span>
+                </div>
+                <h2 id={`t${t.n}`}>{t.nombre}</h2>
+              </header>
+              <div class="br-body">
+                {t.contenidos.map((c) => {
+                  const lista = qs.filter((q) => q.contenido === c.id);
+                  if (!lista.length) return null;
+                  return (
+                    <div class="br-cont" data-c={c.id}>
+                      <h3>{c.nombre}</h3>
+                      <Fragment set:html={lista.map((q) => pregunta(q, c.id)).join('')} />
+                    </div>
+                  );
+                })}
+                <p class="br-muted br-vacio" hidden>Ninguna pregunta de este tema coincide con los filtros.</p>
+              </div>
+              <nav class="br-pager" aria-label="Paginación">
+                {prev && <a class="prev pixel-press" href={`#${prev.r}`}><small>← Anterior</small><span>{prev.t}</span></a>}
+                {next && <a class="next pixel-press" href={`#${next.r}`}><small>Siguiente →</small><span>{next.t}</span></a>}
+              </nav>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('.brlab');
+      var lams = [].slice.call(root.querySelectorAll('.br-lam'));
+      var side = root.querySelector('.br-side');
+      var idxBtn = root.querySelector('.br-idx-btn');
+      var BASE = 'Banco de preguntas de R | TI3V61';
+      var todas = [].slice.call(root.querySelectorAll('.br-lam[data-r^="t"] .br-q'));
+
+      function current() {
+        var h = '';
+        try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+        var el = h && document.getElementById(h);
+        return { lam: (el && el.closest('.br-lam')) || lams[0], el: el && el.classList.contains('br-q') ? el : null };
+      }
+      function menu(open) {
+        side.classList.toggle('open', open);
+        idxBtn.setAttribute('aria-expanded', String(open));
+      }
+      function show(scroll) {
+        var c = current(), cur = c.lam, r = cur.dataset.r;
+        lams.forEach(function (l) { l.classList.toggle('on', l === cur); });
+        [].forEach.call(side.querySelectorAll('.br-item'), function (a) {
+          var on = a.getAttribute('href') === '#' + r;
+          a.classList.toggle('on', on);
+          if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        document.getElementById('br-where').textContent = cur.dataset.t;
+        document.title = (r === 'inicio' ? '' : cur.dataset.t + ' · ') + BASE;
+        menu(false);
+        if (c.el) { c.el.scrollIntoView({ block: 'start' }); c.el.querySelector('details').open = true; }
+        else if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // Filtros: forma y origen, guardados como atributos del contenedor
+      function visible(q) {
+        var f = root.dataset.forma, o = root.dataset.origen;
+        if (f !== 'todas' && q.dataset.forma !== f) return false;
+        if (o === 'profesor' && q.dataset.grupo === 'nueva') return false;
+        if (o === 'nueva' && q.dataset.grupo !== 'nueva') return false;
+        return true;
+      }
+      function filtrar() {
+        todas.forEach(function (q) { q.hidden = !visible(q); });
+        [].forEach.call(root.querySelectorAll('.br-cont'), function (c) {
+          c.hidden = !c.querySelector('.br-q:not([hidden])');
+        });
+        lams.forEach(function (l) {
+          var cnt = l.querySelector('.br-count');
+          if (!cnt) return;
+          var n = l.querySelectorAll('.br-q:not([hidden])').length, tot = Number(cnt.dataset.total);
+          cnt.textContent = n === tot ? tot + ' preguntas' : n + ' de ' + tot + ' preguntas';
+          l.querySelector('.br-vacio').hidden = n > 0;
+        });
+        try { localStorage.setItem('br-filtros', JSON.stringify({ forma: root.dataset.forma, origen: root.dataset.origen })); } catch (e) {}
+      }
+      function poner(k, v) {
+        root.dataset[k] = v;
+        [].forEach.call(root.querySelectorAll('.br-chips button[data-k="' + k + '"]'), function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.v === v));
+        });
+      }
+      try {
+        var g = JSON.parse(localStorage.getItem('br-filtros') || '{}');
+        if (g.forma) poner('forma', g.forma);
+        if (g.origen) poner('origen', g.origen);
+      } catch (e) {}
+      root.querySelector('.br-bar').addEventListener('click', function (e) {
+        var b = e.target.closest('.br-chips button');
+        if (!b) return;
+        poner(b.dataset.k, b.dataset.v);
+        filtrar();
+        refiltrarRuleta();
+      });
+      var abrir = document.getElementById('br-abrir');
+      abrir.addEventListener('change', function () {
+        [].forEach.call(root.querySelectorAll('.br-lam[data-r^="t"] details.br-resp'), function (d) { d.open = abrir.checked; });
+      });
+
+      // Ruleta: un sector por cada tema con preguntas visibles. Cae en un tema y
+      // copia una de sus preguntas al azar, con la respuesta cerrada.
+      var NS = 'http://www.w3.org/2000/svg';
+      var rueda = document.getElementById('br-rueda');
+      var slot = document.getElementById('br-prac');
+      var info = document.getElementById('br-prac-info');
+      var resultado = document.getElementById('br-resultado');
+      var btnGirar = document.getElementById('br-girar');
+      var btnCentro = document.getElementById('br-centro');
+      var btnOtra = document.getElementById('br-otra');
+      var COLORES = ['var(--primary)', 'var(--accent)', 'var(--cyan)', 'var(--success)'];
+      var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var sectores = [], giro = 0, girando = false, pendiente = false, temaActual = null, ultima = null;
+      function poolDe(lam) { return [].filter.call(lam.querySelectorAll('.br-q'), visible); }
+      function nodo(tag, attrs, padre) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        padre.appendChild(e);
+        return e;
+      }
+      // Punto del borde a un ángulo medido desde arriba, en sentido horario
+      function punto(a, r) {
+        var t = (a - 90) * Math.PI / 180;
+        return (r * Math.cos(t)).toFixed(2) + ' ' + (r * Math.sin(t)).toFixed(2);
+      }
+      function armar() {
+        sectores = lams.filter(function (l) { return l.dataset.r.charAt(0) === 't' && poolDe(l).length; })
+          .map(function (l) { return { n: l.dataset.r.slice(1), nombre: l.dataset.t, lam: l }; });
+        rueda.textContent = '';
+        var n = sectores.length, paso = 360 / Math.max(n, 1), R = 100;
+        if (!n) nodo('circle', { r: R, class: 'br-sector br-vacia' }, rueda);
+        sectores.forEach(function (s, i) {
+          var color = COLORES[i % COLORES.length];
+          // Que el último sector no repita el color del primero, que es su vecino
+          if (n > 1 && i === n - 1 && i % COLORES.length === 0) color = 'var(--orange)';
+          var a0 = i * paso, a1 = a0 + paso;
+          s.forma = n === 1
+            ? nodo('circle', { r: R, fill: color, class: 'br-sector' }, rueda)
+            : nodo('path', { d: 'M0 0L' + punto(a0, R) + 'A' + R + ' ' + R + ' 0 ' + (paso > 180 ? 1 : 0) + ' 1 ' + punto(a1, R) + 'Z', fill: color, class: 'br-sector' }, rueda);
+          var t = nodo('text', { class: 'br-sector-n', transform: 'rotate(' + (a0 + paso / 2) + ') translate(0 -78)' }, rueda);
+          t.textContent = s.n;
+        });
+        nodo('circle', { r: R, class: 'br-borde' }, rueda);
+      }
+      function botones(off) {
+        btnGirar.disabled = off;
+        btnCentro.disabled = off;
+        btnOtra.disabled = off || !temaActual || poolDe(temaActual.lam).length < 2;
+      }
+      function girar() {
+        if (girando) return;
+        if (!sectores.length) { resultado.textContent = 'Ningún tema tiene preguntas con estos filtros.'; return; }
+        var n = sectores.length, paso = 360 / n, k = Math.floor(Math.random() * n), tema = sectores[k];
+        // Ángulo del sector elegido (con un desvío para no caer siempre al centro)
+        var c = k * paso + paso / 2 + (Math.random() - 0.5) * paso * 0.7;
+        var actual = ((giro % 360) + 360) % 360;
+        giro += 360 * 5 + (((360 - c - actual) % 360) + 360) % 360;
+        sectores.forEach(function (s) { s.forma.classList.remove('gana'); });
+        girando = true;
+        botones(true);
+        resultado.textContent = 'Girando…';
+        var hecho = false;
+        function fin() {
+          if (hecho) return;
+          hecho = true;
+          rueda.removeEventListener('transitionend', fin);
+          girando = false;
+          if (pendiente) { pendiente = false; armar(); }
+          else tema.forma.classList.add('gana');
+          temaActual = tema;
+          sacar();
+        }
+        if (quieto.matches) {
+          rueda.style.transition = 'none';
+          rueda.style.transform = 'rotate(' + giro + 'deg)';
+          fin();
+          return;
+        }
+        rueda.style.transition = '';
+        rueda.style.transform = 'rotate(' + giro + 'deg)';
+        rueda.addEventListener('transitionend', fin);
+        setTimeout(fin, 4600); // por si transitionend no llega (pestaña oculta)
+      }
+      function limpiar(msg) {
+        slot.innerHTML = '';
+        info.textContent = '';
+        resultado.textContent = msg;
+        botones(false);
+      }
+      function sacar() {
+        var pool = poolDe(temaActual.lam);
+        if (!pool.length) { temaActual = null; limpiar('Ese tema ya no tiene preguntas con estos filtros: gira de nuevo.'); return; }
+        var q;
+        do { q = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && q === ultima);
+        ultima = q;
+        var copia = q.cloneNode(true);
+        copia.removeAttribute('id');
+        copia.hidden = false;
+        copia.querySelector('details').open = false;
+        slot.innerHTML = '';
+        slot.appendChild(copia);
+        resultado.innerHTML = '';
+        var b = document.createElement('b');
+        b.textContent = 'Tema ' + temaActual.n;
+        resultado.appendChild(b);
+        resultado.appendChild(document.createTextNode(' · ' + temaActual.nombre));
+        info.innerHTML = '';
+        var a = document.createElement('a');
+        a.href = '#' + q.id;
+        a.textContent = 'Ver ' + q.id + ' en su tema';
+        info.appendChild(a);
+        info.appendChild(document.createTextNode(' · ' + pool.length + (pool.length === 1 ? ' pregunta' : ' preguntas') + ' de este tema en juego'));
+        botones(false);
+      }
+      btnGirar.addEventListener('click', girar);
+      btnCentro.addEventListener('click', girar);
+      btnOtra.addEventListener('click', function () { if (temaActual && !girando) sacar(); });
+      // Al cambiar los filtros se rehace la rueda (después del giro, si está girando)
+      function refiltrarRuleta() {
+        if (girando) { pendiente = true; return; }
+        armar();
+        var copia = slot.querySelector('.br-q');
+        if (temaActual && !sectores.some(function (s) { return s.lam === temaActual.lam; })) temaActual = null;
+        if (copia && !visible(copia)) limpiar('Los filtros cambiaron: gira de nuevo.');
+        else {
+          if (temaActual) sectores.forEach(function (s) { if (s.lam === temaActual.lam) s.forma.classList.add('gana'); });
+          botones(false);
+        }
+      }
+      armar();
+
+      window.addEventListener('hashchange', function () { show(true); });
+      filtrar();
+      show(false);
+      if (location.hash && !current().el) window.addEventListener('load', function () { window.scrollTo({ top: 0, behavior: 'instant' }); });
+      idxBtn.addEventListener('click', function () { menu(!side.classList.contains('open')); });
+
+      // ← → cambian de lámina (salvo al escribir)
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('dialog[open]')) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        var t = step && lams[lams.indexOf(current().lam) + step];
+        if (t) location.hash = t.dataset.r;
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  /* Banco de preguntas de R: mismas piezas que el laboratorio de CVET01 (tokens
+     de global.css, marcos pixel, insignias mono). Cada forma tiene su tinte. */
+  .brlab {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.5rem 1rem 3rem;
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .brlab [hidden] {
+    display: none !important;
+  }
+  .br-side {
+    position: sticky;
+    top: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .br-idx-btn {
+    display: none;
+  }
+  .br-idx {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .br-grp-t {
+    margin: 0.9rem 0 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+  }
+  .br-item {
+    display: grid;
+    grid-template-columns: 1.8rem 1fr auto;
+    gap: 0.4rem;
+    align-items: baseline;
+    padding: 0.3rem 0.5rem;
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    border-left: 3px solid transparent;
+  }
+  .br-item:hover {
+    background: var(--surface);
+  }
+  .br-item.on {
+    border-left-color: var(--primary);
+    background: var(--surface);
+    font-weight: 700;
+  }
+  .br-item .n,
+  .br-cnt {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--secondary);
+  }
+  .br-main {
+    min-width: 0;
+  }
+  .br-bar {
+    position: sticky;
+    top: 3.6rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 1rem;
+    background: var(--background-elevated);
+    border: 2px solid var(--border-color);
+  }
+  .br-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  .br-bar-t {
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--secondary);
+    margin-right: 0.2rem;
+  }
+  .br-chips button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.15rem 0.55rem;
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  .br-chips button[aria-pressed='true'] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--background);
+  }
+  .br-toggle {
+    font-size: 0.85rem;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    cursor: pointer;
+  }
+  .br-lam {
+    display: none;
+  }
+  .br-lam.on {
+    display: block;
+  }
+  .br-head {
+    margin-bottom: 1rem;
+  }
+  .br-head h1,
+  .br-head h2 {
+    position: relative;
+    margin: 0.5rem 0 0.6rem;
+    padding-bottom: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+    scroll-margin-top: 8rem;
+  }
+  .br-head h1 {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    line-height: 1.3;
+  }
+  .br-head h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.15rem);
+  }
+  /* Línea con cuadrado al final, como los títulos de CVET01 */
+  .br-head h1::before,
+  .br-head h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 14px;
+    bottom: 3px;
+    height: 2px;
+    background: var(--primary);
+  }
+  .br-head h1::after,
+  .br-head h2::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+  }
+  .br-body > p,
+  .br-body > ul,
+  .br-tip {
+    max-width: 46rem;
+  }
+  .br-body > p {
+    margin: 0.6rem 0;
+  }
+  .br-body > ul {
+    list-style: square;
+    padding-left: 1.4rem;
+  }
+  .br-body > ul li {
+    margin: 0.3rem 0;
+  }
+  .br-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  .br-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.05rem 0.45rem;
+    border: 2px solid var(--foreground);
+    color: var(--foreground);
+  }
+  .br-muted {
+    color: var(--secondary);
+  }
+  .br-body h3 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .br-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .br-stats div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+  }
+  .br-stats b {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+  }
+  .br-stats span {
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  .br-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .br-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem 0.9rem;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .br-card span:last-child {
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  .br-tip {
+    margin: 0.75rem 0;
+    padding: 0.6rem 0.9rem;
+    border-left: 4px solid var(--warning-fill);
+    background: var(--surface);
+  }
+  .br-files {
+    list-style: none;
+    padding: 0;
+  }
+  .br-files li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .br-files a {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+  }
+  .br-body .br-cont h3 {
+    margin: 2.2rem 0 0.6rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 1.05rem;
+  }
+  /* Una pregunta */
+  .br-q {
+    --f: var(--primary);
+    margin: 0 0 1.1rem;
+    padding: 0.8rem 1rem 0.6rem;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-left: 5px solid var(--f);
+    scroll-margin-top: 8rem;
+  }
+  .br-q[data-forma='S'] {
+    --f: var(--cyan);
+  }
+  .br-q[data-forma='E'] {
+    --f: var(--success);
+  }
+  .br-q[data-forma='D'] {
+    --f: var(--error);
+  }
+  .br-qh {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.7rem;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .br-id {
+    font-family: var(--font-mono);
+    color: var(--secondary);
+  }
+  .br-forma {
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    padding: 0.05rem 0.4rem;
+    background: var(--f);
+    color: var(--background);
+  }
+  .br-src {
+    color: var(--secondary);
+  }
+  .br-enun p {
+    margin: 0 0 0.5rem;
+  }
+  .br-nota {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    margin: 0 0 0.5rem;
+  }
+  .br-lbl {
+    margin: 0.7rem 0 0.25rem;
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    color: var(--secondary);
+    text-transform: uppercase;
+  }
+  .br-q pre[class*='language-'] {
+    margin: 0.4rem 0 0.6rem;
+    padding: 0.5rem 0.75rem;
+    overflow-x: auto;
+  }
+  .br-q .terminal {
+    margin: 0.3rem 0 0.7rem;
+    font-size: 0.82rem;
+  }
+  .br-opts {
+    margin: 0.3rem 0 0.6rem;
+    padding-left: 1.6rem;
+  }
+  .br-opts li {
+    white-space: pre-wrap;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+  }
+  .br-resp {
+    margin-top: 0.4rem;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 0.4rem;
+  }
+  .br-resp summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+  }
+  .br-resp[open] summary {
+    margin-bottom: 0.3rem;
+  }
+  .br-exp p {
+    margin: 0.4rem 0;
+  }
+  /* Ruleta: la rueda gira; el puntero y el botón central quedan fijos */
+  .br-ruleta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .br-rueda-box {
+    position: relative;
+    width: min(18rem, 100%);
+    aspect-ratio: 1;
+    flex: none;
+    padding-top: 0.6rem;
+  }
+  .br-rueda {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 4.2s cubic-bezier(0.12, 0.7, 0.18, 1);
+  }
+  .br-sector {
+    stroke: var(--foreground);
+    stroke-width: 1.5;
+    transition: filter 0.3s;
+  }
+  .br-rueda:has(.gana) .br-sector:not(.gana) {
+    filter: saturate(0.35) opacity(0.55);
+  }
+  html.dark .br-rueda:has(.gana) .br-sector:not(.gana) {
+    filter: saturate(0.25);
+  }
+  .br-vacia {
+    fill: var(--surface);
+  }
+  .br-borde {
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 4;
+  }
+  .br-sector-n {
+    fill: var(--background);
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+  .br-puntero {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 0.75rem solid transparent;
+    border-right: 0.75rem solid transparent;
+    border-top: 1.4rem solid var(--foreground);
+  }
+  .br-centro {
+    position: absolute;
+    top: calc(50% + 0.3rem);
+    left: 50%;
+    width: 26%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 3px solid var(--foreground);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--foreground);
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .br-centro:hover:not(:disabled) {
+    background: var(--surface);
+  }
+  .br-centro:disabled {
+    cursor: progress;
+  }
+  .br-ruleta-ctl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .br-ruleta-ctl p {
+    margin: 0;
+  }
+  .br-resultado {
+    font-size: 1.1rem;
+    min-height: 1.6em;
+  }
+  .br-btn.br-btn-2 {
+    background: var(--card-bg);
+    color: var(--foreground);
+  }
+  .br-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .br-rueda {
+      transition: none;
+    }
+  }
+  .br-btn {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--foreground);
+    background: var(--primary);
+    color: var(--background);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--shadow-hard);
+  }
+  .br-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .br-pager a {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.8rem;
+    border: 2px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--foreground);
+    text-decoration: none;
+    max-width: 48%;
+  }
+  .br-pager .next {
+    margin-left: auto;
+    text-align: right;
+  }
+  .br-pager small {
+    color: var(--secondary);
+  }
+  @media (max-width: 900px) {
+    .brlab {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .br-side {
+      position: static;
+      max-height: none;
+    }
+    .br-idx-btn {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--foreground);
+      cursor: pointer;
+    }
+    .br-where {
+      font-weight: 400;
+      color: var(--secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .br-idx {
+      display: none;
+      margin-top: 0.4rem;
+    }
+    .br-side.open .br-idx {
+      display: flex;
+    }
+    .br-bar {
+      position: static;
+    }
+  }
+</style>

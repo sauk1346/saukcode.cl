@@ -83,6 +83,26 @@ const courseData = {
       description: 'Preguntas de repaso del profesor, un tema por página.',
       newTab: true,
     },
+    {
+      title: 'Banco de preguntas de R',
+      href: 'banco-r',
+      meta: 'Unidad 2 · 532 preguntas · 18 temas',
+      description: 'Preparación de la interrogación sobre R: escribir código, predecir la salida, explicar y encontrar errores, con respuestas verificadas en R.',
+    },
+    {
+      title: 'Simulador de R · Parte 1',
+      href: 'simulador-r1',
+      meta: 'Unidad 2 · 12 simuladores · 21 ejercicios',
+      description: 'Material del profesor: de calculadora a vectores, con consolas para probar cada concepto.',
+      newTab: true,
+    },
+    {
+      title: 'Simulador de R · Parte 2',
+      href: 'simulador-r2',
+      meta: 'Unidad 2 · 20 simuladores · 29 ejercicios',
+      description: 'Material del profesor: matrices, listas, data frames, control de flujo y estadística descriptiva.',
+      newTab: true,
+    },
   ],
   classData: [
     { 

@@ -2,7 +2,8 @@
 // de preguntas). No modifica su contenido ni su lógica:
 //  1) sigue el tema elegido en saukcode y agrega la cabecera del sitio;
 //  2) laboratorio: un módulo por página (portada + 19 módulos), con anterior/siguiente;
-//  3) banco de preguntas: un tema por página, con anterior/siguiente.
+//  3) banco de preguntas: un tema por página, con anterior/siguiente;
+//  4) simuladores de R (data-page="sim"): solo cabecera y colores; conservan su índice y buscador.
 (function () {
   var root = document.documentElement;
   var PAGE = (document.currentScript && document.currentScript.dataset.page) || 'lab';
@@ -19,7 +20,7 @@
 
   function setup() {
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var crumb = PAGE === 'banco' ? 'banco-preguntas' : 'laboratorio';
+    var crumb = PAGE === 'banco' ? 'banco-preguntas' : PAGE === 'sim' ? location.pathname.replace(/\/$/, '').split('/').pop() : 'laboratorio';
 
     // Cabecera de saukcode: misma estructura que src/components/layout/Navbar.astro
     var SUN = '<svg class="sk-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>';
@@ -118,6 +119,7 @@
     };
 
     if (PAGE === 'banco') { bank(); progress(); return; }
+    if (PAGE === 'sim') { progress(); return; } // simuladores: una sola página, con su propio índice
 
     // ---------- Laboratorio: un módulo por página ----------
     var mods = [].slice.call(document.querySelectorAll('section.mod'));

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de R · Parte 1</title>
+<script src="saukcode.js" data-page="sim"></script>
+<style>
+/* VOICE: hoja de laboratorio ACR, español de Chile, tuteo.
+   IDEA: la consola de R como banco de pruebas: escribes, ejecutas, miras la memoria.
+   PICTURE: consolas oscuras con salida real de R, celdas de vector que se iluminan, memoria con cajas.
+   COLOUR and TYPE: tokens ACR Laboratorio; Archivo + IBM Plex.
+   LAYOUT: encabezado con barra de pasos, barra fija, riel + tarjetas; Parte A materia, Parte B ejercicios. */
+[hidden]{display:none!important}
+:root{
+  --bg:#e9eef1;--surface:#ffffff;--surface-2:#e1e8ed;--ink:#12202a;--muted:#566874;--line:#c8d2da;--grid:#e4e9ed;
+  --accent:#0a6889;--accent-ink:#ffffff;--signal:#c97a12;--ok:#2b8554;--warn:#b4760f;--bad:#c2332a;
+  --code-bg:#0f1b23;--code-ink:#d8e3ea;--code-keyword:#7cc7e8;--code-string:#e9b872;--code-comment:#7a8d99;--code-number:#f29a8c;--code-success:#6fcf97;--code-highlight:#1e3442;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c141a;--surface:#131e26;--surface-2:#1a2832;--ink:#e1eaf0;--muted:#8fa1ad;--line:#2a3a45;--grid:#1d2b35;
+  --accent:#4fb3d7;--accent-ink:#04131a;--signal:#efa644;--ok:#4cc08a;--warn:#e3a83d;--bad:#f2675c;
+  --code-bg:#0a1116;--code-comment:#6e808c;--code-highlight:#18303e;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c141a;--surface:#131e26;--surface-2:#1a2832;--ink:#e1eaf0;--muted:#8fa1ad;--line:#2a3a45;--grid:#1d2b35;
+  --accent:#4fb3d7;--accent-ink:#04131a;--signal:#efa644;--ok:#4cc08a;--warn:#e3a83d;--bad:#f2675c;
+  --code-bg:#0a1116;--code-comment:#6e808c;--code-highlight:#18303e;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 80px}
+.top{display:grid;gap:18px;padding-block:8px 22px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-family:var(--font-display);font-stretch:118%;font-weight:800;font-size:clamp(28px,4.4vw,48px);line-height:1.02;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:80ch;color:var(--muted);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+.pipe a{display:grid;gap:2px;padding:10px 12px;text-decoration:none;color:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.pipe a:nth-child(5n){border-right:0}
+.pipe a:nth-last-child(-n+5){border-bottom:0}
+.pipe a:hover{background:var(--surface-2)}
+.pipe a.b{background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+.pipe .k{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.pipe .n{font-family:var(--font-display);font-stretch:110%;font-weight:700;font-size:15px;line-height:1.2}
+.pipe .c{font-family:var(--font-mono);font-size:11px;color:var(--accent)}
+@media (max-width:820px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe a{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.pipe a:nth-child(3n){border-right:0!important}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe a:nth-child(3n){border-right:1px solid var(--line)!important}.pipe a:nth-child(2n){border-right:0!important}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.toolbar .grow{flex:1 1 180px;min-width:0}
+.search{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font-size:16px}
+.btn{text-decoration:none;color:inherit;display:inline-block;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:4px;cursor:pointer;font-size:13px;line-height:1.2}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn.small{padding:5px 9px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{max-width:100%;display:inline-flex;justify-self:start;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{white-space:normal;text-align:left;border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tog{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;user-select:none;position:relative}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog .sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.tog input:checked+.sw{background:var(--accent)}
+.tog input:checked+.sw::after{transform:translateX(14px)}
+.tog input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:2px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;flex:1 1 200px;min-width:0;max-width:420px}
+.ctl label{font-size:13px;color:var(--muted)}
+.ctl output{font-family:var(--font-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0;min-height:24px}
+.presets{min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.acc{border-color:var(--accent);color:var(--accent)}
+.chip.sig{border-color:var(--signal);color:var(--ink)}
+.chip.ok{border-color:var(--ok);color:var(--ink)} .chip.warn{border-color:var(--warn);color:var(--ink)} .chip.bad{border-color:var(--bad);color:var(--bad)}
+.pend{font-family:var(--font-mono);font-size:12px;padding:1px 6px;border:1px solid var(--warn);border-radius:3px;color:var(--ink);white-space:nowrap}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+article.q{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px 16px;min-width:0;transition:box-shadow .3s;scroll-margin-top:80px}
+article.q.flash{box-shadow:0 0 0 3px var(--accent)}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qh .sp{flex:1}
+.qn{font-family:var(--font-display);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.01em}
+.qt{font-size:clamp(17px,1.8vw,20px);line-height:1.45;margin:10px 0 0;max-width:80ch;font-weight:500;text-wrap:pretty}
+.hint{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--ink);background:var(--surface-2);border-radius:4px;padding:8px 12px}
+.hint::before{content:attr(data-label);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--accent);padding-top:3px;flex:none}
+.hint:not([data-label])::before{content:"PRUEBA"}
+.answers{display:grid;gap:8px;margin-top:14px}
+.answers details{border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.answers summary{cursor:pointer;padding:8px 12px;font-size:14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center}
+.answers summary::-webkit-details-marker{display:none}
+.answers summary::before{content:"+";font-family:var(--font-mono);color:var(--accent);width:12px}
+.answers details[open] summary::before{content:"−"}
+.answers .body{padding:0 14px 12px 32px;max-width:80ch;display:grid;gap:8px}
+.answers .body p,.answers .body ul{margin:0}
+.answers .body ul{padding-left:18px}
+.answers details.ans{border-left:3px solid var(--accent)}
+.answers details.peras{border-left:3px solid var(--signal)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split>*{min-width:0}
+@media (max-width:780px){.split,.split.even{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--muted);margin:0;max-width:80ch}
+.note b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.stat{background:var(--surface-2);border-radius:4px;padding:8px 10px;min-width:0}
+.stat .l{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-family:var(--font-mono)}
+.stat .v{font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.ok .v{color:var(--ok)} .stat.warn .v{color:var(--warn)} .stat.bad .v{color:var(--bad)} .stat.acc .v{color:var(--accent)}
+.callout{border-left:3px solid var(--bad);background:var(--surface-2);padding:10px 14px;border-radius:0 4px 4px 0;font-size:14px;max-width:86ch}
+.callout.ok{border-left-color:var(--ok)} .callout.warn{border-left-color:var(--warn)} .callout.info{border-left-color:var(--accent)}
+.callout>b:first-child{font-family:var(--font-display);font-stretch:110%;font-size:16px;display:block;margin-bottom:2px}
+.mbars{display:grid;gap:7px}
+.mbar{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.mbar .tr{height:12px;background:var(--surface-2);border-radius:2px;overflow:hidden;position:relative}
+.mbar .fi{height:100%;background:var(--accent);transition:width .35s ease}
+.mbar .vv{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.mbar{grid-template-columns:96px minmax(0,1fr) 54px}}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-weight:500;color:var(--muted);font-size:12px}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr.hl td{background:var(--surface-2);font-weight:600}
+.rules{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14px;align-items:start}
+.rules .m{font-family:var(--font-mono);font-weight:600;text-align:center;border-radius:3px;font-size:12px;padding:1px 0}
+.rules .ok .m{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.rules .warn .m{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.rules .bad .m{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.rules .info .m{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+nav.rail{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;font-size:13px;padding-right:4px}
+nav.rail h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:500}
+nav.rail h3:first-child{margin-top:0}
+nav.rail .qs{display:flex;flex-wrap:wrap;gap:4px}
+nav.rail .qs a{font-family:var(--font-mono);font-size:12px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:3px;border:1px solid var(--line);background:var(--surface)}
+nav.rail .qs a:hover{border-color:var(--accent);color:var(--accent)}
+nav.rail .qs a.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}nav.rail{display:none}}
+section.step{margin-bottom:40px;scroll-margin-top:70px}
+.step-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.step-h h2{font-family:var(--font-display);font-stretch:115%;font-weight:750;font-size:26px;margin:0;line-height:1.1}
+.step-h .k{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.step-h p{flex-basis:100%;margin:0;color:var(--muted);max-width:80ch}
+.part{font-family:var(--font-display);font-stretch:120%;font-weight:800;font-size:clamp(22px,3vw,32px);margin:8px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.part small{display:block;font-family:var(--font-mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-stretch:100%}
+
+/* ---- piezas propias de este laboratorio ---- */
+.fig{position:relative;width:100%;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.fig svg,.fig canvas{display:block;width:100%;height:100%}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chain button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 6px;cursor:pointer;text-align:center;font-size:12.5px;line-height:1.25;position:relative;min-height:64px;display:grid;place-items:center;gap:2px}
+.chain button .i{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.chain button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.chain button.pulse{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+@media (max-width:780px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--surface-2);border-radius:4px;padding:12px 14px;display:grid;gap:6px}
+.panel h4{margin:0;font-family:var(--font-display);font-stretch:110%;font-weight:700;font-size:17px}
+.panel p{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 12px;cursor:pointer;font-size:13.5px;min-height:40px}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.fb{font-size:14px;min-height:1.5em}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.vars{display:grid;gap:6px}
+.var{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:6px 10px;background:var(--surface)}
+.var.right{border-color:var(--ok)} .var.wrong{border-color:var(--bad)}
+@media (max-width:640px){.var{grid-template-columns:minmax(0,1fr)}.var select{width:100%}}
+.var .why{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.var .seg button{padding:5px 9px;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.node{flex:1 1 120px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px;display:grid;gap:6px;align-content:start;min-width:0;position:relative}
+.node .who{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.node.model{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.node button.mode{border:1px solid var(--line);background:var(--surface-2);border-radius:3px;font-size:12px;padding:4px 6px;cursor:pointer;text-align:left}
+.node button.mode[data-m="h"]{border-color:var(--ok)}
+.node button.mode[data-m="a"]{border-color:var(--signal)}
+.node button.mode[data-m="x"]{border-color:var(--accent)}
+.arrow{align-self:center;font-family:var(--font-mono);color:var(--muted)}
+@media (max-width:780px){.arrow{display:none}}
+.mx{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:4px;font-size:13px}
+.mx div{padding:10px;border-radius:4px;text-align:center;background:var(--surface-2)}
+.mx .h{background:transparent;font-family:var(--font-mono);font-size:11px;color:var(--muted);display:grid;place-items:center}
+.mx .cell b{display:block;font-family:var(--font-display);font-stretch:105%;font-size:22px;font-variant-numeric:tabular-nums}
+.mx .tp{background:color-mix(in srgb,var(--ok) 18%,var(--surface))}
+.mx .tn{background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.mx .fp{background:color-mix(in srgb,var(--warn) 18%,var(--surface))}
+.mx .fn{background:color-mix(in srgb,var(--bad) 16%,var(--surface))}
+.risk{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.risk .ax{font-family:var(--font-mono);font-size:11px;color:var(--muted);display:grid;place-items:center;text-align:center;padding:4px}
+.risk .rc{min-height:74px;border-radius:4px;border:1px dashed var(--line);background:var(--surface);padding:4px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;cursor:pointer}
+.risk .rc[data-s="1"]{background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.risk .rc[data-s="2"]{background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.risk .rc[data-s="3"]{background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.risk .rc .chip{background:var(--surface)}
+.rlist{display:flex;flex-wrap:wrap;gap:6px}
+.rlist button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 10px;font-size:13px;cursor:pointer}
+.rlist button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-size:16px;width:100%}
+.field textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.mods{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mods button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 8px;cursor:pointer;text-align:left;display:grid;gap:2px;min-height:72px}
+.mods button b{font-family:var(--font-display);font-stretch:120%;font-size:20px;line-height:1}
+.mods button span{font-size:12px;line-height:1.25}
+.mods button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:900px){.mods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rub{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:minmax(0,1.2fr) auto 70px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rrow .nm{font-size:14px;font-weight:600}
+.rrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.rrow .pt{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.rrow .seg button{font-size:12px;padding:5px 8px}
+@media (max-width:760px){.rrow{grid-template-columns:minmax(0,1fr) 64px}.rrow .seg{grid-column:1/-1;grid-row:2}}
+.ck{display:grid;gap:4px}
+.ck label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;cursor:pointer;padding:4px 0}
+.ck input{width:18px;height:18px;accent-color:var(--accent);margin:2px 0 0}
+.ckg h4{margin:10px 0 2px;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prog{height:10px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.agenda{display:flex;height:46px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.agenda div{display:grid;place-items:center;font-size:11.5px;line-height:1.15;text-align:center;padding:2px 4px;border-right:1px solid var(--surface);color:var(--ink);overflow:hidden}
+.agenda div:last-child{border-right:0}
+.pitch{background:var(--code-bg);color:var(--code-ink);border-radius:4px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+.pitch .pend{color:var(--code-string);border-color:var(--code-string)}
+body.defensa .answers{display:none}
+.defnote{display:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:14px}
+body.defensa .defnote{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;padding:12px 14px;margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.55;tab-size:4;white-space:pre}
+pre.code .c{color:var(--code-comment);font-style:italic} pre.code .k{color:var(--code-keyword)} pre.code .s{color:var(--code-string)} pre.code .n{color:var(--code-number)}
+.out{background:var(--code-bg);color:var(--code-success);border-radius:4px;padding:10px 14px;margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.5;white-space:pre}
+.out.err{color:var(--code-number)}
+.out .p{color:var(--code-keyword)}
+.console{display:grid;gap:0;border-radius:4px;overflow:hidden}
+.console pre{border-radius:0}
+.console .lbar{background:var(--code-highlight);color:var(--code-comment);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;padding:4px 14px}
+.ftable{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.ftable div{background:var(--surface-2);border-radius:4px;padding:7px 10px;font-size:13.5px}
+.ftable code{color:var(--accent);font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.cell2{display:grid;gap:3px;justify-items:center;min-width:74px}
+.cell2 .nm{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cell2 .bx{border:1.5px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 12px;min-width:74px;text-align:center;font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;transition:all .25s}
+.cell2 .ix{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.cell2.on .bx{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--accent)}
+.cell2.off .bx{opacity:.4;text-decoration:line-through}
+.cell2.ghost .bx{border-style:dashed;color:var(--bad);border-color:var(--bad)}
+.cell2 .lg{font-family:var(--font-mono);font-size:11.5px;min-height:16px}
+.cell2 .lg.t{color:var(--ok)} .cell2 .lg.f{color:var(--bad)}
+.mem{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;align-items:flex-start;background:var(--surface-2);border-radius:4px;padding:12px}
+.mem .mv{display:grid;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 12px;min-width:90px;animation:pop .3s ease}
+.mem .mv b{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:500}
+.mem .mv span{font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:20px}
+.mem .mv small{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+.mem .mv.chg{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+.mem .empty{color:var(--muted);font-size:13px}
+@keyframes pop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}
+.steps{display:flex;flex-wrap:wrap;gap:4px}
+.steps button{font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:5px 8px;cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps button.seen{border-color:var(--accent)}
+.pre-btns{display:flex;flex-wrap:wrap;gap:6px}
+.pre-btns button{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:6px 9px;cursor:pointer;min-height:34px}
+.pre-btns button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.inrow .field{min-width:90px;flex:0 1 130px}
+.inrow select{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-size:16px}
+.blk{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+textarea.pred{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-family:var(--font-mono);font-size:14px;width:100%;min-height:52px;resize:vertical}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="saukcode.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">Lenguaje R · Parte 1 · Laboratorio de práctica</div>
+    <h1>Introducción a R: de calculadora a vectores</h1>
+    <p class="lede">Primero <b>repasa la materia</b> con consolas y simuladores (operaciones, variables, tipos de datos, vectores, secuencias y estadística básica). Después resuelve los <b>21 ejercicios</b>: cada uno muestra la pregunta y deja la <b>respuesta oculta</b> hasta que la abras.</p>
+  </div>
+  <nav class="pipe" id="pipe" aria-label="Pasos del laboratorio"></nav>
+</header>
+
+<div class="toolbar">
+  <label class="tog"><input type="checkbox" id="defensa"><span class="sw"></span>Modo interrogación (oculta respuestas)</label>
+  <div class="grow"><input class="search" id="q" type="search" placeholder="Buscar (ej.: seq, which.max, typeof)" aria-label="Buscar"></div>
+  <button class="btn primary" id="rnd">Ejercicio al azar</button>
+</div>
+
+<div class="app">
+<nav class="rail" id="rail" aria-label="Índice"></nav>
+<main id="main">
+
+<div class="part"><small>Parte A · Materia</small>Repasa cada concepto y pruébalo</div>
+
+<!-- M1 -->
+<section class="step" id="s-calc" data-n="R como calculadora">
+  <div class="step-h"><h2>1 · R… una gran calculadora</h2><span class="k">materia</span>
+  <p>En R puedes ejecutar directamente en consola operaciones aritméticas y una gran cantidad de funciones disponibles por defecto. Las líneas que comienzan con <code>#</code> son comentarios y no se ejecutan.</p></div>
+  <div class="cards">
+    <article class="q" id="m1">
+      <div class="qh"><span class="qn">M1</span><span class="chip acc">Simulador</span><span class="chip">Operadores y funciones</span><span class="sp"></span></div>
+      <p class="qt">Elige una función, cambia los argumentos y mira qué imprime R.</p>
+      <div class="lab">
+        <div class="ftable">
+          <div><code>+ - * / ^</code> aritmética y potencia</div><div><code>%%</code> resto de la división</div><div><code>%/%</code> división entera</div>
+          <div><code>sqrt()</code> raíz cuadrada</div><div><code>abs()</code> valor absoluto</div><div><code>factorial()</code> n! = n·(n−1)·…·1</div>
+          <div><code>choose(n,k)</code> número combinatorio</div><div><code>round(x,d)</code> redondear</div><div><code>floor()</code> parte entera</div>
+          <div><code>trunc()</code> truncar</div><div><code>exp()</code> exponencial</div><div><code>log()</code> logaritmo natural</div>
+          <div><code>sin() cos() tan()</code> trigonométricas</div><div><code>asin() acos() atan()</code> inversas</div>
+        </div>
+        <div class="inrow">
+          <div class="field"><label for="cf">Función</label><select id="cf"></select></div>
+          <div class="field"><label for="ca">Argumento 1</label><input id="ca" type="number" step="any" value="4"></div>
+          <div class="field" id="cbBox"><label for="cb">Argumento 2</label><input id="cb" type="number" step="any" value="2"></div>
+        </div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="cCode"></pre><pre class="out" id="cOut"></pre></div>
+        <p class="note" id="cNote"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- M2 -->
+<section class="step" id="s-var" data-n="Variables y tipos">
+  <div class="step-h"><h2>2 · Variables y tipos de datos</h2><span class="k">materia</span>
+  <p>En R todo es un objeto. Se asigna con <code>&lt;-</code> (también funciona <code>=</code>). No hace falta declarar el tipo: R lo deduce. Los tipos más usados son integer, numeric, logical, character y factor.</p></div>
+  <div class="cards">
+    <article class="q" id="m2">
+      <div class="qh"><span class="qn">M2</span><span class="chip acc">Ejemplos</span><span class="chip">Asignación</span><span class="sp"></span></div>
+      <p class="qt">Así se crean variables numéricas, de texto y lógicas.</p>
+      <div class="lab split even">
+        <pre class="code"><span class="c"># números</span>
+x &lt;- <span class="n">4</span>
+x
+y = <span class="n">5</span>
+y
+<span class="c"># texto: comillas dobles o simples</span>
+c &lt;- <span class="s">"ale"</span>
+d &lt;- <span class="s">'pepe'</span>
+c; d      <span class="c"># ; ejecuta ambas</span>
+<span class="c"># lógicos</span>
+p &lt;- <span class="k">TRUE</span>
+q &lt;- <span class="k">FALSE</span>
+p | q     <span class="c"># "o" lógico</span>
+p &amp; q     <span class="c"># "y" lógico</span>
+<span class="n">3</span> &gt; <span class="n">2</span></pre>
+        <pre class="out">[1] 4
+[1] 5
+[1] "ale"
+[1] "pepe"
+[1] TRUE
+[1] FALSE
+[1] TRUE</pre>
+      </div>
+      <p class="note" style="margin-top:8px">Las asignaciones con <code>&lt;-</code> no imprimen nada: para ver el valor escribe el nombre de la variable.</p>
+    </article>
+
+    <article class="q" id="m3">
+      <div class="qh"><span class="qn">M3</span><span class="chip acc">Simulador</span><span class="chip">typeof() y class()</span><span class="sp"></span></div>
+      <p class="qt">¿Qué tipo de dato guarda R y de qué clase es el objeto?</p>
+      <div class="hint"><span>Elige un valor. <code>typeof()</code> dice cómo se almacena; <code>class()</code> dice qué clase de objeto es.</span></div>
+      <div class="lab">
+        <div class="pre-btns" id="tyB"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="tyCode"></pre><pre class="out" id="tyOut"></pre></div>
+        <div class="callout info" id="tyMsg"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- M3 memoria -->
+<section class="step" id="s-mem" data-n="Memoria">
+  <div class="step-h"><h2>3 · Memoria: copiar, actualizar y borrar</h2><span class="k">materia</span>
+  <p>Cada variable queda almacenada en memoria. Si defines una variable con el mismo nombre, su valor se actualiza. <code>rm()</code> la borra, y <code>?</code> o <code>help()</code> abren la documentación.</p></div>
+  <div class="cards">
+    <article class="q" id="m4">
+      <div class="qh"><span class="qn">M4</span><span class="chip acc">Simulador</span><span class="chip">Entorno de trabajo</span><span class="sp"></span></div>
+      <p class="qt">Ejecuta las líneas una por una y observa qué pasa en la memoria.</p>
+      <div class="hint"><span>Fíjate en el paso 4: cambiar <code>x</code> después de copiarlo no cambia <code>y</code>.</span></div>
+      <div class="lab">
+        <div class="steps" id="memS"></div>
+        <div class="split">
+          <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="memCode"></pre><pre class="out" id="memOut"></pre></div>
+          <div style="display:grid;gap:6px"><span class="lbl">Memoria (entorno global)</span><div class="mem" id="memBox"></div></div>
+        </div>
+        <div class="presets"><button class="btn small" id="memPrev">← Anterior</button><button class="btn small primary" id="memNext">Ejecutar siguiente línea →</button><span class="note" id="memN"></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- M4 vectores -->
+<section class="step" id="s-vec" data-n="Vectores">
+  <div class="step-h"><h2>4 · Vectores</h2><span class="k">materia</span>
+  <p>Un vector es un arreglo unidimensional que guarda un mismo tipo de dato en cada entrada. Se declara con <code>c()</code>, abreviación de “combine”.</p></div>
+  <div class="cards">
+    <article class="q" id="m5">
+      <div class="qh"><span class="qn">M5</span><span class="chip acc">Ejemplos</span><span class="chip">c() y names()</span><span class="sp"></span></div>
+      <p class="qt">Crear, nombrar y combinar vectores.</p>
+      <div class="lab split even">
+        <pre class="code">x &lt;- c(<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>)
+names(x) &lt;- c(<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>)
+x
+
+v1 &lt;- c(<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>)
+c(x, v1)   <span class="c"># combina; conserva los nombres</span></pre>
+        <pre class="out">A B C
+1 2 4
+
+
+A B C
+1 2 4 4 5 6 7 8 </pre>
+      </div>
+      <div class="callout warn" style="margin-top:12px"><b>Para ir más allá</b>Si combinas tipos distintos, R los convierte a uno común: <code>c(1, "a", TRUE)</code> queda como texto y <code>c(1, TRUE, FALSE)</code> como números (TRUE = 1, FALSE = 0). Lo practicarás en el ejercicio 13.</div>
+    </article>
+  </div>
+</section>
+
+<!-- M5 acceso -->
+<section class="step" id="s-acc" data-n="Acceso y filtros">
+  <div class="step-h"><h2>5 · Acceder, modificar y filtrar</h2><span class="k">materia</span>
+  <p>Se accede a un elemento por su posición (los índices parten en 1), por su nombre o con una condición lógica que devuelva TRUE en las posiciones deseadas. <code>3:5</code> equivale a <code>c(3,4,5)</code>.</p></div>
+  <div class="cards">
+    <article class="q" id="m6">
+      <div class="qh"><span class="qn">M6</span><span class="chip acc">Simulador</span><span class="chip">Indexación</span><span class="sp"></span></div>
+      <p class="qt">Con <code>x &lt;- c(A = 10, B = 1000, C = 10)</code>, prueba cada forma de acceso.</p>
+      <div class="hint"><span>Elige una expresión. Las celdas que R devuelve se iluminan. Salidas verificadas ejecutando R.</span></div>
+      <div class="lab">
+        <div style="display:grid;gap:6px"><span class="lbl">Por posición</span><div class="pre-btns" data-g="pos"></div><span class="lbl">Por nombre</span><div class="pre-btns" data-g="nom"></div><span class="lbl">Con condiciones y funciones</span><div class="pre-btns" data-g="log"></div></div>
+        <div class="cells" id="ixCells"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="ixCode"></pre><pre class="out" id="ixOut"></pre></div>
+        <p class="note" id="ixNote"></p>
+      </div>
+    </article>
+
+    <article class="q" id="m7">
+      <div class="qh"><span class="qn">M7</span><span class="chip acc">Simulador</span><span class="chip">Modificar</span><span class="sp"></span></div>
+      <p class="qt">Reasignar valores en una posición o en varias a la vez.</p>
+      <div class="lab">
+        <div class="steps" id="modS"></div>
+        <div class="cells" id="modCells"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="modCode"></pre><pre class="out" id="modOut"></pre></div>
+      </div>
+    </article>
+
+    <article class="q" id="m8">
+      <div class="qh"><span class="qn">M8</span><span class="chip acc">Simulador</span><span class="chip">Filtro lógico</span><span class="sp"></span></div>
+      <p class="qt">Con <code>v2 &lt;- c(uno = 450, dos = 678)</code>, ¿qué devuelve <code>v2[v2 &gt; k]</code>?</p>
+      <div class="lab">
+        <div class="ctl"><label for="kv">Valor de k</label><output id="kvO"></output><input type="range" id="kv" min="0" max="800" step="10" value="500"></div>
+        <div class="cells" id="fCells"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="fCode"></pre><pre class="out" id="fOut"></pre></div>
+        <div class="tw"><table class="t"><thead><tr><th>Operador</th><th>Significado</th><th>Operador</th><th>Significado</th></tr></thead><tbody>
+          <tr><td><code>&amp;</code> <code>&amp;&amp;</code></td><td>y</td><td><code>is.na()</code></td><td>¿es NA?</td></tr>
+          <tr><td><code>|</code> <code>||</code></td><td>o</td><td><code>which()</code></td><td>¿en qué posición es verdadera la expresión?</td></tr>
+          <tr><td><code>==</code> <code>!=</code></td><td>igual, distinto</td><td><code>which.min()</code> <code>which.max()</code></td><td>posición del mínimo / máximo</td></tr>
+          <tr><td><code>!</code></td><td>negación</td><td><code>%in%</code></td><td>¿los elementos están en…?</td></tr>
+          <tr><td><code>&gt; &gt;= &lt; &lt;=</code></td><td>comparaciones</td><td></td><td></td></tr></tbody></table></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- M6 secuencias -->
+<section class="step" id="s-seq" data-n="Secuencias">
+  <div class="step-h"><h2>6 · Secuencias con rep() y seq()</h2><span class="k">materia</span>
+  <p><code>rep()</code> repite un valor; <code>seq()</code> genera una secuencia desde un inicio hasta un término, con un incremento (<code>by</code>) o con una cantidad de elementos (<code>length.out</code>).</p></div>
+  <div class="cards">
+    <article class="q" id="m9">
+      <div class="qh"><span class="qn">M9</span><span class="chip acc">Simulador</span><span class="chip">seq()</span><span class="sp"></span></div>
+      <p class="qt">Construye una secuencia y mira cómo la imprime R.</p>
+      <div class="hint"><span>Prueba un inicio mayor que el término con <code>by</code> positivo: R da error. Observa también los índices <code>[1]</code>, <code>[16]</code>… al comienzo de cada línea.</span></div>
+      <div class="lab">
+        <div class="seg" id="sqMode"><button aria-pressed="true" data-v="by">Con by</button><button aria-pressed="false" data-v="len">Con length.out</button></div>
+        <div class="ctrls">
+          <div class="ctl"><label for="sqF">from (inicio)</label><output id="sqFo"></output><input type="range" id="sqF" min="-10" max="20" value="1"></div>
+          <div class="ctl"><label for="sqT">to (término)</label><output id="sqTo"></output><input type="range" id="sqT" min="-10" max="20" value="10"></div>
+          <div class="ctl" id="sqBbox"><label for="sqB">by (incremento)</label><output id="sqBo"></output><input type="range" id="sqB" min="0" max="12" value="5"></div>
+          <div class="ctl" id="sqLbox"><label for="sqL">length.out</label><output id="sqLo"></output><input type="range" id="sqL" min="1" max="40" value="5"></div>
+        </div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="sqCode"></pre><pre class="out" id="sqOut"></pre></div>
+      </div>
+    </article>
+    <article class="q" id="m10">
+      <div class="qh"><span class="qn">M10</span><span class="chip acc">Simulador</span><span class="chip">rep()</span><span class="sp"></span></div>
+      <p class="qt">Repite un valor de cualquier tipo.</p>
+      <div class="lab">
+        <div class="inrow">
+          <div class="field"><label for="rpV">Valor</label><select id="rpV"><option value='"lala"'>"lala"</option><option value="TRUE">TRUE</option><option value="1">1</option><option value="c(1,2)">c(1,2)</option></select></div>
+          <div class="field"><label for="rpM">Modo</label><select id="rpM"><option value="times">times</option><option value="each">each</option></select></div>
+          <div class="ctl" style="max-width:260px"><label for="rpN">Veces</label><output id="rpNo"></output><input type="range" id="rpN" min="1" max="25" value="3"></div>
+        </div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="rpCode"></pre><pre class="out" id="rpOut"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- M7 aleatorios -->
+<section class="step" id="s-est" data-n="Aleatorios y estadística">
+  <div class="step-h"><h2>7 · Números aleatorios y estadística básica</h2><span class="k">materia</span>
+  <p>En una distribución uniforme continua, todos los valores dentro de un intervalo tienen la misma probabilidad de ser seleccionados. <code>runif(n, min, max)</code> genera n valores así; <code>mean()</code>, <code>median()</code> y <code>sd()</code> los resumen; <code>hist()</code> y <code>boxplot()</code> los grafican.</p></div>
+  <div class="cards">
+    <article class="q" id="m11">
+      <div class="qh"><span class="qn">M11</span><span class="chip acc">Simulador</span><span class="chip">runif()</span><span class="sp"></span></div>
+      <p class="qt">Genera valores uniformes y observa su media, mediana, histograma y boxplot.</p>
+      <div class="hint"><span>Pulsa “Generar” varias veces con n = 10 y luego con n = 1.000. ¿Qué pasa con la forma del histograma y con la media?</span></div>
+      <div class="lab">
+        <div class="ctrls">
+          <div class="ctl"><label for="uN">n</label><output id="uNo"></output><input type="range" id="uN" min="0" max="5" value="0"></div>
+          <div class="ctl"><label for="uMin">min</label><output id="uMino"></output><input type="range" id="uMin" min="0" max="50" value="0"></div>
+          <div class="ctl"><label for="uMax">max</label><output id="uMaxo"></output><input type="range" id="uMax" min="60" max="200" value="100"></div>
+          <button class="btn primary" id="uGo">Generar</button>
+        </div>
+        <div class="console"><div class="lbar">CONSOLA R (SIMULADA)</div><pre class="code" id="uCode"></pre><pre class="out" id="uOut" style="max-height:220px;overflow:auto"></pre></div>
+        <div class="split even">
+          <div style="display:grid;gap:4px"><span class="lbl">hist(v)</span><div class="fig" id="uHist" style="height:220px"></div></div>
+          <div style="display:grid;gap:4px"><span class="lbl">boxplot(v)</span><div class="fig" id="uBox" style="height:220px"></div></div>
+        </div>
+        <div class="stats" id="uStats"></div>
+        <p class="note">Los números se generan en tu navegador: <b>no coinciden con los que entregaría R</b>, porque cada generador usa su propia semilla y algoritmo.</p>
+      </div>
+    </article>
+    <article class="q" id="m12">
+      <div class="qh"><span class="qn">M12</span><span class="chip acc">Ejemplo</span><span class="chip">summary(iris)</span><span class="sp"></span></div>
+      <p class="qt">Resumen de un conjunto de datos incluido en R: <code>iris</code> (150 flores, 3 especies).</p>
+      <div class="lab">
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code">summary(iris)</pre><pre class="out">  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width
+ Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100
+ 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300
+ Median :5.800   Median :3.000   Median :4.350   Median :1.300
+ Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199
+ 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800
+ Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500
+       Species
+ setosa    :50
+ versicolor:50
+ virginica :50  </pre></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code">mean(iris$Sepal.Length)
+sd(iris$Sepal.Length)</pre><pre class="out">[1] 5.843333
+[1] 0.8280661</pre></div>
+        <ul class="rules">
+          <li class="info"><span class="m">i</span><span><code>$</code> extrae una columna del conjunto de datos: <code>iris$Sepal.Length</code>.</span></li>
+          <li class="info"><span class="m">i</span><span>Para columnas numéricas, <code>summary()</code> muestra mínimo, cuartiles, mediana, media y máximo; para un factor como <code>Species</code>, cuenta cuántos hay de cada nivel.</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="part"><small>Parte B · Ejercicios</small>Practica: primero responde, después revisa</div>
+<section class="step" id="s-b1" data-n="Bloque 1 · Cálculo y variables"><div class="step-h"><h2>Bloque 1 · Calculadora, variables y tipos</h2><span class="k">ejercicios 1–7</span><p>Escribe tu predicción antes de abrir la respuesta. Las alternativas se corrigen solas.</p></div><div class="cards" id="b1"></div></section>
+<section class="step" id="s-b2" data-n="Bloque 2 · Vectores"><div class="step-h"><h2>Bloque 2 · Vectores, acceso y filtros</h2><span class="k">ejercicios 8–14</span></div><div class="cards" id="b2"></div></section>
+<section class="step" id="s-b3" data-n="Bloque 3 · Secuencias y estadística"><div class="step-h"><h2>Bloque 3 · Secuencias, aleatorios y desafíos</h2><span class="k">ejercicios 15–21</span></div><div class="cards" id="b3"></div></section>
+
+</main>
+</div>
+<footer>Laboratorio construido a partir de los notebooks “Parte 1: Introducción a R” y “Primera clase”. Las salidas de consola marcadas como verificadas se obtuvieron ejecutando R; el simulador de números aleatorios es didáctico y no reproduce los valores de R. Referencias de la clase: <a href="https://bookdown.org/jboscomendoza/r-principiantes4/">R para principiantes</a> · <a href="https://cran.r-project.org/doc/contrib/rdebuts_es.pdf">R para principiantes (CRAN, PDF)</a> · <a href="https://cran.r-project.org/">CRAN</a>.</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtCL=(x,d=0)=>Number(x).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const watch=(el,fn)=>{try{new ResizeObserver(()=>fn()).observe(el)}catch(e){fn()}};
+function segInit(el,cb){el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)}))}
+const segVal=el=>el.querySelector('[aria-pressed="true"]').dataset.v;
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+
+/* ---------- Impresión estilo R ---------- */
+function numStr(vals){
+  if(vals.every(v=>Number.isInteger(v)&&Math.abs(v)<1e15))return vals.map(v=>String(v));
+  if(vals.some(v=>isFinite(v)&&v!==0&&(Math.abs(v)>=1e15||Math.abs(v)<1e-4)))return vals.map(v=>isFinite(v)?v.toExponential(6).replace(/\.?0+e/,'e').replace(/e([+-])(\d)$/,'e$10$2'):special(v));
+  let d=0;vals.forEach(v=>{if(!isFinite(v))return;const s=String(Number(v.toPrecision(7)));const k=s.indexOf('.');if(k>=0)d=Math.max(d,s.length-k-1)});
+  return vals.map(v=>isFinite(v)?v.toFixed(d):special(v))}
+function special(v){return isNaN(v)?'NaN':v>0?'Inf':'-Inf'}
+function printVec(items,leftAlign){const n=items.length;if(!n)return'numeric(0)';const w=Math.max(...items.map(s=>s.length)),lw=String(n).length+2,per=Math.max(1,Math.floor((80-lw)/(w+1)));let out=[];
+  for(let i=0;i<n;i+=per){out.push(('['+(i+1)+']').padStart(lw)+' '+items.slice(i,i+per).map(s=>leftAlign?s.padEnd(w):s.padStart(w)).join(' ').replace(/\s+$/,''))}return out.join('\n')}
+const pNum=v=>printVec(numStr(v));
+function printNamed(names,vals){if(!vals.length)return'named numeric(0)';const vs=numStr(vals);const w=Math.max(...names.map(s=>s.length),...vs.map(s=>s.length));return names.map(s=>s.padStart(w)).join(' ')+' \n'+vs.map(s=>s.padStart(w)).join(' ')+' '}
+
+/* ---------- Navegación ---------- */
+function buildNav(){const secs=[...document.querySelectorAll('section.step')];
+  $('pipe').innerHTML=secs.map((s,i)=>{const n=s.querySelectorAll('article.q').length;return`<a href="#${s.id}" class="${i>=7?'b':''}"><span class="k">${i<7?'Materia · '+(i+1):'Ejercicios'}</span><span class="n">${s.dataset.n}</span><span class="c">${n} tarjeta${n>1?'s':''}</span></a>`}).join('');
+  $('rail').innerHTML=secs.map(s=>`<h3>${s.dataset.n}</h3><div class="qs">${[...s.querySelectorAll('article.q')].map(a=>`<a href="#${a.id}" data-id="${a.id}">${a.querySelector('.qn').textContent}</a>`).join('')}</div>`).join('');
+  $('q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();secs.forEach(s=>{let any=false;s.querySelectorAll('article.q').forEach(a=>{const ok=!t||a.textContent.toLowerCase().includes(t);a.hidden=!ok;any=any||ok});s.hidden=!any})})}
+function markDone(id){const a=document.querySelector(`nav.rail a[data-id="${id}"]`);if(a)a.classList.add('done')}
+$('defensa').addEventListener('change',e=>document.body.classList.toggle('defensa',e.target.checked));
+$('rnd').addEventListener('click',()=>{const v=[...document.querySelectorAll('article.q[id^="e"]')].filter(a=>!a.hidden);if(!v.length)return;const a=v[Math.floor(Math.random()*v.length)];a.scrollIntoView({behavior:'smooth',block:'start'});a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1600)});
+
+/* ---------- M1 Calculadora ---------- */
+const fact=n=>{if(n<0||!Number.isInteger(n))return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+const choose=(n,k)=>{if(!Number.isInteger(n)||!Number.isInteger(k))return NaN;if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const CF={
+ 'sqrt(a)':[1,a=>Math.sqrt(a),'raíz cuadrada'],'abs(a)':[1,Math.abs,'valor absoluto'],'factorial(a)':[1,fact,'n! = n·(n−1)·…·1'],'choose(a, b)':[2,choose,'formas de elegir b elementos entre a'],
+ 'round(a, b)':[2,(a,b)=>{const p=10**b;return Math.round(a*p)/p},'redondea a b decimales'],'floor(a)':[1,Math.floor,'mayor entero ≤ a (hacia abajo)'],'trunc(a)':[1,Math.trunc,'corta los decimales (hacia 0)'],
+ 'exp(a)':[1,Math.exp,'e elevado a a'],'log(a)':[1,Math.log,'logaritmo natural'],'sin(a)':[1,Math.sin,'seno (a en radianes)'],'cos(a)':[1,Math.cos,'coseno (a en radianes)'],
+ 'a ^ b':[2,(a,b)=>a**b,'potencia'],'a %% b':[2,(a,b)=>b===0?NaN:a-Math.floor(a/b)*b,'resto de la división'],'a %/% b':[2,(a,b)=>b===0?(a>0?Infinity:a<0?-Infinity:NaN):Math.floor(a/b),'división entera'],'a / b':[2,(a,b)=>b===0?(a>0?Infinity:a<0?-Infinity:NaN):a/b,'división']};
+$('cf').innerHTML=Object.keys(CF).map(k=>`<option>${k}</option>`).join('');
+function calc(){const k=$('cf').value,[ar,f,desc]=CF[k];$('cbBox').style.visibility=ar===2?'visible':'hidden';const a=parseFloat($('ca').value),b=parseFloat($('cb').value);
+ const show=v=>Number.isFinite(v)&&!Number.isInteger(v)?String(v):String(v);
+ const code=k.replace(/\ba\b/,isNaN(a)?'?':show(a)).replace(/\bb\b/,isNaN(b)?'?':show(b));$('cCode').textContent=code;
+ if(isNaN(a)||(ar===2&&isNaN(b))){$('cOut').className='out err';$('cOut').textContent='Completa los argumentos';return}
+ const r=f(a,b);let o=pNum([r]);const warnNaN=isNaN(r)&&/sqrt|log|factorial/.test(k);if(warnNaN)o+=`\nWarning message:\nIn ${code} : NaNs produced`;
+ $('cOut').className='out';$('cOut').textContent=o;$('cNote').innerHTML=`<b>${k.split('(')[0].trim()}</b>: ${desc}.${/sin|cos/.test(k)?' Prueba con pi: escribe 3.141593.':''}`;markDone('m1')}
+['cf','ca','cb'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+/* ---------- M3 typeof/class ---------- */
+const TY=[['4','double','numeric','Un número sin L se guarda como double y su clase es numeric.'],['4L','integer','integer','La L obliga a guardar el número como entero.'],['"a"','character','character','Texto entre comillas dobles o simples.'],['TRUE','logical','logical','Valor lógico: TRUE o FALSE.'],['"2019-05-08"','character','character','Sin as.Date() una fecha escrita entre comillas es solo texto.'],['as.Date("2019-05-08")','double','Date','La fecha se guarda internamente como número (días desde 1970-01-01), pero su clase es Date.'],['factor("a")','integer','factor','Un factor guarda códigos enteros con etiquetas llamadas niveles.'],['c(1, 2, 4)','double','numeric','Un vector numérico tiene el tipo de sus elementos.'],['vector','closure','function','Ojo: vector es el nombre de una función de R, no de tu vector.']];
+$('tyB').innerHTML=TY.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(t[0])}</button>`).join('');
+function ty(i){const t=TY[i];$('tyB').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));$('tyCode').textContent=`typeof(${t[0]})\nclass(${t[0]})`;$('tyOut').textContent=`[1] "${t[1]}"\n[1] "${t[2]}"`;$('tyMsg').innerHTML=`<b>${esc(t[0])}</b>${t[3]}`;if(i>0)markDone('m3')}
+$('tyB').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>ty(+b.dataset.i)));ty(0);
+
+/* ---------- M4 Memoria ---------- */
+const MS=[['x <- 5','',{x:['5','numeric']}],['y <- x','',{x:['5','numeric'],y:['5','numeric']},'y'],['y','[1] 5',null],['x <- 6','',{x:['6','numeric'],y:['5','numeric']},'x'],['y   # ¿se actualiza y?','[1] 5',null],['fecha <- as.Date("2019-05-08")','',{x:['6','numeric'],y:['5','numeric'],fecha:['2019-05-08','Date']},'fecha'],['rm(x)','',{y:['5','numeric'],fecha:['2019-05-08','Date']}],['x','Error in eval(expr, envir, enclos): object \'x\' not found',null,null,1],['?rm   # abre la ayuda de rm()','(se abre la documentación de rm)',null]];
+let mi=-1;$('memS').innerHTML=MS.map((m,i)=>`<button data-i="${i}" aria-pressed="false">${i+1}</button>`).join('');
+function memR(){let mem={},chg=null;for(let i=0;i<=mi;i++){if(MS[i][2])mem=MS[i][2];}if(mi>=0)chg=MS[mi][3]||null;
+ $('memS').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===mi?'true':'false');b.classList.toggle('seen',j<mi)});
+ $('memCode').textContent=MS.slice(0,mi+1).map(m=>m[0]).join('\n')||'# pulsa “Ejecutar siguiente línea”';
+ const o=mi>=0?MS[mi][1]:'';$('memOut').className='out'+(mi>=0&&MS[mi][4]?' err':'');$('memOut').textContent=o||(mi>=0?'(sin salida: la asignación no imprime)':'');
+ const ks=Object.keys(mem);$('memBox').innerHTML=ks.length?ks.map(k=>`<div class="mv ${k===chg?'chg':''}"><b>${k}</b><span>${mem[k][0]}</span><small>${mem[k][1]}</small></div>`).join(''):'<span class="empty">Memoria vacía</span>';
+ $('memN').textContent=`Línea ${mi+1} de ${MS.length}`;$('memPrev').disabled=mi<0;$('memNext').disabled=mi>=MS.length-1;if(mi===MS.length-1)markDone('m4')}
+$('memNext').addEventListener('click',()=>{mi=Math.min(MS.length-1,mi+1);memR()});$('memPrev').addEventListener('click',()=>{mi=Math.max(-1,mi-1);memR()});
+$('memS').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mi=+b.dataset.i;memR()}));memR();
+
+/* ---------- M6 Indexación (salidas verificadas en R) ---------- */
+const X=[['A',10],['B',1000],['C',10]];
+const IX={pos:[
+ ['x','   A    B    C \n  10 1000   10 ',[0,1,2],'Escribir el nombre muestra el vector completo.'],
+ ['x[2]','   B \n1000 ',[1],'Posición 2. Los índices de R parten en 1.'],
+ ['x[1:2]','   A    B \n  10 1000 ',[0,1],'1:2 equivale a c(1, 2).'],
+ ['x[c(1,3)]',' A  C \n10 10 ',[0,2],'Varias posiciones con c().'],
+ ['x[c(1,4)]','   A <NA> \n  10   NA ',[0],'La posición 4 no existe: R no da error, devuelve NA.',1],
+ ['x[-1]','   B    C \n1000   10 ',[1,2],'Un índice negativo excluye esa posición.',0,[0]],
+ ['x[0]','named numeric(0)',[],'La posición 0 no existe en R: devuelve un vector vacío.']],
+ nom:[['x["A"]',' A \n10 ',[0],'Por nombre, entre comillas.'],['x[c("A","C")]',' A  C \n10 10 ',[0,2],'Varios nombres con c().']],
+ log:[['x > 15','    A     B     C \nFALSE  TRUE FALSE ',[],'Compara cada elemento: devuelve un vector lógico.',0,null,[0,1,0]],
+ ['x[x > 15]','   B \n1000 ',[1],'Se quedan solo las posiciones con TRUE.',0,null,[0,1,0]],
+ ['x == 10','    A     B     C \n TRUE FALSE  TRUE ',[],'== pregunta si es igual (un solo = asigna).',0,null,[1,0,1]],
+ ['which(x == 10)','A C \n1 3 ',[0,2],'which() entrega las posiciones donde la condición es TRUE.',0,null,[1,0,1]],
+ ['which.max(x)','B \n2 ',[1],'Posición (y nombre) donde está el máximo.'],
+ ['x[which.max(x)]','   B \n1000 ',[1],'Usar esa posición para obtener el valor máximo.'],
+ ['which.min(x)','A \n1 ',[0],'Si el mínimo se repite, devuelve la primera posición.'],
+ ['1000 %in% x','[1] TRUE',[1],'¿Está 1000 entre los elementos de x?'],
+ ['c(34,658) %in% x','[1] FALSE FALSE',[],'Pregunta elemento por elemento si 34 y 658 están en x.']]};
+function cellsHTML(arr,sel,opt={}){let h=arr.map((c,i)=>`<div class="cell2 ${sel.includes(i)?'on':''} ${opt.off&&opt.off.includes(i)?'off':''}"><span class="nm">${c[0]}</span><span class="bx">${fmtCL(c[1]).replace(/\./g,'')}</span><span class="ix">[${i+1}]</span><span class="lg ${opt.lg?(opt.lg[i]?'t':'f'):''}">${opt.lg?(opt.lg[i]?'TRUE':'FALSE'):''}</span></div>`).join('');
+ if(opt.ghost)h+=`<div class="cell2 ghost"><span class="nm">&lt;NA&gt;</span><span class="bx">NA</span><span class="ix">[4]</span><span class="lg"></span></div>`;return h}
+const allIx=[];document.querySelectorAll('#m6 .pre-btns').forEach(g=>{g.innerHTML=IX[g.dataset.g].map(e=>{allIx.push(e);return`<button data-k="${allIx.length-1}" aria-pressed="false">${esc(e[0])}</button>`}).join('')});
+const seenIx=new Set();
+function ix(k){const e=allIx[k];seenIx.add(k);document.querySelectorAll('#m6 .pre-btns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false'));
+ $('ixCells').innerHTML=cellsHTML(X,e[2],{ghost:e[4],off:e[5],lg:e[6]});$('ixCode').textContent='x <- c(A = 10, B = 1000, C = 10)\n'+e[0];$('ixOut').textContent=e[1];$('ixNote').textContent=e[3];if(seenIx.size>=8)markDone('m6')}
+document.querySelectorAll('#m6 .pre-btns button').forEach(b=>b.addEventListener('click',()=>ix(+b.dataset.k)));ix(1);
+
+/* ---------- M7 Modificar ---------- */
+const MD=[['x <- c(1, 2, 4)\nnames(x) <- c("A","B","C")\nx','A B C \n1 2 4 ',[[ 'A',1],['B',2],['C',4]],[]],['x[2] <- 1000\nx','   A    B    C \n   1 1000    4 ',[['A',1],['B',1000],['C',4]],[1]],['x[c(1,3)] <- 10\nx','   A    B    C \n  10 1000   10 ',[['A',10],['B',1000],['C',10]],[0,2]]];
+$('modS').innerHTML=MD.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}">Paso ${i+1}</button>`).join('');
+function mod(i){$('modS').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));$('modCells').innerHTML=cellsHTML(MD[i][2],MD[i][3]);$('modCode').textContent=MD[i][0];$('modOut').textContent=MD[i][1];if(i===2)markDone('m7')}
+$('modS').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>mod(+b.dataset.i)));mod(0);
+
+/* ---------- M8 Filtro ---------- */
+const V2=[['uno',450],['dos',678]];
+function filt(){const k=+$('kv').value;$('kvO').textContent=k;const lg=V2.map(c=>c[1]>k),sel=V2.map((c,i)=>lg[i]?i:-1).filter(i=>i>=0);
+ $('fCells').innerHTML=cellsHTML(V2,sel,{lg});$('fCode').textContent=`v2 <- c(uno = 450, dos = 678)\nv2 > ${k}\nv2[v2 > ${k}]`;
+ const lgs=lg.map(b=>b?'TRUE':'FALSE'),w=Math.max(5,...V2.map(c=>c[0].length));
+ $('fOut').textContent=V2.map(c=>c[0].padStart(w)).join(' ')+' \n'+lgs.map(s=>s.padStart(w)).join(' ')+' \n'+printNamed(sel.map(i=>V2[i][0]),sel.map(i=>V2[i][1]));markDone('m8')}
+$('kv').addEventListener('input',filt);filt();
+
+/* ---------- M9 seq ---------- */
+const BYS=[-3,-2,-1,-0.5,-0.1,0.1,0.5,1,2,3,5];$('sqB').max=BYS.length-1;$('sqB').value=8;
+function sq(){const mode=segVal($('sqMode'));$('sqBbox').style.display=mode==='by'?'':'none';$('sqLbox').style.display=mode==='len'?'':'none';
+ const f=+$('sqF').value,t=+$('sqT').value,b=BYS[+$('sqB').value],L=+$('sqL').value;$('sqFo').textContent=f;$('sqTo').textContent=t;$('sqBo').textContent=b;$('sqLo').textContent=L;
+ let code,out,err=false;
+ if(mode==='by'){code=`seq(${f}, ${t}, by = ${b})`;if(f!==t&&(t-f)/b<0){err=true;out=`Error in seq.default(${f}, ${t}, by = ${b}) : wrong sign in 'by' argument`}else{const n=Math.floor((t-f)/b+1e-10);const v=[];for(let i=0;i<=n;i++)v.push(Math.round((f+i*b)*1e10)/1e10);out=pNum(v)}}
+ else{code=`seq(${f}, ${t}, length.out = ${L})`;const v=L===1?[f]:Array.from({length:L},(_,i)=>Math.round((f+i*(t-f)/(L-1))*1e10)/1e10);out=pNum(v)}
+ $('sqCode').textContent=code;$('sqOut').className='out'+(err?' err':'');$('sqOut').textContent=out;if(err)markDone('m9')}
+segInit($('sqMode'),sq);['sqF','sqT','sqB','sqL'].forEach(id=>$(id).addEventListener('input',sq));sq();
+
+/* ---------- M10 rep ---------- */
+function rp(){const v=$('rpV').value,m=$('rpM').value,n=+$('rpN').value;$('rpNo').textContent=n;$('rpCode').textContent=`rep(${v}, ${m==='times'?n:'each = '+n})`;
+ const base=v==='c(1,2)'?['1','2']:[v];let items=[];if(m==='times')for(let i=0;i<n;i++)items.push(...base);else base.forEach(x=>{for(let i=0;i<n;i++)items.push(x)});
+ $('rpOut').textContent=printVec(items,v.startsWith('"'));markDone('m10')}
+['rpV','rpM','rpN'].forEach(id=>$(id).addEventListener('input',rp));rp();
+
+/* ---------- M11 runif ---------- */
+const NS=[10,20,50,100,500,1000];let uSeed=11,uVals=[];
+const quant=(s,p)=>{const h=(s.length-1)*p,lo=Math.floor(h);return s[lo]+(h-lo)*((s[Math.min(lo+1,s.length-1)])-s[lo])};
+function unif(gen){const n=NS[+$('uN').value],mn=+$('uMin').value,mx=+$('uMax').value;$('uNo').textContent=fmtCL(n);$('uMino').textContent=mn;$('uMaxo').textContent=mx;
+ if(gen)uSeed++;const r=rng(uSeed*7919);uVals=Array.from({length:n},()=>mn+r()*(mx-mn));
+ const s=[...uVals].sort((a,b)=>a-b),mean=uVals.reduce((a,b)=>a+b,0)/n,med=quant(s,.5),sd=Math.sqrt(uVals.reduce((a,b)=>a+(b-mean)**2,0)/(n-1));
+ $('uCode').textContent=`v <- runif(n = ${n}, min = ${mn}, max = ${mx})\nv\nmean(v)\nmedian(v)\nsd(v)`;
+ $('uOut').textContent=pNum(uVals)+'\n'+pNum([mean])+'\n'+pNum([med])+'\n'+pNum([sd]);
+ $('uStats').innerHTML=`<div class="stat acc"><div class="l">mean(v)</div><div class="v">${fmtCL(mean,2)}</div></div><div class="stat"><div class="l">median(v)</div><div class="v">${fmtCL(med,2)}</div></div><div class="stat"><div class="l">sd(v)</div><div class="v">${fmtCL(sd,2)}</div></div><div class="stat"><div class="l">Centro teórico (min+max)/2</div><div class="v">${fmtCL((mn+mx)/2,1)}</div></div>`;
+ drawHist(s,mn,mx);drawBox(s);if(gen)markDone('m11')}
+function niceStep(range,k){const raw=range/k,m=10**Math.floor(Math.log10(raw));return[1,2,5,10].map(x=>x*m).find(x=>x>=raw)||10*m}
+function drawHist(s,mn,mx){const f=$('uHist'),W=f.clientWidth,H=220;if(!W)return;const k=Math.ceil(Math.log2(s.length)+1),st=niceStep(s[s.length-1]-s[0]||1,k);const b0=Math.floor(s[0]/st)*st,b1=Math.ceil(s[s.length-1]/st)*st;const nb=Math.max(1,Math.round((b1-b0)/st));const cnt=new Array(nb).fill(0);s.forEach(v=>{let i=Math.min(nb-1,Math.floor((v-b0)/st));if(v===b0+i*st&&i>0)i--;cnt[i]++});
+ const pl=34,pr=10,pt=12,pb=26,cm=Math.max(...cnt),X=v=>pl+(v-b0)/(b1-b0)*(W-pl-pr),Y=c=>H-pb-c/cm*(H-pt-pb);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Histograma">`;
+ [0,Math.round(cm/2),cm].forEach(c=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(c)}" y2="${Y(c)}" style="stroke:var(--grid)"/><text x="${pl-6}" y="${Y(c)+4}" text-anchor="end" style="fill:var(--muted);font:11px var(--font-mono)">${c}</text>`);
+ cnt.forEach((c,i)=>g+=`<rect x="${X(b0+i*st)+1}" y="${Y(c)}" width="${Math.max(1,X(b0+(i+1)*st)-X(b0+i*st)-2)}" height="${H-pb-Y(c)}" style="fill:var(--accent);fill-opacity:.75;stroke:var(--accent)"/>`);
+ const lab=W<420?[b0,b1]:Array.from({length:nb+1},(_,i)=>b0+i*st).filter((_,i,a)=>a.length<=8||i%2===0);
+ lab.forEach(v=>g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" style="fill:var(--muted);font:11px var(--font-mono)">${+v.toFixed(2)}</text>`);
+ f.innerHTML=g+'</svg>'}
+function drawBox(s){const f=$('uBox'),W=f.clientWidth,H=220;if(!W)return;const q1=quant(s,.25),q2=quant(s,.5),q3=quant(s,.75),iqr=q3-q1;const lo=s.find(v=>v>=q1-1.5*iqr),hi=[...s].reverse().find(v=>v<=q3+1.5*iqr);
+ const mn=s[0],mx=s[s.length-1],pt=14,pb=14,Y=v=>H-pb-(v-mn)/((mx-mn)||1)*(H-pt-pb),cx=W/2,bw=Math.min(120,W*.35);
+ const lbl=(v,t)=>W>=300?`<text x="${cx+bw/2+10}" y="${Y(v)+4}" style="fill:var(--muted);font:11px var(--font-mono)">${t} ${fmtCL(v,1)}</text>`:'';
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Boxplot"><line x1="${cx}" x2="${cx}" y1="${Y(hi)}" y2="${Y(q3)}" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="${cx}" x2="${cx}" y1="${Y(q1)}" y2="${Y(lo)}" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="${cx-bw/4}" x2="${cx+bw/4}" y1="${Y(hi)}" y2="${Y(hi)}" style="stroke:var(--ink)"/><line x1="${cx-bw/4}" x2="${cx+bw/4}" y1="${Y(lo)}" y2="${Y(lo)}" style="stroke:var(--ink)"/><rect x="${cx-bw/2}" y="${Y(q3)}" width="${bw}" height="${Math.max(1,Y(q1)-Y(q3))}" style="fill:var(--surface);stroke:var(--ink)"/><line x1="${cx-bw/2}" x2="${cx+bw/2}" y1="${Y(q2)}" y2="${Y(q2)}" style="stroke:var(--accent);stroke-width:3"/>`;
+ g+=lbl(hi,'máx')+lbl(q3,'Q3')+lbl(q2,'mediana')+lbl(q1,'Q1')+lbl(lo,'mín');
+ s.filter(v=>v<lo||v>hi).forEach(v=>g+=`<circle cx="${cx}" cy="${Y(v)}" r="3" style="fill:none;stroke:var(--bad)"/>`);f.innerHTML=g+'</svg>'}
+['uN','uMin','uMax'].forEach(id=>$(id).addEventListener('input',()=>unif(false)));$('uGo').addEventListener('click',()=>unif(true));
+watch($('uHist'),()=>unif(false));
+
+/* ---------- Ejercicios ---------- */
+const EX=[
+ // [bloque, pregunta, código, tipo, opciones, correcta, salida, respuesta, peras, simulador]
+ [1,'¿Qué devuelve este código?','choose(3, 2)','mc',['[1] 6','[1] 3','[1] 1.5','[1] 9'],1,'[1] 3','choose(n, k) cuenta cuántas formas hay de elegir k elementos entre n sin importar el orden: 3! / (2! · 1!) = 3.','Con 3 frutas (manzana, pera, plátano), ¿cuántos pares distintos puedes armar? Manzana-pera, manzana-plátano y pera-plátano: 3.','m1'],
+ [1,'Predice las tres salidas.','5 %% 3\n2^3\n17 %/% 5','open',null,null,'[1] 2\n[1] 8\n[1] 3','%% entrega el resto de la división (5 = 1·3 + 2); ^ es potencia (2·2·2); %/% entrega la división entera (17 / 5 = 3, resto 2).','Repartes 17 manzanas en bolsas de 5: llenas 3 bolsas (%/%) y te sobran 2 (%%).','m1'],
+ [1,'¿Qué imprimen floor(-2.7) y trunc(-2.7), en ese orden?','floor(-2.7)\ntrunc(-2.7)','mc',['-3 y -2','-2 y -2','-3 y -3','-2 y -3'],0,'[1] -3\n[1] -2','floor() redondea hacia abajo (hacia −∞), así que −2,7 pasa a −3. trunc() solo corta los decimales (hacia 0), así que queda −2. Con números positivos ambas coinciden.','En un edificio con subterráneos, floor siempre baja un piso; trunc solo borra lo que está después de la coma.','m1'],
+ [1,'¿Qué imprime la última línea?','x <- 5\ny <- x\nx <- 6\ny','mc',['[1] 6','[1] 5','Error: object \'y\' not found','NULL'],1,'[1] 5','y <- x copia el valor que x tenía en ese momento (5). Cambiar x después no modifica y: son objetos distintos en memoria.','Si fotocopias una receta y luego corriges el original, la fotocopia sigue diciendo lo de antes.','m4'],
+ [1,'Predice las tres salidas.','typeof(4)\ntypeof(4L)\nclass(4)','open',null,null,'[1] "double"\n[1] "integer"\n[1] "numeric"','Un número escrito sin L se guarda como double; con L se guarda como entero (integer). La clase de un double es numeric.','Es como pesar la fruta: 4 kg puede tener decimales (4,0); 4L es contar 4 frutas enteras.','m3'],
+ [1,'¿Qué imprimen typeof(fecha) y class(fecha)?','fecha <- as.Date("2019-05-08")\ntypeof(fecha)\nclass(fecha)','mc',['"character" y "character"','"double" y "Date"','"Date" y "Date"','"character" y "Date"'],1,'[1] "double"\n[1] "Date"','as.Date() convierte el texto en fecha. Internamente se guarda como un número (double), pero el objeto es de clase Date. Sin as.Date(), "2019-05-08" sería solo character.','La fecha es como el número de una boleta: por dentro es un número correlativo, pero se muestra con formato de día, mes y año.','m3'],
+ [1,'¿Qué ocurre en la última línea?','x <- 10\nrm(x)\nx','mc',['[1] 10','[1] 0','NULL','Error: object \'x\' not found'],3,'Error in eval(expr, envir, enclos): object \'x\' not found','rm() elimina la variable de la memoria. Al pedirla de nuevo, R no la encuentra y da error.','Botaste la caja con las manzanas: cuando vas a buscarla, ya no está.','m4'],
+ [2,'¿Qué devuelve x[c(1, 4)]?','x <- c(1, 2, 4)\nnames(x) <- c("A", "B", "C")\nx[c(1, 4)]','mc',['A\n1','A y <NA>, con valores 1 y NA','Error: índice fuera de rango','A y D, con valores 1 y 0'],1,'   A <NA> \n   1   NA ','La posición 1 existe (A = 1). La posición 4 no existe: R no da error, devuelve NA con nombre <NA>.','Pides el cajón 4 de un mueble con 3 cajones: no hay error, simplemente vuelves con las manos vacías (NA).','m6'],
+ [2,'Encuentra el error: se quería saber la clase del vector v_pe.','v_pe <- c(1, 1, 2, 3, 5, 8, 13)\nclass(vector)\ntypeof(vector)','open',null,null,'[1] "function"\n[1] "closure"','vector es el nombre de una función que trae R, no el vector creado. Hay que usar el nombre de la variable: class(v_pe) devuelve "numeric" y typeof(v_pe) devuelve "double".','Preguntaste por “la fruta” en general en vez de por tu manzana: R te respondió qué es la palabra, no tu objeto.','m3'],
+ [2,'¿Qué imprimen estas dos líneas?','v1 <- c(100, 90, 200)\nv1[0:3]\nv1[-1]','mc',['100 90 200 y 90 200','NA 100 90 200 y 100 90','100 90 y 90 200','Error y 90 200'],0,'[1] 100  90 200\n[1]  90 200','0:3 es c(0, 1, 2, 3). La posición 0 no existe y R la ignora, por eso devuelve los tres elementos. Un índice negativo excluye: v1[-1] es todo menos el primero.','El cajón 0 no existe, así que R lo salta; el −1 significa “todos menos el primero”.','m6'],
+ [2,'Predice el vector después de la asignación.','x <- c(1, 2, 4)\nnames(x) <- c("A", "B", "C")\nx[c(1, 3)] <- 10\nx','open',null,null,' A  B  C \n10  2 10 ','Se asigna el valor 10 en las posiciones 1 y 3 al mismo tiempo; la posición 2 no cambia.','Cambias el precio del primer y del tercer cajón a la vez; el del medio queda igual.','m7'],
+ [2,'¿Qué devuelve which.max(x)?','x <- c(A = 10, B = 1000, C = 10)\nwhich.max(x)','mc',['[1] 1000','B y 2 (nombre y posición)','[1] 2 sin nombre','B y 1000'],1,'B \n2 ','which.max() devuelve la posición del máximo, no su valor. Como x tiene nombres, muestra también el nombre. Para el valor se usa x[which.max(x)].','Te dicen en qué cajón está la manzana más grande (el 2, rotulado B), no cuánto pesa.','m6'],
+ [2,'¿Qué imprime este vector?','c(1, "a", TRUE)','mc',['[1] 1 "a" TRUE','[1] "1"    "a"    "TRUE"','Error: tipos distintos','[1] 1 NA 1'],1,'[1] "1"    "a"    "TRUE"','Un vector guarda un solo tipo de dato. Si mezclas, R convierte todo al tipo más general; aquí, character. Con c(1, TRUE, FALSE) quedaría numérico: 1 1 0.','Si mezclas manzanas con un cartel escrito, todo pasa a ser “texto en el canasto”.','m6'],
+ [2,'Predice las dos salidas.','x <- c(A = 10, B = 1000, C = 10)\n1000 %in% x\nc(34, 658) %in% 10','open',null,null,'[1] TRUE\n[1] FALSE FALSE','%in% pregunta, elemento por elemento, si cada valor de la izquierda está en el conjunto de la derecha. 1000 sí está en x; ni 34 ni 658 están en el conjunto {10}.','Revisas si cada fruta de tu lista está en el canasto: la respuesta es un sí o no por fruta.','m6'],
+ [3,'Este código da error. ¿Por qué y cómo se corrige?','seq(10, 1, 2)','open',null,null,"Error in seq.default(10, 1, 2) : wrong sign in 'by' argument",'Para ir de 10 a 1 hay que bajar, pero el incremento 2 es positivo. Se corrige con un incremento negativo: seq(10, 1, -2) devuelve [1] 10  8  6  4  2.','Si quieres bajar la escalera, no puedes dar pasos hacia arriba.','m9'],
+ [3,'¿Qué imprime?','seq(from = 1, to = 10, length.out = 5)','mc',['[1] 1 3 5 7 9','[1]  1.00  3.25  5.50  7.75 10.00','[1] 1 2 3 4 5','[1]  1  3.25  5.5  7.75  10'],1,'[1]  1.00  3.25  5.50  7.75 10.00','length.out fija la cantidad de elementos (5), repartidos en partes iguales entre 1 y 10: saltos de 9/4 = 2,25. R muestra todos con la misma cantidad de decimales.','Cortas una baguette de 1 a 10 cm en 5 marcas iguales.','m9'],
+ [3,'¿Cuántos elementos tiene esta secuencia?','length(seq(1, 10, by = 0.1))','mc',['[1] 90','[1] 91','[1] 100','[1] 10'],1,'[1] 91','De 1 a 10 hay 9 unidades; con saltos de 0,1 son 90 saltos, y la secuencia incluye el inicio y el término: 90 + 1 = 91.','Una reja con 90 espacios entre barrotes necesita 91 barrotes.','m9'],
+ [3,'Predice las dos salidas.','rep(c(1, 2), 3)\nrep(c(1, 2), each = 2)','open',null,null,'[1] 1 2 1 2 1 2\n[1] 1 1 2 2','Con times (segundo argumento) se repite el vector completo; con each se repite cada elemento antes de pasar al siguiente.','times: “manzana, pera” tres veces. each: dos manzanas y después dos peras.','m10'],
+ [3,'Con v <- c(3, 8, 1, 9, 4), predice cada salida.','v <- c(3, 8, 1, 9, 4)\nv > 3\nwhich(v > 3)\nsum(v > 3)\nmean(v)\nmedian(v)','open',null,null,'[1] FALSE  TRUE FALSE  TRUE  TRUE\n[1] 2 4 5\n[1] 3\n[1] 5\n[1] 4','v > 3 da un vector lógico; which() entrega las posiciones TRUE; sum() cuenta los TRUE porque valen 1. La media es 25 / 5 = 5. Ordenado (1, 3, 4, 8, 9), el valor central es 4.','Contar cuántas frutas pesan más de 3 es sumar un “1” por cada una que cumple.','m8'],
+ [3,'Desafío: genera 10 números con distribución uniforme entre 0 y 100, guárdalos en v y calcula su media y su mediana. ¿Por qué tu resultado es distinto al de tu compañero?','# escribe tu código aquí','open',null,null,'v <- runif(n = 10, min = 0, max = 100)\nv\nmean(v)\nmedian(v)\n\n# Las salidas cambian en cada ejecución','Cada ejecución de runif() genera números distintos, por eso los resultados no coinciden entre compañeros. Para ir más allá: set.seed() fija la semilla y hace que los números se repitan (tema que no aparece en los notebooks de la clase).','Es como lanzar un dado: cada persona obtiene resultados distintos, aunque todos usen el mismo dado.','m11'],
+ [3,'Desafío: crea un vector con las notas de 5 estudiantes (Est1 = 5.5, Est2 = 3.8, Est3 = 6.2, Est4 = 4.0, Est5 = 6.8), muestra solo las notas mayores o iguales a 4.0, el nombre de quien tiene la nota máxima y el promedio redondeado a 2 decimales.','# escribe tu código aquí','open',null,null,'notas <- c(Est1 = 5.5, Est2 = 3.8, Est3 = 6.2, Est4 = 4.0, Est5 = 6.8)\nnotas[notas >= 4]\nnames(which.max(notas))\nround(mean(notas), 2)\n\n# Salida en R:\nEst1 Est3 Est4 Est5 \n 5.5  6.2  4.0  6.8 \n[1] "Est5"\n[1] 5.26','Combina vectores con nombres, filtro lógico (>=), which.max() con names() y round() con mean(). Ojo: >= incluye el 4.0; con > quedaría fuera Est4.','Separas las frutas que pasan el control de calidad, buscas la más grande y calculas el peso promedio del canasto.','m6']];
+const SIMN={m1:'M1 · Calculadora',m3:'M3 · typeof() y class()',m4:'M4 · Memoria',m6:'M6 · Indexación',m7:'M7 · Modificar',m8:'M8 · Filtro lógico',m9:'M9 · seq()',m10:'M10 · rep()',m11:'M11 · runif()'};
+const hl=c=>esc(c).replace(/(#.*)$/gm,'<span class="c">$1</span>').replace(/("[^"\n]*")/g,'<span class="s">$1</span>');
+const blocks={1:$('b1'),2:$('b2'),3:$('b3')};
+EX.forEach((e,i)=>{const n=i+1,[blk,q,code,type,opts,ok,out,ans,peras,sim]=e;const isCodeQ=code.startsWith('# escribe');
+ const html=`<article class="q" id="e${n}"><div class="qh"><span class="qn">E${n}</span><span class="chip sig">${type==='mc'?'Alternativas':isCodeQ?'Desafío de código':'Predice la salida'}</span><span class="sp"></span>${sim?`<a class="btn small" href="#${sim}">Simulador ${SIMN[sim]}</a>`:''}</div>
+ <p class="qt">${esc(q)}</p>
+ ${isCodeQ?'':`<pre class="code" style="margin-top:12px">${hl(code)}</pre>`}
+ <div class="lab">${type==='mc'?`<div class="opts">${opts.map((o,j)=>`<button data-j="${j}" style="font-family:var(--font-mono);white-space:pre-line;text-align:left">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`:`<label class="lbl" for="p${n}">${isCodeQ?'Tu código':'Tu predicción'}</label><textarea class="pred" id="p${n}" placeholder="${isCodeQ?'Escribe aquí tu solución…':'Escribe lo que crees que imprimirá R…'}"></textarea>`}</div>
+ <div class="answers"><details class="ans"><summary>Respuesta esperada</summary><div class="body"><pre class="out${/^Error/.test(out)?' err':''}">${esc(out)}</pre><p>${esc(ans)}</p></div></details><details class="peras"><summary>Explicación con peras y manzanas</summary><div class="body"><p>${esc(peras)}</p></div></details></div>
+ <div class="defnote">Respuestas ocultas · modo interrogación activo</div></article>`;
+ blocks[blk].insertAdjacentHTML('beforeend',html);
+ const art=$('e'+n);
+ if(type==='mc'){const fb=art.querySelector('.fb');art.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.j,good=j===ok;art.querySelectorAll('.opts button').forEach(x=>{x.classList.remove('right','wrong');if(+x.dataset.j===ok&&good)x.classList.add('right')});if(!good)b.classList.add('wrong');fb.className='fb '+(good?'ok':'bad');fb.textContent=good?'✓ Correcto. Abre la respuesta para ver la explicación.':'✗ No es esa. Inténtalo otra vez o revisa el simulador.';if(good)markDone('e'+n)}))}
+ art.querySelector('details.ans').addEventListener('toggle',ev=>{if(ev.target.open)markDone('e'+n)})});
+
+buildNav();
+}
+</script>
+</body>
+</html>

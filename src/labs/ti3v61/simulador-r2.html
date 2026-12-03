@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de R · Parte 2</title>
+<script src="saukcode.js" data-page="sim"></script>
+<style>
+/* VOICE: hoja de laboratorio ACR, español de Chile, tuteo.
+   IDEA: la consola de R como banco de pruebas: escribes, ejecutas, miras la memoria.
+   PICTURE: consolas oscuras con salida real de R, celdas de vector que se iluminan, memoria con cajas.
+   COLOUR and TYPE: tokens ACR Laboratorio; Archivo + IBM Plex.
+   LAYOUT: encabezado con barra de pasos, barra fija, riel + tarjetas; Parte A materia, Parte B ejercicios. */
+[hidden]{display:none!important}
+:root{
+  --bg:#e9eef1;--surface:#ffffff;--surface-2:#e1e8ed;--ink:#12202a;--muted:#566874;--line:#c8d2da;--grid:#e4e9ed;
+  --accent:#0a6889;--accent-ink:#ffffff;--signal:#c97a12;--ok:#2b8554;--warn:#b4760f;--bad:#c2332a;
+  --code-bg:#0f1b23;--code-ink:#d8e3ea;--code-keyword:#7cc7e8;--code-string:#e9b872;--code-comment:#7a8d99;--code-number:#f29a8c;--code-success:#6fcf97;--code-highlight:#1e3442;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c141a;--surface:#131e26;--surface-2:#1a2832;--ink:#e1eaf0;--muted:#8fa1ad;--line:#2a3a45;--grid:#1d2b35;
+  --accent:#4fb3d7;--accent-ink:#04131a;--signal:#efa644;--ok:#4cc08a;--warn:#e3a83d;--bad:#f2675c;
+  --code-bg:#0a1116;--code-comment:#6e808c;--code-highlight:#18303e;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c141a;--surface:#131e26;--surface-2:#1a2832;--ink:#e1eaf0;--muted:#8fa1ad;--line:#2a3a45;--grid:#1d2b35;
+  --accent:#4fb3d7;--accent-ink:#04131a;--signal:#efa644;--ok:#4cc08a;--warn:#e3a83d;--bad:#f2675c;
+  --code-bg:#0a1116;--code-comment:#6e808c;--code-highlight:#18303e;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{font-variant-ligatures:no-contextual;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--font-mono);font-size:.88em}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 20px 80px}
+.top{display:grid;gap:18px;padding-block:8px 22px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-family:var(--font-display);font-stretch:118%;font-weight:800;font-size:clamp(28px,4.4vw,48px);line-height:1.02;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:80ch;color:var(--muted);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+.pipe a{display:grid;gap:2px;padding:10px 12px;text-decoration:none;color:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.pipe a:nth-child(5n){border-right:0}
+.pipe a:nth-last-child(-n+5){border-bottom:0}
+.pipe a:hover{background:var(--surface-2)}
+.pipe a.b{background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+.pipe .k{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.pipe .n{font-family:var(--font-display);font-stretch:110%;font-weight:700;font-size:15px;line-height:1.2}
+.pipe .c{font-family:var(--font-mono);font-size:11px;color:var(--accent)}
+@media (max-width:820px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe a{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.pipe a:nth-child(3n){border-right:0!important}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe a:nth-child(3n){border-right:1px solid var(--line)!important}.pipe a:nth-child(2n){border-right:0!important}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.toolbar .grow{flex:1 1 180px;min-width:0}
+.search{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font-size:16px}
+.btn{text-decoration:none;color:inherit;display:inline-block;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:4px;cursor:pointer;font-size:13px;line-height:1.2}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn.small{padding:5px 9px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{max-width:100%;display:inline-flex;justify-self:start;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{white-space:normal;text-align:left;border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tog{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;user-select:none;position:relative}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog .sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.tog input:checked+.sw{background:var(--accent)}
+.tog input:checked+.sw::after{transform:translateX(14px)}
+.tog input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:2px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;flex:1 1 200px;min-width:0;max-width:420px}
+.ctl label{font-size:13px;color:var(--muted)}
+.ctl output{font-family:var(--font-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0;min-height:24px}
+.presets{min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.acc{border-color:var(--accent);color:var(--accent)}
+.chip.sig{border-color:var(--signal);color:var(--ink)}
+.chip.ok{border-color:var(--ok);color:var(--ink)} .chip.warn{border-color:var(--warn);color:var(--ink)} .chip.bad{border-color:var(--bad);color:var(--bad)}
+.pend{font-family:var(--font-mono);font-size:12px;padding:1px 6px;border:1px solid var(--warn);border-radius:3px;color:var(--ink);white-space:nowrap}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+article.q{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px 16px;min-width:0;transition:box-shadow .3s;scroll-margin-top:80px}
+article.q.flash{box-shadow:0 0 0 3px var(--accent)}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qh .sp{flex:1}
+.qn{font-family:var(--font-display);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.01em}
+.qt{font-variant-ligatures:none;overflow-wrap:anywhere;font-size:clamp(17px,1.8vw,20px);line-height:1.45;margin:10px 0 0;max-width:80ch;font-weight:500;text-wrap:pretty}
+.hint{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--ink);background:var(--surface-2);border-radius:4px;padding:8px 12px}
+.hint::before{content:attr(data-label);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--accent);padding-top:3px;flex:none}
+.hint:not([data-label])::before{content:"PRUEBA"}
+.answers{display:grid;gap:8px;margin-top:14px}
+.answers details{border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.answers summary{cursor:pointer;padding:8px 12px;font-size:14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center}
+.answers summary::-webkit-details-marker{display:none}
+.answers summary::before{content:"+";font-family:var(--font-mono);color:var(--accent);width:12px}
+.answers details[open] summary::before{content:"−"}
+.answers .body{padding:0 14px 12px 32px;max-width:80ch;display:grid;gap:8px}
+.answers .body p,.answers .body ul{margin:0}
+.answers .body ul{padding-left:18px}
+.answers details.ans{border-left:3px solid var(--accent)}
+.answers details.peras{border-left:3px solid var(--signal)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split>*{min-width:0}
+@media (max-width:780px){.split,.split.even{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--muted);margin:0;max-width:80ch}
+.note b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.stat{background:var(--surface-2);border-radius:4px;padding:8px 10px;min-width:0}
+.stat .l{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-family:var(--font-mono)}
+.stat .v{font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.ok .v{color:var(--ok)} .stat.warn .v{color:var(--warn)} .stat.bad .v{color:var(--bad)} .stat.acc .v{color:var(--accent)}
+.callout{border-left:3px solid var(--bad);background:var(--surface-2);padding:10px 14px;border-radius:0 4px 4px 0;font-size:14px;max-width:86ch}
+.callout.ok{border-left-color:var(--ok)} .callout.warn{border-left-color:var(--warn)} .callout.info{border-left-color:var(--accent)}
+.callout>b:first-child{font-family:var(--font-display);font-stretch:110%;font-size:16px;display:block;margin-bottom:2px}
+.mbars{display:grid;gap:7px}
+.mbar{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px}
+.mbar .tr{height:12px;background:var(--surface-2);border-radius:2px;overflow:hidden;position:relative}
+.mbar .fi{height:100%;background:var(--accent);transition:width .35s ease}
+.mbar .vv{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.mbar{grid-template-columns:96px minmax(0,1fr) 54px}}
+.tw{overflow-x:auto}
+table.t{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-weight:500;color:var(--muted);font-size:12px}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr.hl td{background:var(--surface-2);font-weight:600}
+.rules{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14px;align-items:start}
+.rules .m{font-family:var(--font-mono);font-weight:600;text-align:center;border-radius:3px;font-size:12px;padding:1px 0}
+.rules .ok .m{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.rules .warn .m{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.rules .bad .m{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.rules .info .m{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+nav.rail{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;font-size:13px;padding-right:4px}
+nav.rail h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:500}
+nav.rail h3:first-child{margin-top:0}
+nav.rail .qs{display:flex;flex-wrap:wrap;gap:4px}
+nav.rail .qs a{font-family:var(--font-mono);font-size:12px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:3px;border:1px solid var(--line);background:var(--surface)}
+nav.rail .qs a:hover{border-color:var(--accent);color:var(--accent)}
+nav.rail .qs a.done{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}nav.rail{display:none}}
+section.step{margin-bottom:40px;scroll-margin-top:70px}
+.step-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.step-h h2{font-family:var(--font-display);font-stretch:115%;font-weight:750;font-size:26px;margin:0;line-height:1.1}
+.step-h .k{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.step-h p{flex-basis:100%;margin:0;color:var(--muted);max-width:80ch}
+.part{font-family:var(--font-display);font-stretch:120%;font-weight:800;font-size:clamp(22px,3vw,32px);margin:8px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.part small{display:block;font-family:var(--font-mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-stretch:100%}
+
+/* ---- piezas propias de este laboratorio ---- */
+.fig{position:relative;width:100%;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.fig svg,.fig canvas{display:block;width:100%;height:100%}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.chain button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 6px;cursor:pointer;text-align:center;font-size:12.5px;line-height:1.25;position:relative;min-height:64px;display:grid;place-items:center;gap:2px}
+.chain button .i{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.chain button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.chain button.pulse{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+@media (max-width:780px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--surface-2);border-radius:4px;padding:12px 14px;display:grid;gap:6px}
+.panel h4{margin:0;font-family:var(--font-display);font-stretch:110%;font-weight:700;font-size:17px}
+.panel p{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 12px;cursor:pointer;font-size:13.5px;min-height:40px}
+.opts button:hover{border-color:var(--accent)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.fb{font-size:14px;min-height:1.5em}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.vars{display:grid;gap:6px}
+.var{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:6px 10px;background:var(--surface)}
+.var.right{border-color:var(--ok)} .var.wrong{border-color:var(--bad)}
+@media (max-width:640px){.var{grid-template-columns:minmax(0,1fr)}.var select{width:100%}}
+.var .why{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.var .seg button{padding:5px 9px;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.node{flex:1 1 120px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px;display:grid;gap:6px;align-content:start;min-width:0;position:relative}
+.node .who{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.node.model{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.node button.mode{border:1px solid var(--line);background:var(--surface-2);border-radius:3px;font-size:12px;padding:4px 6px;cursor:pointer;text-align:left}
+.node button.mode[data-m="h"]{border-color:var(--ok)}
+.node button.mode[data-m="a"]{border-color:var(--signal)}
+.node button.mode[data-m="x"]{border-color:var(--accent)}
+.arrow{align-self:center;font-family:var(--font-mono);color:var(--muted)}
+@media (max-width:780px){.arrow{display:none}}
+.mx{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:4px;font-size:13px}
+.mx div{padding:10px;border-radius:4px;text-align:center;background:var(--surface-2)}
+.mx .h{background:transparent;font-family:var(--font-mono);font-size:11px;color:var(--muted);display:grid;place-items:center}
+.mx .cell b{display:block;font-family:var(--font-display);font-stretch:105%;font-size:22px;font-variant-numeric:tabular-nums}
+.mx .tp{background:color-mix(in srgb,var(--ok) 18%,var(--surface))}
+.mx .tn{background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.mx .fp{background:color-mix(in srgb,var(--warn) 18%,var(--surface))}
+.mx .fn{background:color-mix(in srgb,var(--bad) 16%,var(--surface))}
+.risk{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.risk .ax{font-family:var(--font-mono);font-size:11px;color:var(--muted);display:grid;place-items:center;text-align:center;padding:4px}
+.risk .rc{min-height:74px;border-radius:4px;border:1px dashed var(--line);background:var(--surface);padding:4px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;cursor:pointer}
+.risk .rc[data-s="1"]{background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.risk .rc[data-s="2"]{background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.risk .rc[data-s="3"]{background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.risk .rc .chip{background:var(--surface)}
+.rlist{display:flex;flex-wrap:wrap;gap:6px}
+.rlist button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 10px;font-size:13px;cursor:pointer}
+.rlist button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-size:16px;width:100%}
+.field textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.mods{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mods button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 8px;cursor:pointer;text-align:left;display:grid;gap:2px;min-height:72px}
+.mods button b{font-family:var(--font-display);font-stretch:120%;font-size:20px;line-height:1}
+.mods button span{font-size:12px;line-height:1.25}
+.mods button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:900px){.mods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rub{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:minmax(0,1.2fr) auto 70px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rrow .nm{font-size:14px;font-weight:600}
+.rrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.rrow .pt{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.rrow .seg button{font-size:12px;padding:5px 8px}
+@media (max-width:760px){.rrow{grid-template-columns:minmax(0,1fr) 64px}.rrow .seg{grid-column:1/-1;grid-row:2}}
+.ck{display:grid;gap:4px}
+.ck label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;cursor:pointer;padding:4px 0}
+.ck input{width:18px;height:18px;accent-color:var(--accent);margin:2px 0 0}
+.ckg h4{margin:10px 0 2px;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prog{height:10px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.agenda{display:flex;height:46px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.agenda div{display:grid;place-items:center;font-size:11.5px;line-height:1.15;text-align:center;padding:2px 4px;border-right:1px solid var(--surface);color:var(--ink);overflow:hidden}
+.agenda div:last-child{border-right:0}
+.pitch{background:var(--code-bg);color:var(--code-ink);border-radius:4px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+.pitch .pend{color:var(--code-string);border-color:var(--code-string)}
+body.defensa .answers{display:none}
+.defnote{display:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:14px}
+body.defensa .defnote{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+pre.code{background:var(--code-bg);color:var(--code-ink);border-radius:4px;padding:12px 14px;margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.55;tab-size:4;white-space:pre}
+pre.code .c{color:var(--code-comment);font-style:italic} pre.code .k{color:var(--code-keyword)} pre.code .s{color:var(--code-string)} pre.code .n{color:var(--code-number)}
+.out{background:var(--code-bg);color:var(--code-success);border-radius:4px;padding:10px 14px;margin:0;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.5;white-space:pre}
+.out.err{color:var(--code-number)}
+.out .p{color:var(--code-keyword)}
+.console{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:0;border-radius:4px;overflow:hidden}
+.console pre{border-radius:0}
+.console .lbar{background:var(--code-highlight);color:var(--code-comment);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;padding:4px 14px}
+.ftable{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.ftable div{background:var(--surface-2);border-radius:4px;padding:7px 10px;font-size:13.5px}
+.ftable code{color:var(--accent);font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.cell2{display:grid;gap:3px;justify-items:center;min-width:74px}
+.cell2 .nm{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.cell2 .bx{border:1.5px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 12px;min-width:74px;text-align:center;font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;transition:all .25s}
+.cell2 .ix{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.cell2.on .bx{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--accent)}
+.cell2.off .bx{opacity:.4;text-decoration:line-through}
+.cell2.ghost .bx{border-style:dashed;color:var(--bad);border-color:var(--bad)}
+.cell2 .lg{font-family:var(--font-mono);font-size:11.5px;min-height:16px}
+.cell2 .lg.t{color:var(--ok)} .cell2 .lg.f{color:var(--bad)}
+.mem{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;align-items:flex-start;background:var(--surface-2);border-radius:4px;padding:12px}
+.mem .mv{display:grid;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 12px;min-width:90px;animation:pop .3s ease}
+.mem .mv b{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:500}
+.mem .mv span{font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:20px}
+.mem .mv small{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+.mem .mv.chg{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+.mem .empty{color:var(--muted);font-size:13px}
+@keyframes pop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}
+.steps{display:flex;flex-wrap:wrap;gap:4px}
+.steps button{font-family:var(--font-mono);font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:5px 8px;cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps button.seen{border-color:var(--accent)}
+.pre-btns{display:flex;flex-wrap:wrap;gap:6px}
+.pre-btns button{font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:6px 9px;cursor:pointer;min-height:34px}
+.pre-btns button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.inrow .field{min-width:90px;flex:0 1 130px}
+.inrow select{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-size:16px}
+.blk{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+textarea.pred{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 10px;font-family:var(--font-mono);font-size:14px;width:100%;min-height:52px;resize:vertical}
+
+.mtx{display:inline-grid;gap:4px;align-items:stretch}
+.mtx .mh{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);background:transparent;border:1px dashed transparent;border-radius:3px;padding:4px 6px;cursor:pointer}
+.mtx .mh:disabled{cursor:default}
+.mtx .mh:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
+.mtx .mh.on{color:var(--accent);border-color:var(--accent)}
+.mtx .mc{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:4px;min-width:44px;min-height:44px;padding:6px 8px;font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink);transition:all .2s}
+.mtx .mc:disabled{cursor:default}
+.mtx .mc i{position:absolute;top:2px;left:4px;font-family:var(--font-mono);font-style:normal;font-weight:400;font-size:10px;color:var(--signal)}
+.mtx .mc.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--accent)}
+.mtx .mc.dim{opacity:.4}
+.mmx{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.mmx>div{display:grid;gap:4px}
+.wag{display:grid;gap:4px;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 10px;min-width:96px;transition:all .2s}
+.wag .wn{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.wag .wc{font-family:var(--font-display);font-stretch:105%;font-weight:700;font-size:18px;border:1px dashed var(--line);border-radius:4px;padding:4px 8px;text-align:center}
+.wag .wt{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+.wag.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.wag.con .wc{border-style:solid;border-color:var(--signal);background:color-mix(in srgb,var(--signal) 18%,var(--surface))}
+.wag.nm .wn{color:var(--signal);font-weight:600}
+table.dft td.on,table.dft th.on{background:color-mix(in srgb,var(--accent) 18%,var(--surface));color:var(--ink);font-weight:600}
+code{overflow-wrap:anywhere}
+.mmx,.mtx{max-width:100%}
+#axM,#mkM,#byM,#alViz{overflow-x:auto}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="saukcode.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">Lenguaje R · Parte 2 · Laboratorio de práctica</div>
+    <h1>Matrices, listas, data frames, control de flujo y estadística descriptiva</h1>
+    <p class="lede">Primero <b>repasa la materia</b> con simuladores: matrices y su álgebra, valores especiales, texto, listas, data frames, <code>if</code>, <code>ifelse</code>, loops, estadísticos descriptivos y correlación. Después resuelve los <b>29 ejercicios</b>, con la <b>respuesta oculta</b> hasta que la abras.</p>
+  </div>
+  <nav class="pipe" id="pipe" aria-label="Pasos del laboratorio"></nav>
+</header>
+
+<div class="toolbar">
+  <label class="tog"><input type="checkbox" id="defensa"><span class="sw"></span>Modo interrogación (oculta respuestas)</label>
+  <div class="grow"><input class="search" id="q" type="search" placeholder="Buscar (ej.: cbind, NA, ifelse, cor)" aria-label="Buscar"></div>
+  <button class="btn primary" id="rnd">Ejercicio al azar</button>
+</div>
+
+<div class="app">
+<nav class="rail" id="rail" aria-label="Índice"></nav>
+<main id="main">
+
+<div class="part"><small>Parte A · Materia</small>Repasa cada concepto y pruébalo</div>
+
+<section class="step" id="s-mat" data-n="Matrices">
+  <div class="step-h"><h2>1 · Matrices</h2><span class="k">materia</span>
+  <p>Una matriz es un arreglo bidimensional: filas (horizontales) y columnas (verticales). Guarda <b>solo datos de un mismo tipo</b>. Se declara con <code>matrix()</code> o combinando vectores como filas o columnas.</p></div>
+  <div class="cards">
+    <article class="q" id="m1">
+      <div class="qh"><span class="qn">M1</span><span class="chip acc">Simulador</span><span class="chip">matrix() y byrow</span><span class="sp"></span></div>
+      <p class="qt">¿En qué orden se llenan las casillas de <code>matrix(c(1,5,3,2,1,1), nrow = 2, ncol = 3)</code>?</p>
+      <div class="hint"><span>Cambia <code>byrow</code> y pulsa ▶. Por defecto (<code>byrow = FALSE</code>) R llena <b>por columnas</b>.</span></div>
+      <div class="lab">
+        <div class="presets"><div class="seg" id="byS"><button aria-pressed="true" data-v="F">byrow = FALSE</button><button aria-pressed="false" data-v="T">byrow = TRUE</button></div><button class="btn small primary" id="byPlay">▶ Llenar paso a paso</button></div>
+        <div class="split">
+          <div style="display:grid;gap:8px"><span class="lbl">Vector de entrada</span><div class="cells" id="bySrc"></div><span class="lbl">Matriz resultante (2 × 3)</span><div id="byM"></div></div>
+          <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="byCode"></pre><pre class="out" id="byOut"></pre></div>
+        </div>
+      </div>
+    </article>
+    <article class="q" id="m2">
+      <div class="qh"><span class="qn">M2</span><span class="chip acc">Simulador</span><span class="chip">cbind() y rbind()</span><span class="sp"></span></div>
+      <p class="qt">Unir vectores como columnas (<code>cbind</code>) o como filas (<code>rbind</code>). ¿Qué pasa si los largos no calzan?</p>
+      <div class="hint"><span>Con <code>A</code> de 2 × 3, <code>c1 &lt;- c(9,10)</code> y <code>f1 &lt;- c(7,8,9)</code>. Observa el aviso de reciclaje y el error.</span></div>
+      <div class="lab">
+        <div class="pre-btns" id="cbB"></div>
+        <div class="console"><div class="lbar">CONSOLA R · SALIDAS VERIFICADAS</div><pre class="code" id="cbCode"></pre><pre class="out" id="cbOut"></pre></div>
+        <div class="callout info" id="cbMsg"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-acc" data-n="Acceso a matrices">
+  <div class="step-h"><h2>2 · Acceso a los elementos de una matriz</h2><span class="k">materia</span>
+  <p>Se indica la fila y luego la columna: <code>A[fila, columna]</code>. Dejar vacío un lado entrega la fila o la columna completa. Con un solo índice, <code>A[k]</code>, R recorre la matriz como un vector, <b>columna por columna</b>.</p></div>
+  <div class="cards">
+    <article class="q" id="m3">
+      <div class="qh"><span class="qn">M3</span><span class="chip acc">Simulador</span><span class="chip">A[i, j]</span><span class="sp"></span></div>
+      <p class="qt">Toca una casilla, un encabezado de fila o de columna, o mueve el índice lineal.</p>
+      <div class="lab">
+        <div class="split">
+          <div style="display:grid;gap:10px"><div id="axM"></div>
+            <div class="ctl"><label for="axK">Índice lineal A[k]</label><output id="axKo"></output><input type="range" id="axK" min="1" max="6" value="1"></div></div>
+          <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="axCode"></pre><pre class="out" id="axOut"></pre></div>
+        </div>
+        <p class="note" id="axNote"></p>
+        <p class="note"><code>dim(A)</code> devuelve <code>[1] 2 3</code>; <code>dim(A)[1]</code> son las filas y <code>dim(A)[2]</code> las columnas. <code>class(A)</code> devuelve <code>"matrix" "array"</code> y <code>typeof(A)</code>, <code>"double"</code>.</p>
+      </div>
+    </article>
+    <article class="q" id="m4">
+      <div class="qh"><span class="qn">M4</span><span class="chip acc">Simulador</span><span class="chip">Máscara lógica</span><span class="sp"></span></div>
+      <p class="qt">Después de <code>A[2,3] &lt;- 9</code>, ¿qué casillas cumplen <code>A &gt;= k</code> y qué devuelve <code>A[A &gt;= k]</code>?</p>
+      <div class="lab">
+        <div class="ctl"><label for="mkK">Valor de k</label><output id="mkKo"></output><input type="range" id="mkK" min="0" max="10" value="5"></div>
+        <div class="split"><div id="mkM"></div><div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="mkCode"></pre><pre class="out" id="mkOut"></pre></div></div>
+        <p class="note">El resultado de <code>A[máscara]</code> es un vector, y se arma recorriendo la matriz por columnas.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-alg" data-n="Álgebra de matrices">
+  <div class="step-h"><h2>3 · Álgebra de matrices</h2><span class="k">materia</span>
+  <p>Suma, resta y ponderación por escalar usan <code>+ - * /</code> (casilla a casilla). La multiplicación matricial usa <code>%*%</code>; <code>t()</code> traspone, <code>det()</code> calcula el determinante (solo matrices cuadradas) y <code>solve()</code> invierte.</p></div>
+  <div class="cards">
+    <article class="q" id="m5">
+      <div class="qh"><span class="qn">M5</span><span class="chip acc">Simulador</span><span class="chip">Operaciones</span><span class="sp"></span></div>
+      <p class="qt">Con <code>A</code> (2 × 3, con el 9) y <code>M1 &lt;- matrix(c(1,1,2,3,5,8), ncol = 2)</code> (3 × 2), prueba cada operación.</p>
+      <div class="hint"><span>Compara <code>A * A</code> (casilla a casilla) con <code>A %*% M1</code> (fila por columna). Toca una casilla del resultado de <code>A %*% M1</code> para ver el cálculo.</span></div>
+      <div class="lab">
+        <div class="pre-btns" id="alB"></div>
+        <div class="split"><div id="alViz"></div><div class="console"><div class="lbar">CONSOLA R · SALIDAS VERIFICADAS</div><pre class="code" id="alCode"></pre><pre class="out" id="alOut"></pre></div></div>
+        <div class="callout info" id="alMsg"></div>
+      </div>
+    </article>
+    <article class="q" id="m6">
+      <div class="qh"><span class="qn">M6</span><span class="chip acc">Simulador</span><span class="chip">¿Se pueden multiplicar?</span><span class="sp"></span></div>
+      <p class="qt">Para <code>X %*% Y</code>, las columnas de X deben ser iguales a las filas de Y. El resultado tiene filas de X y columnas de Y.</p>
+      <div class="lab">
+        <div class="ctrls">
+          <div class="ctl"><label for="d1">Filas de X</label><output id="d1o"></output><input type="range" id="d1" min="1" max="5" value="2"></div>
+          <div class="ctl"><label for="d2">Columnas de X</label><output id="d2o"></output><input type="range" id="d2" min="1" max="5" value="3"></div>
+          <div class="ctl"><label for="d3">Filas de Y</label><output id="d3o"></output><input type="range" id="d3" min="1" max="5" value="3"></div>
+          <div class="ctl"><label for="d4">Columnas de Y</label><output id="d4o"></output><input type="range" id="d4" min="1" max="5" value="2"></div>
+        </div>
+        <div class="fig" id="dimFig" style="height:150px"></div>
+        <div class="callout" id="dimMsg"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-na" data-n="Valores especiales">
+  <div class="step-h"><h2>4 · Valores especiales: NA, NaN, Inf y NULL</h2><span class="k">materia</span>
+  <p>R tiene tipos especiales para la ausencia o no definición de un valor: <code>NA</code> (dato faltante), <code>NaN</code> (resultado no numérico), <code>Inf</code> y <code>-Inf</code> (infinitos) y <code>NULL</code> (objeto vacío).</p></div>
+  <div class="cards">
+    <article class="q" id="m7">
+      <div class="qh"><span class="qn">M7</span><span class="chip acc">Simulador</span><span class="chip">Comparaciones e is.na()</span><span class="sp"></span></div>
+      <p class="qt">Predice cada resultado antes de pulsarlo.</p>
+      <div class="lab">
+        <div class="pre-btns" id="naB"></div>
+        <div class="split even"><div class="console"><div class="lbar">CONSOLA R · SALIDAS VERIFICADAS</div><pre class="code" id="naCode"></pre><pre class="out" id="naOut"></pre></div><div class="callout info" id="naMsg"></div></div>
+        <div class="tw"><table class="t"><thead><tr><th>Valor</th><th>Significa</th><th>is.na()</th><th>Ejemplo que lo produce</th></tr></thead><tbody>
+          <tr><td><code>NA</code></td><td>Dato faltante o desconocido</td><td>TRUE</td><td><code>3 == NA</code>, <code>0/NA</code></td></tr>
+          <tr><td><code>NaN</code></td><td>No es un número (indefinido)</td><td>TRUE</td><td><code>0/0</code>, <code>Inf*0</code></td></tr>
+          <tr><td><code>Inf</code> / <code>-Inf</code></td><td>Infinito</td><td>FALSE</td><td><code>1/0</code>, <code>-1/0</code></td></tr>
+          <tr><td><code>NULL</code></td><td>Objeto vacío (no ocupa posición)</td><td>—</td><td><code>c(1, NULL, 3)</code> da <code>1 3</code></td></tr></tbody></table></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-txt" data-n="Vectorizadas y texto">
+  <div class="step-h"><h2>5 · Funciones vectorizadas y funciones de texto</h2><span class="k">materia</span>
+  <p>Una función es vectorizada si, aplicada a un vector, se aplica a cada elemento: f(x₁, …, xₙ) = (f(x₁), …, f(xₙ)). Así funcionan <code>+ - * /</code>, <code>abs()</code>, <code>sqrt()</code>, <code>nchar()</code>, <code>substr()</code>, <code>grepl()</code> y <code>gsub()</code>.</p></div>
+  <div class="cards">
+    <article class="q" id="m8">
+      <div class="qh"><span class="qn">M8</span><span class="chip acc">Simulador</span><span class="chip">substr()</span><span class="sp"></span></div>
+      <p class="qt">Extrae caracteres de <code>"Hola soy miguel"</code> indicando inicio (<code>start</code>) y término (<code>stop</code>).</p>
+      <div class="lab">
+        <div class="ctrls"><div class="ctl"><label for="ssA">start</label><output id="ssAo"></output><input type="range" id="ssA" min="1" max="15" value="2"></div><div class="ctl"><label for="ssB">stop</label><output id="ssBo"></output><input type="range" id="ssB" min="1" max="15" value="6"></div></div>
+        <div class="cells" id="ssC" style="gap:4px"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="ssCode"></pre><pre class="out" id="ssOut"></pre></div>
+      </div>
+    </article>
+    <article class="q" id="m9">
+      <div class="qh"><span class="qn">M9</span><span class="chip acc">Simulador</span><span class="chip">nchar(), grepl(), gsub()</span><span class="sp"></span></div>
+      <p class="qt">Escribe textos separados por coma y un patrón. Las tres funciones se aplican a cada elemento.</p>
+      <div class="lab">
+        <div class="grid2"><div class="field"><label for="txV">Vector de textos</label><input id="txV" value="sabcd, csdd, sxxabcd"></div><div class="grid2"><div class="field"><label for="txP">Patrón</label><input id="txP" value="ab"></div><div class="field"><label for="txR">Reemplazo (gsub)</label><input id="txR" value="--"></div></div></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="txCode"></pre><pre class="out" id="txOut"></pre></div>
+        <p class="note">El simulador busca el patrón como texto literal. En R, <code>grepl()</code> y <code>gsub()</code> interpretan el patrón como expresión regular: caracteres como <code>.</code> o <code>*</code> tienen significado especial.</p>
+        <div class="console"><div class="lbar">EJEMPLO DE LA CLASE · FECHAS</div><pre class="code">fecha &lt;- gsub(<span class="s">"-"</span>, <span class="s">""</span>, c(<span class="s">"2019-05-15"</span>, <span class="s">"2019-05-29"</span>))
+fecha
+fecha_char &lt;- substr(fecha, <span class="n">1</span>, <span class="n">6</span>)
+fecha_char
+num &lt;- as.numeric(fecha_char)   <span class="c"># ahora se puede sumar</span>
+typeof(num)</pre><pre class="out">[1] "20190515" "20190529"
+[1] "201905" "201905"
+[1] "double"</pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-lst" data-n="Listas">
+  <div class="step-h"><h2>6 · Listas</h2><span class="k">materia</span>
+  <p>Vectores y matrices no permiten mezclar tipos: si lo intentas, R convierte todo (por ejemplo, <code>M[1,1] &lt;- "a"</code> vuelve character toda la matriz). Una lista es un arreglo unidimensional donde cada entrada guarda <b>cualquier objeto</b>. Se crea con <code>list()</code>; <code>[ ]</code> devuelve una lista, <code>[[ ]]</code> y <code>$</code> devuelven el objeto.</p></div>
+  <div class="cards">
+    <article class="q" id="m10">
+      <div class="qh"><span class="qn">M10</span><span class="chip acc">Simulador</span><span class="chip">[ ] vs [[ ]] vs $</span><span class="sp"></span></div>
+      <p class="qt">Con <code>l &lt;- list(num = 1, pepito = "hola", logy = TRUE, vecstop = c(1,2,3))</code>, ¿qué devuelve cada forma de acceso?</p>
+      <div class="hint"><span>Piensa en un tren: <code>l[1]</code> te entrega el vagón (sigue siendo lista); <code>l[[1]]</code> te entrega lo que va dentro del vagón.</span></div>
+      <div class="lab">
+        <div class="pre-btns" id="lsB"></div>
+        <div class="cells" id="lsT"></div>
+        <div class="split even"><div class="console"><div class="lbar">CONSOLA R · SALIDAS VERIFICADAS</div><pre class="code" id="lsCode"></pre><pre class="out" id="lsOut"></pre></div><div class="callout info" id="lsMsg"></div></div>
+        <div class="console"><div class="lbar">AGREGAR, CONTAR Y RENOMBRAR</div><pre class="code">l[[<span class="s">"new_slot"</span>]] &lt;- c(<span class="s">"gracias"</span>, <span class="s">"armin"</span>)   <span class="c"># nuevo slot con [[ ]]</span>
+l$new_slot2 &lt;- <span class="s">"cualquier cosa"</span>              <span class="c"># nuevo slot con $</span>
+l3 &lt;- c(l, list(otra = <span class="n">5</span>))                    <span class="c"># combinar listas</span>
+length(l)       <span class="c"># cantidad de slots</span>
+names(l)        <span class="c"># nombres; se pueden reasignar con names(l) &lt;- ...</span></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-df" data-n="Data frames">
+  <div class="step-h"><h2>7 · Data frames</h2><span class="k">materia</span>
+  <p>Un data frame es una lista cuyos elementos son vectores del <b>mismo largo</b>: cada vector es una columna y puede tener un tipo distinto. Se crea con <code>data.frame()</code> y se accede como lista (<code>$</code>) o como matriz (<code>[fila, columna]</code>).</p></div>
+  <div class="cards">
+    <article class="q" id="m11">
+      <div class="qh"><span class="qn">M11</span><span class="chip acc">Simulador</span><span class="chip">Acceso a un data frame</span><span class="sp"></span></div>
+      <p class="qt">Con <code>df &lt;- data.frame(id = 1:5, nombre = c("armin","alfredo","paula","alejandro","claudio"))</code>:</p>
+      <div class="lab">
+        <div class="pre-btns" id="dfB"></div>
+        <div class="split even"><div class="tw" id="dfT"></div><div class="console"><div class="lbar">CONSOLA R · SALIDAS VERIFICADAS</div><pre class="code" id="dfCode"></pre><pre class="out" id="dfOut"></pre></div></div>
+      </div>
+    </article>
+    <article class="q" id="m12">
+      <div class="qh"><span class="qn">M12</span><span class="chip acc">Simulador</span><span class="chip">Mini taller · precipitaciones</span><span class="sp"></span></div>
+      <p class="qt">Construye paso a paso el data frame <code>precipitaciones</code> y explóralo.</p>
+      <div class="hint"><span>Los datos se generan en tu navegador con media 21 y desviación 8: no coinciden con los de R. Pulsa “Nueva muestra” para obtener otra.</span></div>
+      <div class="lab">
+        <div class="steps" id="ptS"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="ptCode"></pre><pre class="out" id="ptOut" style="max-height:260px;overflow:auto"></pre></div>
+        <div class="presets"><button class="btn small" id="ptPrev">← Anterior</button><button class="btn small primary" id="ptNext">Siguiente paso →</button><button class="btn small" id="ptNew">Nueva muestra</button></div>
+        <div id="ptX" hidden style="display:grid;gap:10px">
+          <span class="lbl">Exploración (preguntas del notebook)</span>
+          <div class="stats" id="ptStats"></div>
+          <div class="fig" id="ptFig" style="height:200px"></div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Llueve = TRUE (temperatura &lt; 20)</span><span><i style="background:var(--signal)"></i>Llueve = FALSE</span><span><i style="background:var(--bad)"></i>Domingos de E3 (a eliminar)</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-if" data-n="if e ifelse">
+  <div class="step-h"><h2>8 · Control de flujo: if, else e ifelse</h2><span class="k">materia</span>
+  <p><code>if (condición) { … } else { … }</code> ejecuta un bloque según una condición lógica <b>de largo 1</b>. Para evaluar muchos valores a la vez se usa <code>ifelse(condición, valor_si, valor_no)</code>, que es vectorizada.</p></div>
+  <div class="cards">
+    <article class="q" id="m13">
+      <div class="qh"><span class="qn">M13</span><span class="chip acc">Simulador</span><span class="chip">if / else</span><span class="sp"></span></div>
+      <p class="qt">Mueve x y observa qué rama se ejecuta. Luego activa “comparar con un vector”.</p>
+      <div class="lab">
+        <div class="ctrls"><div class="ctl"><label for="ifX">x</label><output id="ifXo"></output><input type="range" id="ifX" min="0" max="15" value="10"></div><label class="tog"><input type="checkbox" id="ifV"><span class="sw"></span>Comparar con el vector y &lt;- c(1, 4, 20)</label></div>
+        <div class="split"><div class="flow" id="ifF"></div><div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="ifCode"></pre><pre class="out" id="ifOut"></pre></div></div>
+        <div class="callout warn" id="ifMsg" hidden><b>Ojo con la versión de R</b>Desde R 4.2.0, una condición de largo mayor a 1 en <code>if</code> produce error (salida verificada en R 4.3.3). En versiones anteriores R solo daba un aviso y usaba el primer elemento, como dice el comentario del notebook.</div>
+      </div>
+    </article>
+    <article class="q" id="m14">
+      <div class="qh"><span class="qn">M14</span><span class="chip acc">Simulador</span><span class="chip">ifelse()</span><span class="sp"></span></div>
+      <p class="qt">Con <code>a &lt;- c(2, 5, 1, -2, 10)</code> y <code>b &lt;- c(1, 2, 3, 4, 5)</code>: <code>ifelse(a &gt;= b, "Si se cumplió", "no se cumplió")</code>.</p>
+      <div class="hint"><span>Mueve los valores de <code>a</code>: cada posición se evalúa por separado.</span></div>
+      <div class="lab">
+        <div class="ctrls" id="ieC"></div>
+        <div class="cells" id="ieV"></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="ieCode"></pre><pre class="out" id="ieOut"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-loop" data-n="Loops">
+  <div class="step-h"><h2>9 · Loops: repeat, while y for</h2><span class="k">materia</span>
+  <p><code>repeat</code> repite hasta encontrar <code>break</code>; <code>while</code> repite mientras la condición sea TRUE; <code>for</code> recorre los elementos de un vector o lista (numérico o no).</p></div>
+  <div class="cards">
+    <article class="q" id="m15">
+      <div class="qh"><span class="qn">M15</span><span class="chip acc">Simulador</span><span class="chip">Traza de iteraciones</span><span class="sp"></span></div>
+      <p class="qt">Ejecuta el loop iteración por iteración y mira cómo cambian las variables.</p>
+      <div class="lab">
+        <div class="seg" id="lpS"><button aria-pressed="true" data-v="for">for</button><button aria-pressed="false" data-v="while">while</button><button aria-pressed="false" data-v="repeat">repeat + break</button><button aria-pressed="false" data-v="chr">for sobre texto</button></div>
+        <div class="split"><div class="console"><div class="lbar">CÓDIGO</div><pre class="code" id="lpCode"></pre><pre class="out" id="lpOut" style="min-height:120px"></pre></div>
+        <div style="display:grid;gap:8px"><span class="lbl">Variables</span><div class="mem" id="lpMem"></div><div class="presets"><button class="btn small" id="lpReset">Reiniciar</button><button class="btn small primary" id="lpStep">Siguiente iteración →</button><button class="btn small" id="lpAll">Ejecutar todo</button></div><p class="note" id="lpNote"></p></div></div>
+        <div class="callout info"><b>Loop o vector</b><code>for (x in c(1,5,7,10)) print(x*10)</code> imprime cuatro líneas; <code>c(1,5,7,10) * 10</code> entrega el mismo cálculo en un solo vector: <code>[1]  10  50  70 100</code>. Como las operaciones de R son vectorizadas, muchas veces no hace falta un loop.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-desc" data-n="Estadística descriptiva">
+  <div class="step-h"><h2>10 · Estadísticos descriptivos</h2><span class="k">materia</span>
+  <p>Medidas de <b>posición</b> (cuartiles, percentiles), de <b>tendencia central</b> (media, mediana) y de <b>dispersión</b> (varianza, desviación estándar, coeficiente de variación). Datos: <code>mpg</code> del paquete ggplot2 (234 autos; <code>cty</code> y <code>hwy</code> son millas por galón en ciudad y carretera; <code>displ</code>, la cilindrada).</p></div>
+  <div class="cards">
+    <article class="q" id="m16">
+      <div class="qh"><span class="qn">M16</span><span class="chip acc">Simulador</span><span class="chip">summary, quantile, sd</span><span class="sp"></span></div>
+      <p class="qt">Elige una variable de <code>mpg</code> y un percentil.</p>
+      <div class="lab">
+        <div class="ctrls"><div class="seg" id="dsV"><button aria-pressed="true" data-v="cty">mpg$cty</button><button aria-pressed="false" data-v="hwy">mpg$hwy</button><button aria-pressed="false" data-v="displ">mpg$displ</button></div><div class="ctl"><label for="dsP">probs (percentil)</label><output id="dsPo"></output><input type="range" id="dsP" min="1" max="99" value="90"></div></div>
+        <div class="console"><div class="lbar">CONSOLA R</div><pre class="code" id="dsCode"></pre><pre class="out" id="dsOut"></pre></div>
+        <div class="split even"><div style="display:grid;gap:4px"><span class="lbl">hist()</span><div class="fig" id="dsH" style="height:210px"></div></div><div style="display:grid;gap:4px"><span class="lbl">boxplot()</span><div class="fig" id="dsB" style="height:210px"></div></div></div>
+        <div class="callout info"><b>Coeficiente de variación</b><code>sd(x) / mean(x)</code> mide la dispersión relativa a la media. Al no tener unidades, sirve para comparar la variabilidad de conjuntos con distintas escalas: <code>cty</code> = 0,2524 y <code>hwy</code> = 0,2540.</div>
+      </div>
+    </article>
+    <article class="q" id="m17">
+      <div class="qh"><span class="qn">M17</span><span class="chip acc">Simulador</span><span class="chip">Media vs mediana</span><span class="sp"></span></div>
+      <p class="qt">Con <code>x &lt;- c(2, 4, 6, 8, último)</code>, ¿qué medida se mueve más cuando aparece un valor extremo?</p>
+      <div class="lab">
+        <div class="ctl"><label for="mmX">Último valor</label><output id="mmXo"></output><input type="range" id="mmX" min="10" max="200" value="10"></div>
+        <div class="fig" id="mmF" style="height:110px"></div>
+        <div class="stats" id="mmS"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="step" id="s-cor" data-n="Correlación">
+  <div class="step-h"><h2>11 · Correlación entre variables</h2><span class="k">materia</span>
+  <p>El coeficiente de correlación cuantifica la asociación entre dos variables y varía entre −1 y 1. <b>Pearson</b> mide asociación <b>lineal</b>; <b>Spearman</b> y <b>Kendall</b> trabajan con rangos y miden asociación <b>monótona</b>. Cercano a 1: directa; cercano a −1: inversa; cercano a 0: sin asociación (lineal o monótona, según el método).</p></div>
+  <div class="cards">
+    <article class="q" id="m18">
+      <div class="qh"><span class="qn">M18</span><span class="chip acc">Simulador</span><span class="chip">displ vs hwy</span><span class="sp"></span></div>
+      <p class="qt">¿Los autos de mayor cilindrada rinden menos en carretera?</p>
+      <div class="hint"><span>Mueve el filtro <code>displ &lt; …</code> (como <code>filter(displ &lt; 5)</code> en la clase) y observa cómo cambian los coeficientes.</span></div>
+      <div class="lab">
+        <div class="ctl"><label for="crF">Filtrar displ &lt;</label><output id="crFo"></output><input type="range" id="crF" min="20" max="71" value="71"></div>
+        <div class="fig" id="crFig" style="height:300px"></div>
+        <div class="stats" id="crS"></div>
+        <p class="note">Sin filtro, R entrega Pearson −0,76602, Spearman −0,8266576 y Kendall −0,6536974. Con filtro, los valores se calculan en el navegador.</p>
+      </div>
+    </article>
+    <article class="q" id="m19">
+      <div class="qh"><span class="qn">M19</span><span class="chip acc">Simulador</span><span class="chip">Pearson vs Spearman</span><span class="sp"></span></div>
+      <p class="qt">Como en la clase (<code>y &lt;- 1 + 3*x^3 + e</code>), genera datos con distintas relaciones y compara los métodos.</p>
+      <div class="lab">
+        <div class="ctrls"><div class="seg" id="rlS"><button aria-pressed="false" data-v="lin">Lineal</button><button aria-pressed="true" data-v="cub">Cúbica (clase)</button><button aria-pressed="false" data-v="u">En U</button><button aria-pressed="false" data-v="neg">Inversa</button><button aria-pressed="false" data-v="none">Sin relación</button></div><div class="ctl"><label for="rlE">Ruido (sd de e)</label><output id="rlEo"></output><input type="range" id="rlE" min="0" max="40" value="10"></div><button class="btn small" id="rlN">Nueva muestra</button></div>
+        <div class="split"><div class="fig" id="rlFig" style="height:260px"></div><div style="display:grid;gap:8px"><div class="mbars" id="rlB"></div><div class="callout info" id="rlMsg"></div></div></div>
+      </div>
+    </article>
+    <article class="q" id="m20">
+      <div class="qh"><span class="qn">M20</span><span class="chip acc">Simulador</span><span class="chip">corrplot(mtcars)</span><span class="sp"></span></div>
+      <p class="qt">Matriz de correlación de <code>mtcars</code> (mpg, disp, hp, drat, wt, qsec), al estilo de <code>corrplot(method = "circle")</code>.</p>
+      <div class="lab">
+        <div class="seg" id="cpS"><button aria-pressed="true" data-v="pearson">pearson</button><button aria-pressed="false" data-v="spearman">spearman</button></div>
+        <div class="split"><div class="fig" id="cpFig" style="height:auto;aspect-ratio:1;max-width:460px;background:transparent"></div><div style="display:grid;gap:8px;align-content:start"><div class="panel"><span class="lbl">Celda seleccionada</span><h4 id="cpT">Toca un círculo</h4><p id="cpD"></p></div><p class="note">Azul: correlación positiva; rojo: negativa. El tamaño del círculo crece con el valor absoluto. Valores verificados con <code>cor(aux)</code> de la clase.</p></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="part"><small>Parte B · Ejercicios</small>Practica: primero responde, después revisa</div>
+<section class="step" id="s-b1" data-n="Bloque 1 · Matrices"><div class="step-h"><h2>Bloque 1 · Matrices y álgebra</h2><span class="k">ejercicios 1–7</span><p>Escribe tu predicción antes de abrir la respuesta. Las alternativas se corrigen solas.</p></div><div class="cards" id="b1"></div></section>
+<section class="step" id="s-b2" data-n="Bloque 2 · NA, texto y listas"><div class="step-h"><h2>Bloque 2 · Valores especiales, texto y listas</h2><span class="k">ejercicios 8–14</span></div><div class="cards" id="b2"></div></section>
+<section class="step" id="s-b3" data-n="Bloque 3 · Data frames y loops"><div class="step-h"><h2>Bloque 3 · Data frames, control de flujo y loops</h2><span class="k">ejercicios 15–22</span></div><div class="cards" id="b3"></div></section>
+<section class="step" id="s-b4" data-n="Bloque 4 · Estadística"><div class="step-h"><h2>Bloque 4 · Estadística descriptiva y correlación</h2><span class="k">ejercicios 23–29</span></div><div class="cards" id="b4"></div></section>
+
+</main>
+</div>
+<footer>Laboratorio construido a partir de los notebooks “Segunda clase”, “Parte 1.1: Control de flujo y loops”, “Parte 1: Introducción a R (continuación)”, “Parte 4: Análisis descriptivo con R” y “Tercera clase”. Las salidas marcadas como verificadas se obtuvieron ejecutando R 4.3.3; los datos aleatorios se generan en el navegador y no reproducen los de R.</footer>
+</div>
+<script>
+{
+const DAT={"displ":[1.8,1.8,2,2,2.8,2.8,3.1,1.8,1.8,2,2,2.8,2.8,3.1,3.1,2.8,3.1,4.2,5.3,5.3,5.3,5.7,6,5.7,5.7,6.2,6.2,7,5.3,5.3,5.7,6.5,2.4,2.4,3.1,3.5,3.6,2.4,3,3.3,3.3,3.3,3.3,3.3,3.8,3.8,3.8,4,3.7,3.7,3.9,3.9,4.7,4.7,4.7,5.2,5.2,3.9,4.7,4.7,4.7,5.2,5.7,5.9,4.7,4.7,4.7,4.7,4.7,4.7,5.2,5.2,5.7,5.9,4.6,5.4,5.4,4,4,4,4,4.6,5,4.2,4.2,4.6,4.6,4.6,5.4,5.4,3.8,3.8,4,4,4.6,4.6,4.6,4.6,5.4,1.6,1.6,1.6,1.6,1.6,1.8,1.8,1.8,2,2.4,2.4,2.4,2.4,2.5,2.5,3.3,2,2,2,2,2.7,2.7,2.7,3,3.7,4,4.7,4.7,4.7,5.7,6.1,4,4.2,4.4,4.6,5.4,5.4,5.4,4,4,4.6,5,2.4,2.4,2.5,2.5,3.5,3.5,3,3,3.5,3.3,3.3,4,5.6,3.1,3.8,3.8,3.8,5.3,2.5,2.5,2.5,2.5,2.5,2.5,2.2,2.2,2.5,2.5,2.5,2.5,2.5,2.5,2.7,2.7,3.4,3.4,4,4.7,2.2,2.2,2.4,2.4,3,3,3.5,2.2,2.2,2.4,2.4,3,3,3.3,1.8,1.8,1.8,1.8,1.8,4.7,5.7,2.7,2.7,2.7,3.4,3.4,4,4,2,2,2,2,2.8,1.9,2,2,2,2,2.5,2.5,2.8,2.8,1.9,1.9,2,2,2.5,2.5,1.8,1.8,2,2,2.8,2.8,3.6],"hwy":[29,29,31,30,26,26,27,26,25,28,27,25,25,25,25,24,25,23,20,15,20,17,17,26,23,26,25,24,19,14,15,17,27,30,26,29,26,24,24,22,22,24,24,17,22,21,23,23,19,18,17,17,19,19,12,17,15,17,17,12,17,16,18,15,16,12,17,17,16,12,15,16,17,15,17,17,18,17,19,17,19,19,17,17,17,16,16,17,15,17,26,25,26,24,21,22,23,22,20,33,32,32,29,32,34,36,36,29,26,27,30,31,26,26,28,26,29,28,27,24,24,24,22,19,20,17,12,19,18,14,15,18,18,15,17,16,18,17,19,19,17,29,27,31,32,27,26,26,25,25,17,17,20,18,26,26,27,28,25,25,24,27,25,26,23,26,26,26,26,25,27,25,27,20,20,19,17,20,17,29,27,31,31,26,26,28,27,29,31,31,26,26,27,30,33,35,37,35,15,18,20,20,22,17,19,18,20,29,26,29,29,24,44,29,26,29,29,29,29,23,24,44,41,29,26,28,29,29,29,28,29,26,26,26],"cty":[18,21,20,21,16,18,18,18,16,20,19,15,17,17,15,15,17,16,14,11,14,13,12,16,15,16,15,15,14,11,11,14,19,22,18,18,17,18,17,16,16,17,17,11,15,15,16,16,15,14,13,14,14,14,9,11,11,13,13,9,13,11,13,11,12,9,13,13,12,9,11,11,13,11,11,11,12,14,15,14,13,13,13,14,14,13,13,13,11,13,18,18,17,16,15,15,15,15,14,28,24,25,23,24,26,25,24,21,18,18,21,21,18,18,19,19,19,20,20,17,16,17,17,15,15,14,9,14,13,11,11,12,12,11,11,11,12,14,13,13,13,21,19,23,23,19,19,18,19,19,14,15,14,12,18,16,17,18,16,18,18,20,19,20,18,21,19,19,19,20,20,19,20,15,16,15,15,16,14,21,21,21,21,18,18,19,21,21,21,22,18,18,18,24,24,26,28,26,11,13,15,16,17,15,15,15,16,21,19,21,22,17,33,21,19,22,21,21,21,16,17,35,29,21,19,20,20,21,18,19,21,16,18,17],"mt":[{"mpg":21,"disp":160,"hp":110,"drat":3.9,"wt":2.62,"qsec":16.46},{"mpg":21,"disp":160,"hp":110,"drat":3.9,"wt":2.875,"qsec":17.02},{"mpg":22.8,"disp":108,"hp":93,"drat":3.85,"wt":2.32,"qsec":18.61},{"mpg":21.4,"disp":258,"hp":110,"drat":3.08,"wt":3.215,"qsec":19.44},{"mpg":18.7,"disp":360,"hp":175,"drat":3.15,"wt":3.44,"qsec":17.02},{"mpg":18.1,"disp":225,"hp":105,"drat":2.76,"wt":3.46,"qsec":20.22},{"mpg":14.3,"disp":360,"hp":245,"drat":3.21,"wt":3.57,"qsec":15.84},{"mpg":24.4,"disp":146.7,"hp":62,"drat":3.69,"wt":3.19,"qsec":20},{"mpg":22.8,"disp":140.8,"hp":95,"drat":3.92,"wt":3.15,"qsec":22.9},{"mpg":19.2,"disp":167.6,"hp":123,"drat":3.92,"wt":3.44,"qsec":18.3},{"mpg":17.8,"disp":167.6,"hp":123,"drat":3.92,"wt":3.44,"qsec":18.9},{"mpg":16.4,"disp":275.8,"hp":180,"drat":3.07,"wt":4.07,"qsec":17.4},{"mpg":17.3,"disp":275.8,"hp":180,"drat":3.07,"wt":3.73,"qsec":17.6},{"mpg":15.2,"disp":275.8,"hp":180,"drat":3.07,"wt":3.78,"qsec":18},{"mpg":10.4,"disp":472,"hp":205,"drat":2.93,"wt":5.25,"qsec":17.98},{"mpg":10.4,"disp":460,"hp":215,"drat":3,"wt":5.424,"qsec":17.82},{"mpg":14.7,"disp":440,"hp":230,"drat":3.23,"wt":5.345,"qsec":17.42},{"mpg":32.4,"disp":78.7,"hp":66,"drat":4.08,"wt":2.2,"qsec":19.47},{"mpg":30.4,"disp":75.7,"hp":52,"drat":4.93,"wt":1.615,"qsec":18.52},{"mpg":33.9,"disp":71.1,"hp":65,"drat":4.22,"wt":1.835,"qsec":19.9},{"mpg":21.5,"disp":120.1,"hp":97,"drat":3.7,"wt":2.465,"qsec":20.01},{"mpg":15.5,"disp":318,"hp":150,"drat":2.76,"wt":3.52,"qsec":16.87},{"mpg":15.2,"disp":304,"hp":150,"drat":3.15,"wt":3.435,"qsec":17.3},{"mpg":13.3,"disp":350,"hp":245,"drat":3.73,"wt":3.84,"qsec":15.41},{"mpg":19.2,"disp":400,"hp":175,"drat":3.08,"wt":3.845,"qsec":17.05},{"mpg":27.3,"disp":79,"hp":66,"drat":4.08,"wt":1.935,"qsec":18.9},{"mpg":26,"disp":120.3,"hp":91,"drat":4.43,"wt":2.14,"qsec":16.7},{"mpg":30.4,"disp":95.1,"hp":113,"drat":3.77,"wt":1.513,"qsec":16.9},{"mpg":15.8,"disp":351,"hp":264,"drat":4.22,"wt":3.17,"qsec":14.5},{"mpg":19.7,"disp":145,"hp":175,"drat":3.62,"wt":2.77,"qsec":15.5},{"mpg":15,"disp":301,"hp":335,"drat":3.54,"wt":3.57,"qsec":14.6},{"mpg":21.4,"disp":121,"hp":109,"drat":4.11,"wt":2.78,"qsec":18.6}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtCL=(x,d=0)=>Number(x).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const watch=(el,fn)=>{try{new ResizeObserver(()=>fn()).observe(el)}catch(e){fn()}};
+function segInit(el,cb){el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)}))}
+const segVal=el=>el.querySelector('[aria-pressed="true"]').dataset.v;
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+let themeHooks=[];const rerun=()=>themeHooks.forEach(f=>f());
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rerun)}catch(e){}
+try{new MutationObserver(rerun).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+
+/* ---------- impresión estilo R ---------- */
+function special(v){return isNaN(v)?'NaN':v>0?'Inf':'-Inf'}
+function numStr(vals){
+  if(vals.every(v=>Number.isInteger(v)||!isFinite(v)))return vals.map(v=>isFinite(v)?String(v):special(v));
+  let d=0;vals.forEach(v=>{if(!isFinite(v))return;const s=String(Number(v.toPrecision(7)));const k=s.indexOf('.');if(k>=0&&!s.includes('e'))d=Math.max(d,s.length-k-1)});
+  return vals.map(v=>isFinite(v)?v.toFixed(d):special(v))}
+function printVec(items,left){const n=items.length;if(!n)return'character(0)';const w=Math.max(...items.map(s=>s.length)),lw=String(n).length+2,per=Math.max(1,Math.floor((80-lw)/(w+1)));const out=[];for(let i=0;i<n;i+=per)out.push(('['+(i+1)+']').padStart(lw)+' '+items.slice(i,i+per).map(s=>left?s.padEnd(w):s.padStart(w)).join(' ').replace(/\s+$/,''));return out.join('\n')}
+const pNum=v=>v.length?printVec(numStr(v)):'numeric(0)';
+const pLog=v=>printVec(v.map(b=>b?'TRUE':'FALSE'));
+const pChr=v=>printVec(v.map(s=>'"'+s+'"'),true);
+function pMat(rows,isLog){const R=rows.length,C=rows[0].length;const flat=rows.flat();const strs=isLog?flat.map(b=>b?'TRUE':'FALSE'):numStr(flat);const S=(i,j)=>strs[i*C+j];
+  const w=[...Array(C)].map((_,j)=>Math.max(`[,${j+1}]`.length,...rows.map((_,i)=>S(i,j).length)));const rh=`[${R},]`.length;
+  let o=' '.repeat(rh)+' '+w.map((x,j)=>`[,${j+1}]`.padStart(x)).join(' ');for(let i=0;i<R;i++)o+='\n'+`[${i+1},]`.padEnd(rh)+' '+w.map((x,j)=>S(i,j).padStart(x)).join(' ');return o}
+function printNamed(names,vals){if(!vals.length)return'named numeric(0)';const vs=numStr(vals);const w=Math.max(...names.map(s=>s.length),...vs.map(s=>s.length));return names.map(s=>s.padStart(w)).join(' ')+' \n'+vs.map(s=>s.padStart(w)).join(' ')+' '}
+function mtxHTML(rows,o={}){const R=rows.length,C=rows[0].length;let h=`<div class="mtx" style="grid-template-columns:auto repeat(${C},minmax(44px,1fr))"><span class="mh"></span>`;
+  for(let j=0;j<C;j++)h+=`<button class="mh ${o.colSel===j?'on':''}" data-c="${j}" ${o.click?'':'tabindex="-1" disabled'}>[,${j+1}]</button>`;
+  for(let i=0;i<R;i++){h+=`<button class="mh ${o.rowSel===i?'on':''}" data-r="${i}" ${o.click?'':'tabindex="-1" disabled'}>[${i+1},]</button>`;for(let j=0;j<C;j++){const k=j*R+i,on=o.hl&&o.hl(i,j),v=rows[i][j];h+=`<button class="mc ${on?'on':''} ${o.dim&&o.dim(i,j)?'dim':''}" data-i="${i}" data-j="${j}" ${o.click?'':'tabindex="-1" disabled'}>${o.order?`<i>${k+1}</i>`:''}<b>${typeof v==='boolean'?(v?'TRUE':'FALSE'):esc(v)}</b></button>`}}
+  return h+'</div>'}
+
+/* ---------- navegación ---------- */
+function buildNav(){const secs=[...document.querySelectorAll('section.step')];
+  $('pipe').innerHTML=secs.map((s,i)=>{const n=s.querySelectorAll('article.q').length;return`<a href="#${s.id}" class="${i>=11?'b':''}"><span class="k">${i<11?'Materia · '+(i+1):'Ejercicios'}</span><span class="n">${s.dataset.n}</span><span class="c">${n} tarjeta${n>1?'s':''}</span></a>`}).join('');
+  $('rail').innerHTML=secs.map(s=>`<h3>${s.dataset.n}</h3><div class="qs">${[...s.querySelectorAll('article.q')].map(a=>`<a href="#${a.id}" data-id="${a.id}">${a.querySelector('.qn').textContent}</a>`).join('')}</div>`).join('');
+  $('q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();secs.forEach(s=>{let any=false;s.querySelectorAll('article.q').forEach(a=>{const ok=!t||a.textContent.toLowerCase().includes(t);a.hidden=!ok;any=any||ok});s.hidden=!any})})}
+function markDone(id){const a=document.querySelector(`nav.rail a[data-id="${id}"]`);if(a)a.classList.add('done')}
+$('defensa').addEventListener('change',e=>document.body.classList.toggle('defensa',e.target.checked));
+$('rnd').addEventListener('click',()=>{const v=[...document.querySelectorAll('article.q[id^="e"]')].filter(a=>!a.hidden);if(!v.length)return;const a=v[Math.floor(Math.random()*v.length)];a.scrollIntoView({behavior:'smooth',block:'start'});a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1600)});
+function presets(box,list,show){$(box).innerHTML=list.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(p[0])}</button>`).join('');$(box).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(box).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));show(+b.dataset.i)}));show(0)}
+const setOut=(id,s)=>{$(id).className='out'+(/^Error/.test(s)?' err':'');$(id).textContent=s};
+
+/* ---------- M1 byrow ---------- */
+const SRC=[1,5,3,2,1,1];let byTimer=null;
+const OUTBY={F:'     [,1] [,2] [,3]\n[1,]    1    3    1\n[2,]    5    2    1',T:'     [,1] [,2] [,3]\n[1,]    1    5    3\n[2,]    2    1    1'};
+function byR(n){const br=segVal($('byS'))==='T';const rows=[['','',''],['','','']];const pos=k=>br?[Math.floor(k/3),k%3]:[k%2,Math.floor(k/2)];for(let k=0;k<n;k++){const[i,j]=pos(k);rows[i][j]=SRC[k]}
+  const last=n>0?pos(n-1):null;$('byM').innerHTML=mtxHTML(rows,{hl:(i,j)=>last&&i===last[0]&&j===last[1]});
+  $('bySrc').innerHTML=SRC.map((v,k)=>`<div class="cell2 ${k===n-1?'on':''} ${k<n-1?'off':''}"><span class="nm">${k+1}</span><span class="bx">${v}</span></div>`).join('');
+  $('byCode').textContent=`A <- matrix(c(1,5,3,2,1,1), nrow = 2, ncol = 3,\n            byrow = ${br?'TRUE':'FALSE'})\nA`;$('byOut').textContent=n>=6?OUTBY[br?'T':'F']:''}
+segInit($('byS'),()=>{clearInterval(byTimer);byR(6)});
+$('byPlay').addEventListener('click',()=>{clearInterval(byTimer);let n=0;byR(0);byTimer=setInterval(()=>{n++;byR(n);if(n>=6){clearInterval(byTimer);markDone('m1')}},550)});byR(6);
+
+/* ---------- M2 cbind/rbind ---------- */
+function cbShow(i){const p=CBL[i];$('cbCode').textContent=p[0];setOut('cbOut',p[1]);$('cbMsg').innerHTML=`<b>${esc(p[0].split('\n').pop())}</b>${p[2]}`;if(i===2)markDone('m2')}
+const CBL=[];
+/* re-crear con referencia accesible */
+{const L=[['cbind(A, c1)','           c1\n[1,] 1 3 1  9\n[2,] 5 2 1 10','c1 tiene largo 2, igual al número de filas de A: se agrega como cuarta columna, con su nombre.'],
+ ['rbind(A, f1)','   [,1] [,2] [,3]\n      1    3    1\n      5    2    1\nf1    7    8    9','f1 tiene largo 3, igual al número de columnas de A: se agrega como tercera fila.'],
+ ['rbind(cbind(A,c1,c1,c1,c1), f1)','         c1 c1 c1 c1\n   1 3 1  9  9  9  9\n   5 2 1 10 10 10 10\nf1 7 8 9  7  8  9  7\nWarning message:\nIn rbind(cbind(A, c1, c1, c1, c1), f1) :\n  number of columns of result is not a multiple of vector length (arg 2)','Cuidado: R recicla valores. f1 tiene 3 elementos y la matriz 7 columnas, así que repite 7 8 9 7… El 7 final no debería estar: R avisa, pero no se detiene.'],
+ ['u1 <- cbind(A, c1)  # 2x4\nu2 <- rbind(A, f1)  # 3x3\nrbind(u1, u2)','Error in rbind(u1, u2) : number of columns of matrices must match (see arg 2)','Dos matrices solo se apilan por filas si tienen la misma cantidad de columnas (4 ≠ 3).'],
+ ['diag(c(1,2,3))','     [,1] [,2] [,3]\n[1,]    1    0    0\n[2,]    0    2    0\n[3,]    0    0    3','diag() crea una matriz diagonal: los valores van en la diagonal y el resto es 0.'],
+ ['dim(A)\ndim(A)[1]\ndim(A)[2]\ndim(A)[7]','[1] 2 3\n[1] 2\n[1] 3\n[1] NA','dim() es un vector de largo 2 (filas, columnas). Pedir una posición que no existe da NA.'],
+ ['class(A)\ntypeof(A)','[1] "matrix" "array" \n[1] "double"','La clase de una matriz es “matrix” y “array”; el tipo, el de sus datos.']];
+ L.forEach((x,i)=>CBL[i]=x);presets('cbB',L,cbShow)}
+
+/* ---------- M3 acceso ---------- */
+const A0=[[1,3,1],[5,2,1]];let axSel={t:'cell',i:1,j:0};
+function axR(){const s=axSel;let code,out,note,hl;
+ if(s.t==='cell'){code=`A[${s.i+1}, ${s.j+1}]`;out=pNum([A0[s.i][s.j]]);note=`Fila ${s.i+1}, columna ${s.j+1}. Ojo: A[1,2] no es lo mismo que A[c(1,2)].`;hl=(i,j)=>i===s.i&&j===s.j}
+ else if(s.t==='row'){code=`A[${s.i+1}, ]`;out=pNum(A0[s.i]);note='Columna vacía después de la coma: fila completa.';hl=i=>i===s.i}
+ else if(s.t==='col'){code=`A[, ${s.j+1}]`;out=pNum(A0.map(r=>r[s.j]));note='Fila vacía antes de la coma: columna completa.';hl=(i,j)=>j===s.j}
+ else{const k=s.k,i=(k-1)%2,j=Math.floor((k-1)/2);code=`A[${k}]`;out=pNum([A0[i][j]]);note=`Con un solo índice, R cuenta por columnas: los números pequeños muestran ese orden. A[${k}] es la fila ${i+1}, columna ${j+1}.`;hl=(a,b)=>a===i&&b===j}
+ $('axM').innerHTML=mtxHTML(A0,{hl,click:true,order:s.t==='lin',rowSel:s.t==='row'?s.i:-1,colSel:s.t==='col'?s.j:-1});$('axCode').textContent='A <- matrix(c(1,5,3,2,1,1), nrow = 2, ncol = 3)\n'+code;$('axOut').textContent=out;$('axNote').textContent=note;$('axKo').textContent=$('axK').value;
+ $('axM').querySelectorAll('.mc').forEach(b=>b.addEventListener('click',()=>{axSel={t:'cell',i:+b.dataset.i,j:+b.dataset.j};axR();markDone('m3')}));
+ $('axM').querySelectorAll('.mh[data-r]').forEach(b=>b.addEventListener('click',()=>{axSel={t:'row',i:+b.dataset.r};axR()}));
+ $('axM').querySelectorAll('.mh[data-c]').forEach(b=>b.addEventListener('click',()=>{axSel={t:'col',j:+b.dataset.c};axR()}))}
+$('axK').addEventListener('input',()=>{axSel={t:'lin',k:+$('axK').value};axR()});axR();
+
+/* ---------- M4 máscara ---------- */
+const A9=[[1,3,1],[5,2,9]];
+function mkR(){const k=+$('mkK').value;$('mkKo').textContent=k;const mask=A9.map(r=>r.map(v=>v>=k));const sel=[];for(let j=0;j<3;j++)for(let i=0;i<2;i++)if(mask[i][j])sel.push(A9[i][j]);
+ $('mkM').innerHTML=mtxHTML(A9,{hl:(i,j)=>mask[i][j],dim:(i,j)=>!mask[i][j]})+`<div style="margin-top:8px">${mtxHTML(mask,{hl:(i,j)=>mask[i][j]})}</div>`;
+ $('mkCode').textContent=`A[2,3] <- 9\nmayores <- A >= ${k}\nmayores\nA[mayores]`;$('mkOut').textContent=pMat(mask,true)+'\n'+pNum(sel);markDone('m4')}
+$('mkK').addEventListener('input',mkR);mkR();
+
+/* ---------- M5 álgebra ---------- */
+const M1=[[1,3],[1,5],[2,8]];
+const mm=(X,Y)=>X.map(r=>Y[0].map((_,j)=>r.reduce((s,v,k)=>s+v*Y[k][j],0)));
+const AL=[
+ ['A + 2','     [,1] [,2] [,3]\n[1,]    3    5    3\n[2,]    7    4   11','Suma 2 a cada casilla.',()=>A9.map(r=>r.map(v=>v+2))],
+ ['A * A','     [,1] [,2] [,3]\n[1,]    1    9    1\n[2,]   25    4   81','* multiplica casilla a casilla: NO es multiplicación matricial.',()=>A9.map(r=>r.map(v=>v*v))],
+ ['A %*% M1','     [,1] [,2]\n[1,]    6   26\n[2,]   25   97','Multiplicación matricial: (2 × 3) por (3 × 2) da 2 × 2. Toca una casilla del resultado.','mm'],
+ ['t(A)','     [,1] [,2]\n[1,]    1    5\n[2,]    3    2\n[3,]    1    9','La traspuesta cambia filas por columnas: de 2 × 3 a 3 × 2.',()=>A9[0].map((_,j)=>A9.map(r=>r[j]))],
+ ['M2 <- A %*% M1\ndet(M2)','[1] -68','det() calcula el determinante; solo existe para matrices cuadradas. 6·97 − 26·25 = −68.',()=>mm(A9,M1)],
+ ['solve(M2)','           [,1]        [,2]\n[1,] -1.4264706  0.38235294\n[2,]  0.3676471 -0.08823529','solve() entrega la matriz inversa. M2 %*% solve(M2) da la identidad (a veces con errores mínimos de redondeo, como 8.326673e-17 en el notebook).',()=>[[-1.4264706,0.38235294],[0.3676471,-0.08823529]]],
+ ['A * M1','Error in A * M1 : non-conformable arrays','Para * casilla a casilla las dos matrices deben tener la misma dimensión (2 × 3 vs 3 × 2).',null],
+ ['A %*% A','Error in A %*% A : non-conformable arguments','Para %*% las columnas de la primera (3) deben ser iguales a las filas de la segunda (2).',null],
+ ['det(A)',"Error in determinant.matrix(x, logarithm = TRUE, ...) : \n  'x' must be a square matrix",'A es 2 × 3: no es cuadrada y no tiene determinante.',null]];
+let alSel={r:0,c:0};
+function alShow(i){const p=AL[i];$('alCode').textContent=p[0];setOut('alOut',p[1]);$('alMsg').innerHTML=`<b>${esc(p[0].split('\n').pop())}</b>${p[2]}`;
+ if(p[3]==='mm'){const R=mm(A9,M1);const draw=()=>{const s=alSel;$('alViz').innerHTML=`<div class="mmx"><div><span class="lbl">A (2 × 3)</span>${mtxHTML(A9,{hl:(a)=>a===s.r})}</div><div><span class="lbl">M1 (3 × 2)</span>${mtxHTML(M1,{hl:(a,b)=>b===s.c})}</div><div><span class="lbl">Resultado (2 × 2)</span>${mtxHTML(R,{hl:(a,b)=>a===s.r&&b===s.c,click:true})}</div></div><p class="note">[${s.r+1},${s.c+1}] = ${A9[s.r].map((v,k)=>`${v}·${M1[k][s.c]}`).join(' + ')} = <b>${R[s.r][s.c]}</b></p>`;
+   $('alViz').querySelectorAll('.mmx > div:last-child .mc').forEach(b=>b.addEventListener('click',()=>{alSel={r:+b.dataset.i,c:+b.dataset.j};draw();markDone('m5')}))};draw()}
+ else if(p[3])$('alViz').innerHTML=`<span class="lbl">Resultado</span>${mtxHTML(p[3]())}`;else $('alViz').innerHTML=`<div class="callout"><b>No se puede</b>R detiene la ejecución con un error.</div>`}
+presets('alB',AL,alShow);
+
+/* ---------- M6 dimensiones ---------- */
+function dimR(){const[a,b,c,d]=['d1','d2','d3','d4'].map(id=>+$(id).value);['d1','d2','d3','d4'].forEach(id=>$(id+'o').textContent=$(id).value);const ok=b===c;
+ const f=$('dimFig'),W=f.clientWidth,H=150;if(!W)return;const u=Math.min(18,(W-120)/(b+d+d+2)),y0=(H-5*u)/2;
+ const rect=(x,r,cc,col,lab)=>{let s='';for(let i=0;i<r;i++)for(let j=0;j<cc;j++)s+=`<rect x="${x+j*u}" y="${y0+i*u}" width="${u-2}" height="${u-2}" rx="2" style="fill:${col};fill-opacity:.75"/>`;return s+`<text x="${x}" y="${y0-8}" style="fill:var(--muted);font:11px var(--font-mono)">${lab}</text>`};
+ let x=10,s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;s+=rect(x,a,b,'var(--accent)',`X ${a}×${b}`);x+=b*u+24;s+=`<text x="${x-17}" y="${y0+2.5*u}" style="fill:var(--ink);font:14px var(--font-mono)">%*%</text>`;x+=14;s+=rect(x,c,d,'var(--signal)',`Y ${c}×${d}`);x+=d*u+24;s+=`<text x="${x-14}" y="${y0+2.5*u}" style="fill:var(--ink);font:16px var(--font-mono)">=</text>`;x+=6;
+ s+=ok?rect(x,a,d,'var(--ok)',`${a}×${d}`):`<text x="${x}" y="${y0+2.5*u}" style="fill:var(--bad);font:600 14px var(--font-body)">✗</text>`;f.innerHTML=s+'</svg>';
+ const m=$('dimMsg');m.className='callout '+(ok?'ok':'');m.innerHTML=ok?`<b>Se puede</b>Columnas de X (${b}) = filas de Y (${c}). El resultado es de ${a} × ${d}.`:`<b>No se puede</b>Columnas de X (${b}) ≠ filas de Y (${c}). R responde: <code>Error in X %*% Y : non-conformable arguments</code>`;markDone('m6')}
+['d1','d2','d3','d4'].forEach(id=>$(id).addEventListener('input',dimR));watch($('dimFig'),dimR);
+
+/* ---------- M7 NA ---------- */
+var NAL;
+NAL=[['3 > 4','[1] FALSE','Comparación normal.'],['3 == "a"','[1] FALSE','R convierte 3 a texto y compara "3" con "a".'],['3 == NA','[1] NA','Comparar con un dato desconocido da un resultado desconocido.'],['NA == NA','[1] NA','Dos desconocidos no se pueden declarar iguales. Para detectar NA se usa is.na().'],['is.na(NA)','[1] TRUE','is.na() es la forma correcta de preguntar si falta un dato.'],['is.na(NaN)','[1] TRUE','NaN también cuenta como faltante para is.na().'],['is.na(Inf)','[1] FALSE','Inf es un número (infinito), no un dato faltante.'],['Inf > 1000000000','[1] TRUE','Inf es mayor que cualquier número finito.'],['1/0','[1] Inf','Dividir por cero un número positivo da infinito.'],['-1/0','[1] -Inf','Y un número negativo, menos infinito.'],['0/NA','[1] NA','Cualquier operación con NA da NA.'],['0/0','[1] NaN','Indefinido: “no es un número”.'],['Inf + Inf','[1] Inf','Infinito más infinito sigue siendo infinito.'],['Inf * 0','[1] NaN','Indefinido.'],['c(1, NULL, 3)','[1] 1 3','NULL es un objeto vacío: no ocupa posición en el vector.']];
+presets('naB',NAL,i=>{const P=NAL[i];$('naCode').textContent=P[0];$('naOut').textContent=P[1];$('naMsg').innerHTML=`<b>${esc(P[0])}</b>${P[2]}`;if(i>=10)markDone('m7')});
+
+/* ---------- M8 substr ---------- */
+const STR='Hola soy miguel';
+function ssR(){const a=+$('ssA').value,b=+$('ssB').value;$('ssAo').textContent=a;$('ssBo').textContent=b;
+ $('ssC').innerHTML=[...STR].map((ch,i)=>`<div class="cell2 ${i+1>=a&&i+1<=b?'on':''}" style="min-width:34px"><span class="bx" style="min-width:34px;padding:8px 4px;font-size:17px">${ch===' '?'␣':ch}</span><span class="ix">${i+1}</span></div>`).join('');
+ $('ssCode').textContent=`nchar("${STR}")\nsubstr("${STR}", start = ${a}, stop = ${b})`;$('ssOut').textContent=`[1] 15\n[1] "${a<=b?STR.slice(a-1,b):''}"`;markDone('m8')}
+['ssA','ssB'].forEach(id=>$(id).addEventListener('input',ssR));ssR();
+
+/* ---------- M9 texto ---------- */
+function txR(){const v=$('txV').value.split(',').map(s=>s.trim()).filter(s=>s.length),p=$('txP').value,r=$('txR').value;const vs='c('+v.map(s=>`"${s}"`).join(', ')+')';
+ $('txCode').textContent=`x <- ${vs}\nnchar(x)\ngrepl("${p}", x)\ngsub("${p}", "${r}", x)`;
+ if(!v.length){$('txOut').textContent='character(0)';return}
+ $('txOut').textContent=pNum(v.map(s=>[...s].length))+'\n'+(p?pLog(v.map(s=>s.includes(p))):'Error: el patrón está vacío')+'\n'+(p?pChr(v.map(s=>s.split(p).join(r))):'');markDone('m9')}
+['txV','txP','txR'].forEach(id=>$(id).addEventListener('input',txR));txR();
+
+/* ---------- M10 listas ---------- */
+const LW=[['num','1','numeric'],['pepito','"hola"','character'],['logy','TRUE','logical'],['vecstop','1 2 3','numeric']];
+const LSL=[['l[1]','$num\n[1] 1\n',0,'w','[ ] devuelve una lista con el slot 1 (el vagón completo).'],['class(l[1])','[1] "list"',0,'w','Por eso su clase es list.'],['l[[1]]','[1] 1',0,'c','[[ ]] devuelve el objeto guardado (el contenido del vagón).'],['class(l[[1]])','[1] "numeric"',0,'c','Su clase es la del objeto: numeric.'],['l["num"]','$num\n[1] 1\n',0,'w','También por nombre: [ ] sigue devolviendo una lista.'],['l[["num"]]','[1] 1',0,'c','[[ ]] por nombre devuelve el objeto.'],['l$pepito','[1] "hola"',1,'c','$ es la forma más fácil de pedir el objeto por nombre.'],['l$vecstop[2]','[1] 2',3,'c','Primero se obtiene el vector y luego su posición 2.'],['length(l)','[1] 4',-1,'w','Cantidad de slots de la lista.'],['names(l)','[1] "num"     "pepito"  "logy"    "vecstop"',-1,'n','Nombres de los slots.']];
+presets('lsB',LSL,i=>{const p=LSL[i];$('lsT').innerHTML=LW.map((w,k)=>`<div class="wag ${p[2]===k||p[2]===-1?(p[3]==='c'?'con':'on'):''} ${p[3]==='n'?'nm':''}"><span class="wn">$${w[0]}</span><span class="wc">${esc(w[1])}</span><span class="wt">${w[2]}</span></div>`).join('');$('lsCode').textContent='l <- list(num = 1, pepito = "hola", logy = TRUE, vecstop = c(1,2,3))\n'+p[0];$('lsOut').textContent=p[1];$('lsMsg').innerHTML=`<b>${esc(p[0])}</b>${p[4]}`;if(i===3)markDone('m10')});
+
+/* ---------- M11 data frame ---------- */
+const DFN=['armin','alfredo','paula','alejandro','claudio'];
+const DFL=[['df','  id    nombre\n1  1     armin\n2  2   alfredo\n3  3     paula\n4  4 alejandro\n5  5   claudio',()=>true],['names(df)','[1] "id"     "nombre"',(r,c)=>r<0],['dim(df)','[1] 5 2',()=>true],['class(df)','[1] "data.frame"',()=>false],['df$nombre','[1] "armin"     "alfredo"   "paula"     "alejandro" "claudio"  ',(r,c)=>c===1],['df[2, ]','  id  nombre\n2  2 alfredo',(r)=>r===1],['df[, 2]','[1] "armin"     "alfredo"   "paula"     "alejandro" "claudio"  ',(r,c)=>c===1],['df[df$id > 3, ]','  id    nombre\n4  4 alejandro\n5  5   claudio',(r)=>r>=3],['df$nombre[3]','[1] "paula"',(r,c)=>r===2&&c===1],['df[2, "nombre"]','[1] "alfredo"',(r,c)=>r===1&&c===1]];
+presets('dfB',DFL,i=>{const p=DFL[i],f=p[2];$('dfT').innerHTML=`<table class="t dft"><thead><tr><th></th><th class="${f(-1,0)?'on':''}">id</th><th class="${f(-1,1)?'on':''}">nombre</th></tr></thead><tbody>${DFN.map((n,r)=>`<tr><td class="mono">${r+1}</td><td class="${f(r,0)&&r>=0?'on':''}">${r+1}</td><td class="${f(r,1)?'on':''}">${n}</td></tr>`).join('')}</tbody></table>`;$('dfCode').textContent=p[0];$('dfOut').textContent=p[1];if(i>=7)markDone('m11')});
+
+/* ---------- M12 mini taller ---------- */
+let ptSeed=5,ptStep=0,P={};
+function ptGen(){const r=rng(ptSeed*104729);P.temp=Array.from({length:100},()=>21+8*gauss(r));P.dia=Array.from({length:100},(_,i)=>['L','M','W','J','V','S','D'][i%7]);P.est=Array.from({length:100},(_,i)=>i<34?'E1':i<68?'E2':'E3');P.ll=P.temp.map(t=>t<20)}
+function printDF(cols,head){const n=head;const names=Object.keys(cols);const fmt=names.map(k=>{const c=cols[k].slice(0,n);return typeof c[0]==='number'?numStr(cols[k]).slice(0,n):c.map(v=>typeof v==='boolean'?(v?'TRUE':'FALSE'):String(v))});
+ const w=names.map((k,j)=>Math.max(k.length,...fmt[j].map(s=>s.length)));const rw=String(n).length;let o=' '.repeat(rw)+' '+names.map((k,j)=>k.padStart(w[j])).join(' ');for(let i=0;i<n;i++)o+='\n'+String(i+1).padEnd(rw)+' '+fmt.map((c,j)=>c[i].padStart(w[j])).join(' ');return o}
+const PTS=[
+ ()=>[`temp <- rnorm(100, mean = 21, sd = 8)\ntemp\nmean(temp)\nmedian(temp)`,pNum(P.temp)+'\n'+pNum([P.temp.reduce((a,b)=>a+b,0)/100])+'\n'+pNum([med(P.temp)])],
+ ()=>[`dia <- rep(c("L","M","W","J","V","S","D"),\n           length.out = length(temp))\ndia`,pChr(P.dia)],
+ ()=>[`veces <- round(length(temp)/3) + 1   # 34\nest <- rep(c("E1","E2","E3"), each = veces,\n           length.out = length(temp))\nest`,pChr(P.est)],
+ ()=>[`lluvia <- temp < 20\nlluvia`,pLog(P.ll)],
+ ()=>[`precipitaciones <- data.frame(Dia_semana = dia,\n                              Temperatura = temp,\n                              Llueve = lluvia,\n                              Estacion = est)\nhead(precipitaciones)\ndim(precipitaciones)`,printDF({Dia_semana:P.dia,Temperatura:P.temp,Llueve:P.ll,Estacion:P.est},6)+'\n[1] 100   4']];
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+$('ptS').innerHTML=['Paso 1 · temp','Paso 2 · dia','Paso 3 · est','Paso 4 · lluvia','Paso 5 · data.frame'].map((t,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${t}</button>`).join('');
+function ptR(){const[c,o]=PTS[ptStep]();$('ptCode').textContent=c;$('ptOut').textContent=o;$('ptS').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===ptStep?'true':'false');b.classList.toggle('seen',j<ptStep)});$('ptPrev').disabled=ptStep===0;$('ptNext').disabled=ptStep===4;$('ptX').hidden=ptStep<4;if(ptStep===4){ptExplore();markDone('m12')}}
+function ptExplore(){const tl=P.temp.filter((t,i)=>P.ll[i]),mi=P.temp.indexOf(Math.min(...P.temp)),ma=P.temp.indexOf(Math.max(...P.temp)),del=P.dia.filter((d,i)=>d==='D'&&P.est[i]==='E3').length;
+ $('ptStats').innerHTML=`<div class="stat acc"><div class="l">Temp. promedio cuando llueve</div><div class="v">${fmtCL(tl.reduce((a,b)=>a+b,0)/tl.length,2)}</div></div><div class="stat"><div class="l">Día de la mínima</div><div class="v">${P.dia[mi]} (${fmtCL(P.temp[mi],1)})</div></div><div class="stat"><div class="l">Día de la máxima</div><div class="v">${P.dia[ma]} (${fmtCL(P.temp[ma],1)})</div></div><div class="stat"><div class="l">Filas tras eliminar domingos E3</div><div class="v">${100-del}</div></div>`;
+ const f=$('ptFig'),W=f.clientWidth,H=200;if(!W)return;const lo=Math.min(...P.temp,0),hi=Math.max(...P.temp,40),pl=30,X=i=>pl+i/99*(W-pl-10),Y=t=>H-18-(t-lo)/(hi-lo)*(H-30);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><line x1="${pl}" x2="${W-10}" y1="${Y(20)}" y2="${Y(20)}" style="stroke:var(--muted);stroke-dasharray:4 4"/><text x="${pl-4}" y="${Y(20)+4}" text-anchor="end" style="fill:var(--muted);font:11px var(--font-mono)">20</text>`;
+ [34,68].forEach(k=>s+=`<line x1="${X(k-.5)}" x2="${X(k-.5)}" y1="8" y2="${H-18}" style="stroke:var(--line)"/>`);['E1','E2','E3'].forEach((e,k)=>s+=`<text x="${X([17,51,84][k])}" y="${H-4}" text-anchor="middle" style="fill:var(--muted);font:11px var(--font-mono)">${e}</text>`);
+ P.temp.forEach((t,i)=>{const dE3=P.dia[i]==='D'&&P.est[i]==='E3';s+=`<circle cx="${X(i)}" cy="${Y(t)}" r="${dE3?5:3.5}" style="fill:${dE3?'var(--bad)':P.ll[i]?'var(--accent)':'var(--signal)'};stroke:var(--surface)"/>`});f.innerHTML=s+'</svg>'}
+$('ptS').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ptStep=+b.dataset.i;ptR()}));
+$('ptNext').addEventListener('click',()=>{ptStep=Math.min(4,ptStep+1);ptR()});$('ptPrev').addEventListener('click',()=>{ptStep=Math.max(0,ptStep-1);ptR()});$('ptNew').addEventListener('click',()=>{ptSeed++;ptGen();ptR()});
+ptGen();ptR();watch($('ptFig'),()=>{if(ptStep===4)ptExplore()});
+
+/* ---------- M13 if ---------- */
+function ifR(){const x=+$('ifX').value,vec=$('ifV').checked;$('ifXo').textContent=x;$('ifMsg').hidden=!vec;
+ const code=`x <- ${x}${vec?'\ny <- c(1, 4, 20)':''}\nif (x > ${vec?'y':'6'}) {\n  print("Sí, x es mayor a 6")\n} else {\n  print("Ups")\n}`;$('ifCode').textContent=code;
+ let out,br;if(vec){out=`Error in if (x > y) { : the condition has length > 1`;br='e'}else{br=x>6?'s':'n';out=br==='s'?'[1] "Sí, x es mayor a 6"':'[1] "Ups"'}
+ setOut('ifOut',out);const cond=vec?`x > y → ${[1,4,20].map(v=>x>v?'TRUE':'FALSE').join(' ')}`:`x > 6 → ${x>6?'TRUE':'FALSE'}`;
+ $('ifF').innerHTML=`<div class="node model"><span class="who">Condición</span><span class="mono">${cond}</span></div><span class="arrow">→</span><div class="node" style="${br==='s'?'border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)':'opacity:.45'}"><span class="who">Si es TRUE</span><span>print("Sí, x es mayor a 6")</span></div><div class="node" style="${br==='n'?'border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)':'opacity:.45'}"><span class="who">Si es FALSE (else)</span><span>print("Ups")</span></div>${br==='e'?'<div class="node" style="border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)"><span class="who">Error</span><span>La condición tiene 3 valores</span></div>':''}`;if(vec)markDone('m13')}
+['ifX','ifV'].forEach(id=>$(id).addEventListener('input',ifR));$('ifV').addEventListener('change',ifR);ifR();
+
+/* ---------- M14 ifelse ---------- */
+const IEA=[2,5,1,-2,10],IEB=[1,2,3,4,5];
+$('ieC').innerHTML=IEA.map((v,i)=>`<div class="ctl" style="flex:1 1 140px"><label for="ie${i}">a[${i+1}]</label><output id="ie${i}o">${v}</output><input type="range" id="ie${i}" min="-5" max="12" value="${v}"></div>`).join('');
+function ieR(){const a=IEA.map((_,i)=>+$('ie'+i).value);a.forEach((v,i)=>$('ie'+i+'o').textContent=v);const ok=a.map((v,i)=>v>=IEB[i]);
+ $('ieV').innerHTML=a.map((v,i)=>`<div class="cell2 ${ok[i]?'on':''}"><span class="nm">a ${v} ≥ b ${IEB[i]}</span><span class="bx" style="font-size:14px">${ok[i]?'Si se cumplió':'no se cumplió'}</span><span class="lg ${ok[i]?'t':'f'}">${ok[i]?'TRUE':'FALSE'}</span></div>`).join('');
+ $('ieCode').textContent=`a <- c(${a.join(', ')})\nb <- c(1, 2, 3, 4, 5)\nifelse(a >= b, "Si se cumplió", "no se cumplió")`;$('ieOut').textContent=pChr(ok.map(b=>b?'Si se cumplió':'no se cumplió'));markDone('m14')}
+IEA.forEach((_,i)=>$('ie'+i).addEventListener('input',ieR));ieR();
+
+/* ---------- M15 loops ---------- */
+function mkLoop(kind){const st=[];
+ if(kind==='for'){const v=[1,5,7,10];v.forEach(x=>st.push({vars:{x},out:`[1] ${x*10}`,note:`x toma el valor ${x}; se imprime x * 10.`}));st.push({vars:{x:10},out:null,note:'No quedan elementos en el vector: el for termina. x conserva su último valor.'});return{code:'for (x in c(1, 5, 7, 10)) {\n  print(x * 10)\n}',st}}
+ if(kind==='chr'){const v=['juan','pedro','horacio','miguel'];v.forEach(p=>st.push({vars:{p:`"${p}"`},out:`[1] "hola:  ${p}"`,note:'paste() une los textos con un espacio; como "hola: " ya termina en espacio, quedan dos.'}));st.push({vars:{p:'"miguel"'},out:null,note:'Fin del vector de palabras.'});return{code:'palabras <- c("juan", "pedro", "horacio", "miguel")\nfor (p in palabras) {\n  print(paste("hola: ", p))\n}',st}}
+ if(kind==='while'){for(let c=1;c<=5;c++)st.push({vars:{cont:c,'cont <= 5':'TRUE'},out:'[1] "lala"',note:`La condición se revisa ANTES de cada vuelta. Después de imprimir, cont pasa a ${c+1}.`});st.push({vars:{cont:6,'cont <= 5':'FALSE'},out:null,note:'cont vale 6: la condición es FALSE y el while termina.'});return{code:'cont <- 1\nwhile (cont <= 5) {\n  print("lala")\n  cont <- cont + 1\n}',st}}
+ for(let c=1;c<=5;c++)st.push({vars:{cont:c+1,'cont > 5':c+1>5?'TRUE':'FALSE'},out:'[1] "lala"',note:c+1>5?'cont > 5 es TRUE: se ejecuta break y el repeat termina.':'Se imprime, cont aumenta y el if revisa si hay que salir.'});return{code:'cont <- 1\nrepeat {\n  print("lala")\n  cont <- cont + 1\n  if (cont > 5) {\n    break\n  }\n}',st}}
+let LP,lpI=-1;
+function lpLoad(){LP=mkLoop(segVal($('lpS')));lpI=-1;lpR()}
+function lpR(){$('lpCode').textContent=LP.code;$('lpOut').textContent=LP.st.slice(0,lpI+1).map(s=>s.out).filter(Boolean).join('\n');const s=lpI>=0?LP.st[lpI]:null;
+ $('lpMem').innerHTML=s?Object.entries(s.vars).map(([k,v])=>`<div class="mv chg"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join(''):'<span class="empty">Aún no se ejecuta</span>';
+ $('lpNote').textContent=s?`Iteración ${Math.min(lpI+1,LP.st.length)} · ${s.note}`:'Pulsa “Siguiente iteración”.';$('lpStep').disabled=lpI>=LP.st.length-1;if(lpI>=LP.st.length-1)markDone('m15')}
+segInit($('lpS'),lpLoad);$('lpStep').addEventListener('click',()=>{lpI++;lpR()});$('lpAll').addEventListener('click',()=>{lpI=LP.st.length-1;lpR()});$('lpReset').addEventListener('click',()=>{lpI=-1;lpR()});lpLoad();
+
+/* ---------- M16 descriptivos ---------- */
+const SUMS={cty:['   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n   9.00   14.00   17.00   16.86   19.00   35.00 ','[1] 16.85897','[1] 17','[1] 18.11307','[1] 4.255946','[1] 0.2524439'],hwy:['   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  12.00   18.00   24.00   23.44   27.00   44.00 ','[1] 23.44017','[1] 24','[1] 35.45778','[1] 5.954643','[1] 0.2540358'],displ:['   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  1.600   2.400   3.300   3.472   4.600   7.000 ','[1] 3.471795','[1] 3.3','[1] 1.669158','[1] 1.291959','[1] 0.37213']};
+const q7=(s,p)=>{const h=(s.length-1)*p,lo=Math.floor(h);return s[lo]+(h-lo)*(s[Math.min(lo+1,s.length-1)]-s[lo])};
+function dsR(){const v=segVal($('dsV')),p=+$('dsP').value,x=DAT[v],s=[...x].sort((a,b)=>a-b),S=SUMS[v];$('dsPo').textContent=p+' %';
+ $('dsCode').textContent=`summary(mpg$${v})\nquantile(mpg$${v}, probs = ${p/100})\nmean(mpg$${v})\nmedian(mpg$${v})\nvar(mpg$${v})\nsd(mpg$${v})\nsd(mpg$${v}) / mean(mpg$${v})   # coef. de variación`;
+ const qv=Math.round(q7(s,p/100)*1e7)/1e7;$('dsOut').textContent=[S[0],printNamed([p+'%'],[qv]),...S.slice(1)].join('\n');drawHist($('dsH'),s);drawBox($('dsB'),s);markDone('m16')}
+function niceStep(range,k){const raw=range/k,m=10**Math.floor(Math.log10(raw));return[1,2,5,10].map(x=>x*m).find(x=>x>=raw-1e-12)}
+function drawHist(f,s){const W=f.clientWidth,H=f.clientHeight||210;if(!W)return;const k=Math.ceil(Math.log2(s.length)+1),st=niceStep(s[s.length-1]-s[0]||1,k),b0=Math.floor(s[0]/st+1e-9)*st,b1=Math.ceil(s[s.length-1]/st-1e-9)*st,nb=Math.max(1,Math.round((b1-b0)/st));const cnt=new Array(nb).fill(0);
+ s.forEach(v=>{let i=Math.ceil((v-b0)/st-1e-9)-1;if(i<0)i=0;if(i>=nb)i=nb-1;cnt[i]++});const pl=34,pr=10,pt=12,pb=26,cm=Math.max(...cnt),X=v=>pl+(v-b0)/(b1-b0)*(W-pl-pr),Y=c=>H-pb-c/cm*(H-pt-pb);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;[0,Math.round(cm/2),cm].forEach(c=>g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(c)}" y2="${Y(c)}" style="stroke:var(--grid)"/><text x="${pl-6}" y="${Y(c)+4}" text-anchor="end" style="fill:var(--muted);font:11px var(--font-mono)">${c}</text>`);
+ cnt.forEach((c,i)=>g+=`<rect x="${X(b0+i*st)+1}" y="${Y(c)}" width="${Math.max(1,X(b0+(i+1)*st)-X(b0+i*st)-2)}" height="${H-pb-Y(c)}" style="fill:var(--accent);fill-opacity:.75"/>`);
+ const labs=Array.from({length:nb+1},(_,i)=>b0+i*st).filter((_,i,a)=>W>=420?(a.length<=9||i%2===0):(i===0||i===a.length-1));labs.forEach(v=>g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" style="fill:var(--muted);font:11px var(--font-mono)">${+v.toFixed(2)}</text>`);f.innerHTML=g+'</svg>'}
+function drawBox(f,s){const W=f.clientWidth,H=f.clientHeight||210;if(!W)return;const q1=q7(s,.25),q2=q7(s,.5),q3=q7(s,.75),iqr=q3-q1,lo=s.find(v=>v>=q1-1.5*iqr),hi=[...s].reverse().find(v=>v<=q3+1.5*iqr),mn=s[0],mx=s[s.length-1],pt=14,pb=14,Y=v=>H-pb-(v-mn)/((mx-mn)||1)*(H-pt-pb),cx=W*.4,bw=Math.min(110,W*.3);
+ const lb=(v,t)=>W>=300?`<text x="${cx+bw/2+10}" y="${Y(v)+4}" style="fill:var(--muted);font:11px var(--font-mono)">${t} ${fmtCL(v,1)}</text>`:'';
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><line x1="${cx}" x2="${cx}" y1="${Y(hi)}" y2="${Y(q3)}" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="${cx}" x2="${cx}" y1="${Y(q1)}" y2="${Y(lo)}" style="stroke:var(--ink);stroke-dasharray:4 3"/><line x1="${cx-bw/4}" x2="${cx+bw/4}" y1="${Y(hi)}" y2="${Y(hi)}" style="stroke:var(--ink)"/><line x1="${cx-bw/4}" x2="${cx+bw/4}" y1="${Y(lo)}" y2="${Y(lo)}" style="stroke:var(--ink)"/><rect x="${cx-bw/2}" y="${Y(q3)}" width="${bw}" height="${Math.max(1,Y(q1)-Y(q3))}" style="fill:var(--surface);stroke:var(--ink)"/><line x1="${cx-bw/2}" x2="${cx+bw/2}" y1="${Y(q2)}" y2="${Y(q2)}" style="stroke:var(--accent);stroke-width:3"/>`+lb(q3,'Q3')+lb(q2,'mediana')+lb(q1,'Q1');
+ s.filter(v=>v<lo||v>hi).forEach(v=>g+=`<circle cx="${cx}" cy="${Y(v)}" r="3.5" style="fill:none;stroke:var(--bad);stroke-width:1.5"/>`);f.innerHTML=g+'</svg>'}
+segInit($('dsV'),dsR);$('dsP').addEventListener('input',dsR);watch($('dsH'),dsR);
+
+/* ---------- M17 media vs mediana ---------- */
+function mmR(){const z=+$('mmX').value,x=[2,4,6,8,z];$('mmXo').textContent=z;const mean=x.reduce((a,b)=>a+b,0)/5,md=6,sd=Math.sqrt(x.reduce((a,b)=>a+(b-mean)**2,0)/4);
+ $('mmS').innerHTML=`<div class="stat acc"><div class="l">mean(x)</div><div class="v">${fmtCL(mean,1)}</div></div><div class="stat ok"><div class="l">median(x)</div><div class="v">6</div></div><div class="stat"><div class="l">sd(x)</div><div class="v">${fmtCL(sd,2)}</div></div>`;
+ const f=$('mmF'),W=f.clientWidth,H=110;if(!W)return;const X=v=>16+v/200*(W-32);let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><line x1="16" x2="${W-16}" y1="60" y2="60" style="stroke:var(--line)"/>`;
+ x.forEach(v=>s+=`<circle cx="${X(v)}" cy="60" r="6" style="fill:var(--ink)"/>`);s+=`<line x1="${X(mean)}" x2="${X(mean)}" y1="24" y2="80" style="stroke:var(--accent);stroke-width:3"/><text x="${X(mean)+4}" y="20" style="fill:var(--accent);font:600 12px var(--font-body)">media</text><line x1="${X(6)}" x2="${X(6)}" y1="40" y2="96" style="stroke:var(--ok);stroke-width:3"/><text x="${X(6)+4}" y="106" style="fill:var(--ok);font:600 12px var(--font-body)">mediana</text>`;f.innerHTML=s+'</svg>';if(z>=100)markDone('m17')}
+$('mmX').addEventListener('input',mmR);watch($('mmF'),mmR);
+
+/* ---------- correlaciones ---------- */
+const pearson=(x,y)=>{const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sx+=(x[i]-mx)**2;sy+=(y[i]-my)**2}return sxy/Math.sqrt(sx*sy)};
+const ranks=x=>{const idx=x.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=new Array(x.length);for(let i=0;i<idx.length;){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const avg=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=avg;i=j+1}return r};
+const spearman=(x,y)=>pearson(ranks(x),ranks(y));
+const kendall=(x,y)=>{let c=0,d=0,tx=0,ty=0;const n=x.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=Math.sign(x[i]-x[j]),b=Math.sign(y[i]-y[j]);if(a&&b){a===b?c++:d++}else if(a&&!b)ty++;else if(!a&&b)tx++}return(c-d)/Math.sqrt((c+d+tx)*(c+d+ty))};
+const f4=v=>fmtCL(v,4);
+function crR(){const lim=+$('crF').value/10,full=lim>=7.1;$('crFo').textContent=full?'sin filtro':fmtCL(lim,1);const idx=DAT.displ.map((d,i)=>i).filter(i=>full||DAT.displ[i]<lim),x=idx.map(i=>DAT.displ[i]),y=idx.map(i=>DAT.hwy[i]);
+ const p=full?-0.76602:pearson(x,y),sp=full?-0.8266576:spearman(x,y),k=full?-0.6536974:kendall(x,y);
+ $('crS').innerHTML=`<div class="stat acc"><div class="l">Pearson</div><div class="v">${f4(p)}</div></div><div class="stat"><div class="l">Spearman</div><div class="v">${f4(sp)}</div></div><div class="stat"><div class="l">Kendall</div><div class="v">${f4(k)}</div></div><div class="stat"><div class="l">Autos</div><div class="v">${idx.length}</div></div>`;
+ const f=$('crFig'),W=f.clientWidth,H=300;if(!W)return;const pl=38,pb=30,X=v=>pl+(v-1.5)/5.7*(W-pl-12),Y=v=>H-pb-(v-10)/36*(H-pb-12);
+ const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2});const b=sxy/sxx,a=my-b*mx,x0=Math.min(...x),x1=Math.max(...x);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Dispersión displ vs hwy">`;[10,20,30,40].forEach(v=>s+=`<line x1="${pl}" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--muted);font:11px var(--font-mono)">${v}</text>`);
+ [2,3,4,5,6,7].forEach(v=>s+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle" style="fill:var(--muted);font:11px var(--font-mono)">${v}</text>`);
+ DAT.displ.forEach((d,i)=>{const on=full||d<lim;s+=`<circle cx="${X(d)}" cy="${Y(DAT.hwy[i])}" r="3.4" style="fill:${on?'var(--accent)':'var(--line)'};fill-opacity:${on?.55:.6}"/>`});
+ s+=`<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(a+b*x0)}" y2="${Y(a+b*x1)}" style="stroke:var(--signal);stroke-width:2.5"/><text x="${W-12}" y="${H-1}" text-anchor="end" style="fill:var(--muted);font:11px var(--font-mono)">displ →</text><text x="${pl}" y="10" style="fill:var(--muted);font:11px var(--font-mono)">hwy</text>`;f.innerHTML=s+'</svg>';if(!full)markDone('m18')}
+$('crF').addEventListener('input',crR);watch($('crFig'),crR);
+
+let rlSeed=3;
+function rlR(){const t=segVal($('rlS')),sd=+$('rlE').value/10;$('rlEo').textContent=fmtCL(sd,1);const r=rng(rlSeed*7907),x=Array.from({length:100},()=>gauss(r)),e=x.map(()=>gauss(r)*sd);
+ const F={lin:v=>1+3*v,cub:v=>1+3*v**3,u:v=>3*v*v,neg:v=>1-3*v,none:()=>0};const y=x.map((v,i)=>F[t](v)+e[i]);const p=pearson(x,y),s=spearman(x,y);
+ $('rlB').innerHTML=[['Pearson',p],['Spearman',s]].map(([n,v])=>`<div class="mbar" style="grid-template-columns:90px minmax(0,1fr) 70px"><span>${n}</span><div class="tr" style="height:16px"><div class="fi" style="width:${Math.abs(v)*100}%;background:${v<0?'var(--bad)':'var(--accent)'}"></div></div><span class="vv">${fmtCL(v,3)}</span></div>`).join('');
+ const M={lin:'Relación lineal: ambos coeficientes son altos y parecidos.',cub:'Relación monótona pero curva: Spearman (rangos) queda más alto que Pearson (lineal). Es lo que mostró la clase: 0,778 frente a 0,882.',u:'Relación fuerte en forma de U, pero no monótona: ambos coeficientes quedan cerca de 0. Que la correlación sea 0 no significa que no exista relación.',neg:'Relación inversa: los coeficientes son negativos.',none:'Sin relación: ambos coeficientes quedan cerca de 0.'};$('rlMsg').innerHTML=`<b>${{lin:'Lineal',cub:'Cúbica',u:'En U',neg:'Inversa',none:'Sin relación'}[t]}</b>${M[t]}`;
+ const f=$('rlFig'),W=f.clientWidth,H=260;if(!W)return;const xs=[Math.min(...x),Math.max(...x)],ys=[Math.min(...y),Math.max(...y)],X=v=>14+(v-xs[0])/(xs[1]-xs[0])*(W-28),Y=v=>H-14-(v-ys[0])/((ys[1]-ys[0])||1)*(H-28);
+ f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Dispersión simulada">${x.map((v,i)=>`<circle cx="${X(v)}" cy="${Y(y[i])}" r="3.5" style="fill:var(--accent);fill-opacity:.6"/>`).join('')}</svg>`;markDone('m19')}
+segInit($('rlS'),rlR);$('rlE').addEventListener('input',rlR);$('rlN').addEventListener('click',()=>{rlSeed++;rlR()});watch($('rlFig'),rlR);
+
+const MTV=['mpg','disp','hp','drat','wt','qsec'],MT=MTV.map(k=>DAT.mt.map(r=>r[k]));
+const MTD={mpg:'rendimiento (millas por galón)',disp:'cilindrada',hp:'potencia (hp)',drat:'relación del eje trasero',wt:'peso (miles de libras)',qsec:'tiempo en 1/4 de milla'};
+function cpR(){const m=segVal($('cpS')),fn=m==='pearson'?pearson:spearman,C=MTV.map((_,i)=>MTV.map((_,j)=>fn(MT[i],MT[j])));const f=$('cpFig'),W=Math.min(f.clientWidth,460);if(!W)return;const pl=48,cs=(W-pl)/6;
+ let s=`<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="Matriz de correlación">`;MTV.forEach((v,i)=>{s+=`<text x="${pl+i*cs+cs/2}" y="${pl-10}" text-anchor="middle" style="fill:var(--ink);font:12px var(--font-mono)">${v}</text><text x="${pl-6}" y="${pl+i*cs+cs/2+4}" text-anchor="end" style="fill:var(--ink);font:12px var(--font-mono)">${v}</text>`});
+ C.forEach((r,i)=>r.forEach((v,j)=>{s+=`<rect x="${pl+j*cs}" y="${pl+i*cs}" width="${cs}" height="${cs}" style="fill:none;stroke:var(--line)"/><circle class="cpc" data-i="${i}" data-j="${j}" cx="${pl+j*cs+cs/2}" cy="${pl+i*cs+cs/2}" r="${Math.max(2,Math.abs(v)*(cs/2-3))}" style="fill:${v<0?'var(--bad)':'var(--accent)'};fill-opacity:${.25+.7*Math.abs(v)};cursor:pointer"/>`}));
+ f.innerHTML=s+'</svg>';f.querySelectorAll('.cpc').forEach(c=>c.addEventListener('click',()=>{const i=+c.dataset.i,j=+c.dataset.j,v=C[i][j];$('cpT').textContent=`cor(${MTV[i]}, ${MTV[j]}) = ${fmtCL(v,7)}`;$('cpD').textContent=i===j?'Cada variable consigo misma: siempre 1.':`${v<0?'Inversa':'Directa'} y ${Math.abs(v)>=.7?'fuerte':Math.abs(v)>=.4?'moderada':'débil'}: ${MTD[MTV[i]]} frente a ${MTD[MTV[j]]}.`;markDone('m20')}))}
+segInit($('cpS'),cpR);watch($('cpFig'),cpR);
+
+/* ---------- ejercicios ---------- */
+const EX=[
+ [1,'¿Qué matriz devuelve este código?','matrix(c(1,5,3,2,1,1), nrow = 2, ncol = 3, byrow = TRUE)','mc',['1 3 1 / 5 2 1','1 5 3 / 2 1 1','1 2 / 5 1 / 3 1','Error: faltan datos'],1,'     [,1] [,2] [,3]\n[1,]    1    5    3\n[2,]    2    1    1','Con byrow = TRUE R llena fila por fila: la primera fila recibe 1, 5, 3 y la segunda 2, 1, 1. Con byrow = FALSE (por defecto) llenaría por columnas: 1 3 1 / 5 2 1.','Es como llenar una caja de huevos: por filas (de izquierda a derecha) o por columnas (de arriba hacia abajo).','m1'],
+ [1,'Con A <- matrix(c(1,5,3,2,1,1), nrow = 2, ncol = 3), ¿qué devuelve A[3]?','A[3]','mc',['[1] 3','[1] 1','[1] 5','Error: falta la columna'],0,'[1] 3','Con un solo índice R recorre la matriz por columnas: A[1] = 1, A[2] = 5, A[3] = 3. Por eso el notebook dice “así no”: para fila y columna se usa A[1, 2].','Si numeras los huevos bajando por cada columna, el tercero es el de arriba de la segunda columna.','m3'],
+ [1,'Predice las dos salidas (A sin modificar).','A[2, ]\nA[, 3]','open',null,null,'[1] 5 2 1\n[1] 1 1','A[2, ] es la fila 2 completa; A[, 3] es la columna 3 completa. El lado vacío de la coma significa “todo”.','Pides “toda la segunda repisa” o “todo lo que está en la tercera columna del estante”.','m3'],
+ [1,'¿Qué devuelve dim(A)[7]?','dim(A)[7]','mc',['[1] 3','[1] 2','[1] NA','Error: índice fuera de rango'],2,'[1] NA','dim(A) es el vector c(2, 3). La posición 7 no existe, y en un vector R devuelve NA en lugar de error.','Pides el cajón 7 de un mueble con 2 cajones: vuelves con las manos vacías.','m2'],
+ [1,'Este código da error. ¿Por qué?','u1 <- cbind(A, c1)   # 2x4\nu2 <- rbind(A, f1)   # 3x3\nrbind(u1, u2)','open',null,null,'Error in rbind(u1, u2) : number of columns of matrices must match (see arg 2)','rbind() apila filas, y para eso ambas matrices deben tener la misma cantidad de columnas. u1 tiene 4 y u2 tiene 3.','No puedes apilar una bandeja de 4 vasos de ancho sobre una de 3.','m2'],
+ [1,'Con A (2 × 3, con el 9) y M1 (3 × 2), ¿cuál afirmación es correcta?','A * M1\nA %*% M1','mc',['Ambas dan la misma matriz 2 × 2','A * M1 da error y A %*% M1 da una matriz 2 × 2','A * M1 da 2 × 2 y A %*% M1 da error','Ambas dan error'],1,'Error in A * M1 : non-conformable arrays\n     [,1] [,2]\n[1,]    6   26\n[2,]   25   97','* opera casilla a casilla y exige la misma dimensión (2 × 3 ≠ 3 × 2). %*% es multiplicación matricial: columnas de A (3) = filas de M1 (3), resultado 2 × 2.','* es multiplicar cada fruta por su pareja exacta; %*% es combinar filas con columnas.','m5'],
+ [1,'Con C <- matrix(c(1,2,3,4), nrow = 2, ncol = 2), predice las salidas.','det(C)\nsolve(C)','open',null,null,'[1] -2\n     [,1] [,2]\n[1,]   -2  1.5\n[2,]    1 -0.5','C es 1 3 / 2 4 (llenada por columnas). det = 1·4 − 3·2 = −2. solve() da la inversa; C %*% solve(C) devuelve la identidad.','La inversa es el “deshacer” de una matriz: multiplicarlas te devuelve al punto de partida.','m5'],
+ [2,'¿Qué imprime NA == NA?','NA == NA','mc',['[1] TRUE','[1] FALSE','[1] NA','Error'],2,'[1] NA','Comparar dos valores desconocidos da un resultado desconocido. Para saber si un valor es NA se usa is.na().','Si no sabes cuántas manzanas hay en dos cajas cerradas, no puedes afirmar que tienen las mismas.','m7'],
+ [2,'Predice las cuatro salidas.','0/0\n1/0\nInf * 0\nis.na(NaN)','open',null,null,'[1] NaN\n[1] Inf\n[1] NaN\n[1] TRUE','0/0 e Inf*0 son indefinidos (NaN); 1/0 es infinito. is.na() considera NaN como faltante.','Repartir 0 manzanas entre 0 personas no tiene respuesta definida.','m7'],
+ [2,'¿Qué devuelve mean(v)?','v <- c(1, NA, 3, NA)\nmean(v)','mc',['[1] 2','[1] NA','[1] 1','Error'],1,'[1] NA','Cualquier operación con NA da NA. Para ir más allá (no está en los notebooks): mean(v, na.rm = TRUE) ignora los NA y da 2; sum(is.na(v)) cuenta los faltantes (2).','Si una de las cajas no se pesó, no puedes dar el peso promedio de todas.','m7'],
+ [2,'Predice la salida.','substr("Hola soy miguel", start = 2, stop = 6)','open',null,null,'[1] "ola s"','Toma los caracteres de la posición 2 a la 6, contando el espacio: o-l-a-espacio-s.','Cortas una baguette desde el centímetro 2 hasta el 6.','m8'],
+ [2,'Predice las salidas del ejemplo de fechas.','fecha <- gsub("-", "", c("2019-05-15", "2019-05-29"))\nfecha_char <- substr(fecha, 1, 6)\nfecha_char\ntypeof(as.numeric(fecha_char))','open',null,null,'[1] "201905" "201905"\n[1] "double"','gsub() elimina los guiones, substr() toma año y mes (6 primeros caracteres) y as.numeric() convierte el texto en número, que ya se puede usar en cálculos.','Primero sacas los separadores, luego cortas lo que necesitas y al final lo pasas a la balanza.','m9'],
+ [2,'Después de M[1,1] <- "a", ¿de qué tipo queda la matriz M <- matrix(c(1,2,3,4), ncol = 2)?','M <- matrix(c(1,2,3,4), ncol = 2)\nM[1,1] <- "a"\ntypeof(M)','mc',['"double"','"character"','"list"','Error: tipos distintos'],1,'[1] "character"','Una matriz guarda un solo tipo. Al asignar texto, R convierte toda la matriz a character. Por eso se necesitan las listas.','Si en una caja de huevos pones un papel, la caja pasa a ser “caja de cosas”.','m10'],
+ [2,'Con l <- list(num = 1, pepito = "hola"), ¿qué devuelven class(l[1]) y class(l[[1]])?','class(l[1])\nclass(l[[1]])','mc',['"numeric" y "numeric"','"list" y "numeric"','"list" y "list"','"numeric" y "list"'],1,'[1] "list"\n[1] "numeric"','[ ] devuelve una sublista (el vagón); [[ ]] devuelve el objeto guardado (el contenido).','l[1] es la bolsa con la manzana; l[[1]] es la manzana.','m10'],
+ [3,'Con df <- data.frame(id = 1:5, nombre = c("armin","alfredo","paula","alejandro","claudio")), predice la salida.','df[df$id > 3, ]','open',null,null,'  id    nombre\n4  4 alejandro\n5  5   claudio','La condición df$id > 3 selecciona filas; la columna vacía después de la coma significa “todas las columnas”.','Filtras la lista del curso: solo quienes tienen número mayor a 3.','m11'],
+ [3,'¿Qué devuelve dim(df)?','dim(df)','mc',['[1] 2 5','[1] 5 2','[1] 10','[1] 5'],1,'[1] 5 2','dim() entrega filas y columnas: 5 filas (personas) y 2 columnas (id y nombre).','Una planilla de 5 filas y 2 columnas.','m11'],
+ [3,'¿Qué ocurre en R 4.3?','x <- 10\ny <- c(1, 4, 20)\nif (x > y) {\n  print("Sí")\n} else {\n  print("Ups")\n}','mc',['Imprime "Sí" (usa el primer valor)','Imprime "Ups"','Error: the condition has length > 1','Imprime "Sí" "Sí" "Ups"'],2,'Error in if (x > y) { : the condition has length > 1','x > y da tres valores (TRUE TRUE FALSE). Desde R 4.2.0 if exige un solo valor lógico y da error. En versiones anteriores solo avisaba y usaba el primero, como dice el comentario del notebook. Para varios valores se usa ifelse().','A la pregunta “¿esta fruta está madura?” no puedes responder con tres frutas a la vez.','m13'],
+ [3,'Predice la salida.','ifelse(c(15, 22, 19, 30) >= 20, FALSE, TRUE)','open',null,null,'[1]  TRUE FALSE  TRUE FALSE','ifelse evalúa cada posición: si la temperatura es ≥ 20 devuelve FALSE (no llueve), si no, TRUE. Es la idea de la columna Llueve del mini taller.','Revisas cada día por separado y anotas “llueve” o “no llueve”.','m14'],
+ [3,'¿Cuál es la diferencia en la salida?','for (x in c(1, 5, 7, 10)) print(x * 10)\nc(1, 5, 7, 10) * 10','mc',['Ninguna','El for imprime 4 líneas; el vector, una sola línea con 4 valores','El for da error','El vector da error'],1,'[1] 10\n[1] 50\n[1] 70\n[1] 100\n[1]  10  50  70 100','El for ejecuta print() cuatro veces. La multiplicación vectorizada hace el mismo cálculo de una vez y entrega un vector.','Pesar las frutas una por una o ponerlas todas juntas en una balanza que muestra cada peso.','m15'],
+ [3,'¿Qué valor tiene i al final?','i <- 0\nwhile (i < 10) i <- i + 3\ni','open',null,null,'[1] 12','i pasa por 0, 3, 6, 9 y 12. Con 9 la condición es TRUE y suma 3; con 12 la condición es FALSE y el loop termina.','Subes la escalera de 3 en 3 hasta pasar el peldaño 10.','m15'],
+ [3,'Desafío: usando for, calcula la suma de los números del 1 al 5 y guárdala en s.','# escribe tu código aquí','open',null,null,'s <- 0\nfor (i in 1:5) {\n  s <- s + i\n}\ns\n\n# Salida en R:\n[1] 15\n\n# Versión vectorizada: sum(1:5)','Se parte con s = 0 y en cada vuelta se suma i. En R también se puede hacer sin loop con sum(1:5).','Vas echando manzanas al canasto una por una y al final cuentas cuántas hay.','m15'],
+ [3,'Desafío (mini taller): con el data frame precipitaciones, calcula la temperatura promedio cuando llovió, el día de la mínima temperatura y elimina los domingos de la estación E3.','# escribe tu código aquí','open',null,null,'mean(precipitaciones$Temperatura[precipitaciones$Llueve])\n\nprecipitaciones$Dia_semana[which.min(precipitaciones$Temperatura)]\n\nprecipitaciones <- precipitaciones[\n  !(precipitaciones$Estacion == "E3" &\n    precipitaciones$Dia_semana == "D"), ]\n\n# Los resultados dependen de la muestra generada con rnorm()','Filtro lógico dentro de [ ], which.min() para la posición del mínimo y ! para negar la condición combinada con &. Puedes comparar con los valores del simulador M12 (con sus propios datos).','Separas los días lluviosos, buscas el más frío y sacas de la planilla las mediciones de los domingos en que el sensor E3 falla.','m12'],
+ [4,'¿Qué devuelven mean() y median()?','x <- c(2, 4, 6, 8, 100)\nmean(x)\nmedian(x)','mc',['24 y 6','6 y 24','24 y 24','6 y 6'],0,'[1] 24\n[1] 6','La media suma todo y divide (120 / 5 = 24): el 100 la arrastra. La mediana es el valor central ordenado (6) y no se ve afectada por el extremo.','Si en una sala entra alguien muy alto, el promedio de estatura sube, pero la persona del medio sigue siendo la misma.','m17'],
+ [4,'Predice la salida.','quantile(c(2, 4, 6, 8, 10))','open',null,null,'  0%  25%  50%  75% 100% \n   2    4    6    8   10 ','Sin probs, quantile() entrega mínimo (0 %), cuartiles y máximo (100 %).','Ordenas 5 frutas por peso y miras las de las posiciones clave.','m16'],
+ [4,'Según el coeficiente de variación de la clase, ¿qué variable de mpg es relativamente más dispersa?','sd(mpg$cty) / mean(mpg$cty)\nsd(mpg$hwy) / mean(mpg$hwy)','mc',['cty, porque su sd es menor','hwy, aunque la diferencia es muy pequeña','Son exactamente iguales','No se puede comparar porque tienen distinta media'],1,'[1] 0.2524439\n[1] 0.2540358','hwy tiene CV 0,2540 y cty 0,2524: hwy es apenas más disperso en relación con su media. El CV existe justamente para comparar conjuntos con distinta escala.','Comparar cuánto varía el peso de sandías y de uvas en proporción a su tamaño, no en gramos.','m16'],
+ [4,'¿Qué devuelve esta correlación?','cor(c(1, 2, 3, 4), c(8, 6, 4, 2))','mc',['[1] 1','[1] -1','[1] 0','[1] -0.5'],1,'[1] -1','Los puntos forman una recta descendente perfecta: correlación lineal inversa máxima.','Mientras más frutas comes, menos quedan en el canasto, siempre al mismo ritmo.','m18'],
+ [4,'¿Por qué Spearman da 1 y Pearson no?','cor(1:10, (1:10)^3)\ncor(1:10, (1:10)^3, method = "spearman")','mc',['Porque Spearman siempre es mayor','Porque la relación es monótona pero no lineal','Porque Pearson tiene un error de cálculo','Porque los datos tienen NA'],1,'[1] 0.9283912\n[1] 1','x³ siempre crece cuando x crece (monótona), pero no en línea recta. Pearson mide linealidad; Spearman usa rangos y detecta el orden perfecto.','Las frutas más grandes siempre pesan más, aunque no en proporción exacta: el orden coincide perfecto.','m19'],
+ [4,'¿Qué devuelve y qué significa?','cor(-5:5, (-5:5)^2)','mc',['[1] 1: relación perfecta','[1] 0: no hay ninguna relación entre las variables','[1] 0: no hay relación lineal, aunque sí existe una relación (en U)','[1] -1: relación inversa'],2,'[1] 0','y = x² es una relación perfecta en forma de U, pero la mitad sube y la otra baja: la correlación lineal se anula. Correlación 0 no implica independencia; por eso hay que graficar.','Una pelota que sube y baja: altura y tiempo están relacionados, pero no en línea recta.','m19'],
+ [4,'Desafío (tarea de la clase): análisis descriptivo de mtcars$mpg y su correlación con wt (peso). Interpreta los resultados.','# escribe tu código aquí','open',null,null,'data(mtcars)\nsummary(mtcars$mpg)\nsd(mtcars$mpg)\nsd(mtcars$mpg) / mean(mtcars$mpg)\ncor(mtcars$mpg, mtcars$wt)\ncor(mtcars$mpg, mtcars$wt, method = "spearman")\n\n# Salida en R:\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  10.40   15.43   19.20   20.09   22.80   33.90 \n[1] 6.026948\n[1] 0.2999881\n[1] -0.8676594\n[1] -0.886422','Rendimiento medio de 20,09 millas por galón (mediana 19,2), con dispersión relativa cercana al 30 %. La correlación con el peso es fuerte e inversa (Pearson −0,868; Spearman −0,886): en estos datos, los autos más pesados rinden menos.','Las mochilas más cargadas te dejan caminar menos distancia.','m20']];
+const SIMN={m1:'M1',m2:'M2',m3:'M3',m5:'M5',m7:'M7',m8:'M8',m9:'M9',m10:'M10',m11:'M11',m12:'M12',m13:'M13',m14:'M14',m15:'M15',m16:'M16',m17:'M17',m18:'M18',m19:'M19',m20:'M20'};
+const hl=c=>esc(c).replace(/(#.*)$/gm,'<span class="c">$1</span>').replace(/(&quot;[^&\n]*?&quot;)/g,'<span class="s">$1</span>');
+const blocks={1:$('b1'),2:$('b2'),3:$('b3'),4:$('b4')};
+EX.forEach((e,i)=>{const n=i+1,[blk,q,code,type,opts,ok,out,ans,peras,sim]=e;const isCodeQ=code.startsWith('# escribe');
+ blocks[blk].insertAdjacentHTML('beforeend',`<article class="q" id="e${n}"><div class="qh"><span class="qn">E${n}</span><span class="chip sig">${type==='mc'?'Alternativas':isCodeQ?'Desafío de código':'Predice la salida'}</span><span class="sp"></span>${sim?`<a class="btn small" href="#${sim}">Simulador ${SIMN[sim]}</a>`:''}</div>
+ <p class="qt">${esc(q)}</p>${isCodeQ?'':`<pre class="code" style="margin-top:12px">${hl(code)}</pre>`}
+ <div class="lab">${type==='mc'?`<div class="opts">${opts.map((o,j)=>`<button data-j="${j}" style="text-align:left">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`:`<label class="lbl" for="p${n}">${isCodeQ?'Tu código':'Tu predicción'}</label><textarea class="pred" id="p${n}" placeholder="${isCodeQ?'Escribe aquí tu solución…':'Escribe lo que crees que imprimirá R…'}"></textarea>`}</div>
+ <div class="answers"><details class="ans"><summary>Respuesta esperada</summary><div class="body"><pre class="out${/^Error/.test(out)?' err':''}">${esc(out)}</pre><p>${esc(ans)}</p></div></details><details class="peras"><summary>Explicación con peras y manzanas</summary><div class="body"><p>${esc(peras)}</p></div></details></div>
+ <div class="defnote">Respuestas ocultas · modo interrogación activo</div></article>`);
+ const art=$('e'+n);
+ if(type==='mc'){const fb=art.querySelector('.fb');art.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.j,good=j===ok;art.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(good?'right':'wrong');fb.className='fb '+(good?'ok':'bad');fb.textContent=good?'✓ Correcto. Abre la respuesta para ver la explicación.':'✗ No es esa. Inténtalo otra vez o revisa el simulador.';if(good)markDone('e'+n)}))}
+ art.querySelector('details.ans').addEventListener('toggle',ev=>{if(ev.target.open)markDone('e'+n)})});
+
+buildNav();
+}
+</script>
+</body>
+</html>

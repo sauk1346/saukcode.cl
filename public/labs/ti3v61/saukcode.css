@@ -376,3 +376,15 @@ article.qa.st-rep{box-shadow:inset 4px 0 0 var(--warn),4px 4px 0 var(--shadow-ha
 @media (pointer:coarse){.qa-topics button{min-height:40px}}
 .qa-h .chip,.qh .chip{white-space:normal;max-width:100%}
 article.qa,article.q{min-width:0}
+
+/* =====================================================================
+   Simuladores de R (html.sk-sim): una sola página; recuperan el índice
+   lateral y el buscador que la portada del laboratorio oculta
+   ===================================================================== */
+html.sk-sim #reading-progress{display:flex}
+html.sk-sim .top{padding:14px 16px 16px;margin-top:10px;border-bottom:8px solid transparent}
+html.sk-sim .toolbar{border-top:0;margin-top:14px}
+html.sk-sim .toolbar .grow{display:block!important}
+html.sk-sim .app{grid-template-columns:200px minmax(0,1fr)}
+html.sk-sim nav.rail{display:block}
+@media (max-width:900px){html.sk-sim .app{grid-template-columns:minmax(0,1fr)}html.sk-sim nav.rail{display:none}html.sk-sim .toolbar{flex-wrap:wrap}}
