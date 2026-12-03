@@ -203,11 +203,6 @@
   color: var(--background);
 }
 
-.selected .calendarioEvent {
-  background: color-mix(in srgb, var(--background) 25%, transparent);
-  color: var(--background);
-}
-
 /* CASO ESPECIAL: Si un día es HOY Y ESTÁ SELECCIONADO */
 .calendarioDay.today.selected {
   background: var(--warning);
@@ -241,16 +236,13 @@
   text-overflow: ellipsis;
 }
 
-/* Hoy conserva el color del ramo en las dos fases del intermitente. Un filete
-   del color de fondo separa el chip aunque su color coincida con el del día
-   (programación = primario). Hoy y seleccionado a la vez: el chip se neutraliza. */
-.today:not(.selected) .calendarioEvent {
+/* Hoy y el día seleccionado tienen fondo de color pleno: el chip conserva el
+   color del ramo y un borde fino del color de fondo lo separa aunque coincidan
+   (programación = primario, el fondo de hoy; base de datos = verde, el del
+   seleccionado). */
+.today .calendarioEvent,
+.selected .calendarioEvent {
   box-shadow: inset 0 0 0 1px var(--background);
-}
-
-.today.selected .calendarioEvent {
-  background: color-mix(in srgb, var(--background) 25%, transparent);
-  color: var(--background);
 }
 
 .eventIndicator {
