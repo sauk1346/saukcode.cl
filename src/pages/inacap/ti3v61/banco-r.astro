@@ -168,6 +168,7 @@ const vecinos = (r) => {
             <div class="br-ruleta-ctl">
               <button type="button" class="br-btn pixel-press" id="br-girar">Girar la ruleta</button>
               <button type="button" class="br-btn br-btn-2 pixel-press" id="br-otra" disabled>Otra del mismo tema</button>
+              <label class="br-toggle"><input type="checkbox" id="br-sonido" checked /> Sonido de la ruleta</label>
               <p class="br-resultado" id="br-resultado" aria-live="polite">Presiona «Girar la ruleta» para empezar.</p>
               <p class="br-muted" id="br-prac-info"></p>
             </div>
@@ -378,39 +379,82 @@ const vecinos = (r) => {
         btnCentro.disabled = off;
         btnOtra.disabled = off || !temaActual || poolDe(temaActual.lam).length < 2;
       }
+      // Sonido: un clic (ruido filtrado y corto) cada vez que un borde de sector
+      // pasa bajo el puntero, así los clics se espacian solos al frenar.
+      var audio = null, ruido = null;
+      var sonido = document.getElementById('br-sonido');
+      try { if (localStorage.getItem('br-sonido') === '0') sonido.checked = false; } catch (e) {}
+      sonido.addEventListener('change', function () {
+        try { localStorage.setItem('br-sonido', sonido.checked ? '1' : '0'); } catch (e) {}
+      });
+      function prepararAudio() {
+        if (!sonido.checked) return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audio) {
+          audio = new AC();
+          ruido = audio.createBuffer(1, Math.floor(audio.sampleRate * 0.03), audio.sampleRate);
+          var d = ruido.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+        }
+        if (audio.state === 'suspended') audio.resume();
+      }
+      function clic(fuerza) {
+        if (!audio || !sonido.checked) return;
+        var t = audio.currentTime;
+        var src = audio.createBufferSource();
+        src.buffer = ruido;
+        var filtro = audio.createBiquadFilter();
+        filtro.type = 'bandpass';
+        filtro.frequency.value = 2600 + Math.random() * 400;
+        filtro.Q.value = 4;
+        var vol = audio.createGain();
+        vol.gain.setValueAtTime(0.5 * fuerza, t);
+        vol.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+        src.connect(filtro); filtro.connect(vol); vol.connect(audio.destination);
+        src.start(t);
+      }
+      // Frenado: velocidad que decae suave hasta cero (ease-out de cuarto grado)
+      var DURACION = 4600;
+      function frenado(x) { return 1 - Math.pow(1 - x, 4); }
       function girar() {
         if (girando) return;
         if (!sectores.length) { resultado.textContent = 'Ningún tema tiene preguntas con estos filtros.'; return; }
         var n = sectores.length, paso = 360 / n, k = Math.floor(Math.random() * n), tema = sectores[k];
         // Ángulo del sector elegido (con un desvío para no caer siempre al centro)
         var c = k * paso + paso / 2 + (Math.random() - 0.5) * paso * 0.7;
-        var actual = ((giro % 360) + 360) % 360;
-        giro += 360 * 5 + (((360 - c - actual) % 360) + 360) % 360;
+        var desde = giro, actual = ((giro % 360) + 360) % 360;
+        var hasta = giro + 360 * 5 + (((360 - c - actual) % 360) + 360) % 360;
         sectores.forEach(function (s) { s.forma.classList.remove('gana'); });
         girando = true;
         botones(true);
         resultado.textContent = 'Girando…';
-        var hecho = false;
+        slot.innerHTML = '';
+        info.textContent = '';
+        prepararAudio();
         function fin() {
-          if (hecho) return;
-          hecho = true;
-          rueda.removeEventListener('transitionend', fin);
+          giro = hasta;
+          rueda.style.transform = 'rotate(' + giro + 'deg)';
           girando = false;
           if (pendiente) { pendiente = false; armar(); }
           else tema.forma.classList.add('gana');
           temaActual = tema;
           sacar();
         }
-        if (quieto.matches) {
-          rueda.style.transition = 'none';
-          rueda.style.transform = 'rotate(' + giro + 'deg)';
-          fin();
-          return;
+        if (quieto.matches) { fin(); return; }
+        var t0 = null, borde = Math.floor(desde / paso);
+        function cuadro(ahora) {
+          if (t0 === null) t0 = ahora;
+          var x = Math.min((ahora - t0) / DURACION, 1);
+          var a = desde + (hasta - desde) * frenado(x);
+          rueda.style.transform = 'rotate(' + a + 'deg)';
+          var b = Math.floor(a / paso);
+          // Como mucho un clic por cuadro: al inicio pasan varios bordes a la vez
+          if (b !== borde) { borde = b; clic(0.6 + 0.4 * x); }
+          if (x < 1) requestAnimationFrame(cuadro);
+          else fin();
         }
-        rueda.style.transition = '';
-        rueda.style.transform = 'rotate(' + giro + 'deg)';
-        rueda.addEventListener('transitionend', fin);
-        setTimeout(fin, 4600); // por si transitionend no llega (pestaña oculta)
+        requestAnimationFrame(cuadro);
       }
       function limpiar(msg) {
         slot.innerHTML = '';
@@ -855,7 +899,6 @@ const vecinos = (r) => {
     display: block;
     width: 100%;
     height: 100%;
-    transition: transform 4.2s cubic-bezier(0.12, 0.7, 0.18, 1);
   }
   .br-sector {
     stroke: var(--foreground);
@@ -940,11 +983,6 @@ const vecinos = (r) => {
     opacity: 0.5;
     cursor: not-allowed;
     box-shadow: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .br-rueda {
-      transition: none;
-    }
   }
   .br-btn {
     font: inherit;
