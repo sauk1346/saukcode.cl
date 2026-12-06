@@ -181,8 +181,8 @@ const courseData = {
       date: 'Mar 17, Nov 2026', 
       description: [
         {
-          text: 'no asistí',
-          strikethrough: true
+          text: 'Seguridad en la nube: Azure y NIST',
+          href: 'docs/clase10.pdf'
         }
       ]
     },
