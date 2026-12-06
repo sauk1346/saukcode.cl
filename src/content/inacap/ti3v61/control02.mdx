@@ -1,0 +1,64 @@
+## Control 02
+
+<Quiz questions={[
+	{
+		question: "Un modelo de credit scoring fue entrenado con datos históricos donde se eliminaron todos los registros con ingresos faltantes (40% del dataset). El modelo alcanza 85% de precisión, pero en producción su rendimiento baja a 68%. ¿Qué probablemente sucedió?",
+		options: [
+			"El modelo presenta overfitting clásico en los datos de entrenamiento y debe simplificarse reduciendo su complejidad algorítmica.",
+			"Eliminar 40% introdujo sesgo de selección: el modelo nunca aprendió patrones del segmento sin ingresos reportados.",
+			"Los datos de producción contienen errores y problemas de calidad sistemáticos que no estaban presentes en entrenamiento.",
+			"La precisión de 85% fue un cálculo técnicamente incorrecto; el modelo siempre tuvo un rendimiento real de 68%."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Una empresa de telecomunicaciones usa detección de anomalías para identificar patrones inusuales de tráfico de red que podrían indicar ataques DDoS o mal funcionamiento de equipos. ¿Qué tipo de modelo están usando y por qué?",
+		options: [
+			"Modelo predictivo de regresión que estima el volumen de tráfico anómalo esperado en cada segmento de la red.",
+			"Modelo descriptivo de clustering que agrupa automáticamente diferentes tipos de tráfico de red según sus características técnicas.",
+			"Modelo descriptivo de detección de anomalías que identifica en tiempo real patrones que se desvían de lo normal sin predecir futuros.",
+			"Modelo predictivo de clasificación supervisada que predice con anticipación si ocurrirá un ataque DDoS en las próximas horas."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Una tienda online quiere identificar si un cliente nuevo comprará en los próximos 30 días. Tienen 200.000 clientes históricos etiquetados como \"compró\" o \"no compró\" en su primer mes. ¿Qué tipo de modelo deben usar?",
+		options: [
+			"Modelo predictivo de clasificación binaria para predecir la categoría \"compró\" vs \"no compró\" en clientes nuevos sin historial.",
+			"Modelo descriptivo de asociación para identificar qué productos específicos tienden a comprar los nuevos clientes en su primer mes.",
+			"Modelo predictivo de regresión para estimar el monto monetario continuo de la primera compra que realizará cada cliente.",
+			"Modelo descriptivo de clustering para agrupar clientes nuevos según la probabilidad estimada de que realicen compras."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Una startup agrícola usa imágenes satelitales para detectar áreas de cultivo afectadas por plagas. Tienen 10.000 imágenes históricas etiquetadas manualmente como \"sano\" o \"afectado\". ¿Qué tipo de modelo deben construir?",
+		options: [
+			"Modelo descriptivo de asociación para identificar qué patrones visuales específicos aparecen juntos frecuentemente en los cultivos.",
+			"Modelo descriptivo de clustering de imágenes para agrupar automáticamente parcelas según patrones de similitud visual.",
+			"Modelo predictivo de clasificación de imágenes para predecir la categoría \"sano\" vs \"afectado\" en nuevas imágenes sin etiquetar.",
+			"Modelo descriptivo de reducción de dimensionalidad para simplificar y comprimir las imágenes satelitales de alta resolución."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Una empresa tiene datos de empleados con el campo \"años_experiencia\" que muestra valores: 5, 7, -2, 150, 3, NaN, 12, 999. ¿Qué problemas de calidad están presentes y cómo tratarlos?",
+		options: [
+			"Eliminar todos los registros que contengan cualquier valor anómalo y continuar el análisis solo con los valores válidos restantes.",
+			"Identificar valores imposibles (-2, 150) y centinelas (999) como faltantes; luego aplicar estrategia de imputación contextual apropiada.",
+			"Mantener todos los valores exactamente como están porque cualquier modificación introduce sesgo artificial en el dataset original.",
+			"Reemplazar automáticamente todos los valores que se desvíen de la media con el promedio calculado de los valores válidos."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Una empresa de retail tiene datos de ventas desde 2015. En 2022 cambiaron el sistema y la categorización de productos: \"Electrónica\" se dividió en \"Electrónica Hogar\" y \"Electrónica Personal\". Al analizar tendencias históricas, ¿qué dimensión de calidad se ve afectada?",
+		options: [
+			"Exactitud: las categorías de productos registradas en el sistema antiguo contienen clasificaciones técnicamente incorrectas.",
+			"Completitud: faltan registros de las nuevas categorías específicas en todos los datos históricos anteriores a 2022.",
+			"Consistencia: la definición de categorías cambió temporalmente, haciendo incomparables directamente datos de períodos distintos.",
+			"Actualidad: los datos de ventas de 2015-2021 están obsoletos y ya no reflejan la realidad del negocio actual."
+		],
+		correctIndex: 2
+	}
+]} />
