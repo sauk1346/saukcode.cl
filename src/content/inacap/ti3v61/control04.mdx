@@ -1,0 +1,64 @@
+## Control 04
+
+<Quiz questions={[
+	{
+		question: "Un analista usa case_when() y la condición final es TRUE ~ NA_character_. Un colega dice que ese TRUE final es un error. ¿Tiene razón?",
+		options: [
+			"No; TRUE al final de case_when() es la cláusula \"else\" que captura todos los casos no cubiertos por condiciones anteriores; es buena práctica usarlo explícitamente.",
+			"Sí; TRUE como condición final hace que case_when() asigne ese resultado a todos los registros, ignorando y sobreescribiendo las condiciones definidas antes.",
+			"No hay error técnico, pero TRUE ~ NA_character_ es innecesario; case_when() asigna NA automáticamente a los casos no contemplados sin necesidad de declararlo.",
+			"Sí; TRUE es un valor lógico y no puede usarse como condición condicional dentro de case_when(); debe reemplazarse por is.na() para los casos restantes."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un pipeline con filter, select, mutate y un segundo filter retorna 0 filas, aunque el df original tiene 50.000 filas con ventas positivas. ¿Cuál es el problema más probable?",
+		options: [
+			"select() eliminó columnas que el segundo filter necesita para operar; se debe reordenar el pipeline para que select() sea el último paso.",
+			"filter() no puede aplicarse más de una vez en el mismo pipeline; el segundo filter siempre retorna 0 filas al seguir a un mutate().",
+			"Probablemente la columna \"margen\" tiene NA o está en escala diferente; los NA en la columna calculada hacen que el segundo filter excluya esas filas.",
+			"El pipeline dplyr tiene un límite de cuatro verbos encadenados con %>%; para más pasos se deben usar dos pipelines separados."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "df %>% group_by(region) %>% summarise(n=n(), media=mean(ventas)) retorna una fila con region=NA. ¿Qué indica y cómo se corrige?",
+		options: [
+			"Es un error de dplyr al procesar factores; group_by() no debería crear grupos con NA y la versión de dplyr debe actualizarse.",
+			"Hay registros con NA en la columna \"region\"; se corrige con filter(!is.na(region)) antes del group_by().",
+			"Usar na.omit(df) antes del pipeline eliminará automáticamente la fila NA del resultado del group_by().",
+			"Las 16 regiones de Chile más el grupo NA suman 17 filas; el resultado es correcto y esperado para datasets con datos geográficos."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un analista del SERNAC trabaja con 15.000 reclamos. La variable \"monto_reclamado\" tiene 4.200 valores NA (28%). Un colega propone usar na.omit(df). ¿Es una decisión adecuada?",
+		options: [
+			"No; na.omit() no se usa en bases grandes de datos.",
+			"Sí; los registros sin monto no son útiles para análisis.",
+			"No; se debe analizar los NA antes de eliminar datos.",
+			"Sí; es el procedimiento estándar en cualquier base con NA."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Un data scientist aplica normalización Min-Max a \"edad\" (rango 18-75 años). Al procesar nuevos registros con edades hasta 95 años, ¿qué valores normalizados tendrán?",
+		options: [
+			"Valor normalizado exactamente 1,0 para todos los registros con edad > 75; Min-Max aplica un clampeo automático al máximo del rango de entrenamiento.",
+			"Valores normalizados mayores que 1 (hasta ~1,35 para 95 años), violando el rango [0,1] y potencialmente afectando modelos que asumen ese rango.",
+			"La normalización Min-Max se recalcula automáticamente al detectar nuevos valores fuera del rango original del entrenamiento.",
+			"Los registros con edad > 75 son automáticamente excluidos del análisis por estar fuera del rango de entrenamiento de la normalización."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un docente destaca el uso de mutate() con across() para aplicar transformaciones a múltiples columnas. ¿Qué ventaja tiene across() sobre aplicar mutate() individualmente?",
+		options: [
+			"across() solo funciona con funciones estadísticas como mean() y sd(); para transformaciones como scale() se debe usar mutate() individual.",
+			"across() es significativamente más rápido que aplicar mutate() por separado; la diferencia de velocidad se hace notable en datasets de más de 100.000 filas.",
+			"across() aplica la misma función a múltiples columnas en una sola expresión, reduciendo código repetitivo y el riesgo de errores por copiar y pegar.",
+			"La única ventaja es estética; across() no tiene diferencias funcionales ni en velocidad respecto a múltiples llamadas a mutate()."
+		],
+		correctIndex: 2
+	}
+]} />

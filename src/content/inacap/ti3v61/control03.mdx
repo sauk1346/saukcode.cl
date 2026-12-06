@@ -1,0 +1,64 @@
+## Control 03
+
+<Quiz questions={[
+	{
+		question: "Un estudiante ejecuta datos <- c(10, 20, \"treinta\", 40). Al verificar con class(datos) obtiene \"character\". Necesita calcular la media de los valores numéricos. ¿Cuál es el primer paso correcto?",
+		options: [
+			"Usar as.numeric(datos): \"treinta\" se convierte en NA y luego mean(na.rm=TRUE) calcula la media sin ese valor.",
+			"Aplicar is.numeric(datos) para que R identifique y descarte los elementos no numéricos antes de ejecutar el cálculo.",
+			"Ejecutar mean(datos); R omite los elementos no numéricos de forma automática al calcular estadísticas.",
+			"Filtrar con datos[datos != \"treinta\"] para eliminar el texto antes de intentar cualquier operación aritmética sobre el vector."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un analista carga un dataset de afiliados y ejecuta head(df_afiliados). Las primeras 6 filas se ven completas y sin errores. Su colega afirma que con eso basta para confirmar que los datos están limpios. ¿Está en lo correcto?",
+		options: [
+			"Sí; en datasets de más de 1.000 registros, las primeras 6 filas son estadísticamente representativas del estado general del archivo.",
+			"No; head() solo muestra la estructura de columnas y sus tipos de dato, sin visualizar ningún valor del dataset importado.",
+			"No; head() solo muestra las primeras 6 filas. El diagnóstico completo requiere también str(), summary() y sum(is.na(df)).",
+			"Sí; head() combinado con tail() cubre ambos extremos del dataset y constituye un diagnóstico suficiente para la mayoría de los casos prácticos."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Un analista ejecuta quantile(x, probs=0.9) sobre los tiempos de espera en urgencias de un hospital y obtiene el valor 45. ¿Cómo se interpreta correctamente este resultado?",
+		options: [
+			"El 90% de los tiempos de espera son iguales o inferiores a 45 minutos; el 10% restante supera ese valor.",
+			"El tiempo de espera promedio es 45 minutos; el percentil 90 equivale a la media cuando la distribución es aproximadamente simétrica.",
+			"El 45% de los pacientes espera menos de 90 minutos, según la relación inversa entre el percentil y el valor que retorna la función.",
+			"Exactamente 90 de cada 100 pacientes esperan 45 minutos, con un margen de error estadístico del 5% sobre ese conteo."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Al ejecutar table(df$categoria_producto) se obtiene: Alimentos=3.420, Limpieza=1.890, Electrónica=45, Vestuario=2.100. ¿Qué podría explicar el recuento tan bajo de la categoría Electrónica?",
+		options: [
+			"Posible error de codificación -variantes como \"electronica\" o \"ELECTRONICA\"- o categoría recientemente incorporada; requiere investigación.",
+			"table() no contabiliza categorías con menos de 100 registros; el valor 45 indica que R omitió parte de las observaciones al generar la tabla.",
+			"Es un resultado esperable; Electrónica tiene naturalmente pocos productos en el catálogo y no requiere ninguna revisión adicional.",
+			"El total de 7.455 registros es insuficiente para el análisis; se necesitan al menos 10.000 observaciones por categoría para resultados confiables."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Una analista necesita calcular la mediana del tiempo de entrega de pedidos agrupada por región. La columna \"region\" es un factor con 15 niveles. ¿Cuál es la forma correcta y eficiente en R?",
+		options: [
+			"aggregate(tiempo_entrega ~ region, data=pedidos, FUN=mean); R recalcula internamente la mediana para columnas de tipo factor.",
+			"Usar un loop for que filtre el data frame por región, calcule median() en cada iteración y almacene cada resultado en un vector separado.",
+			"tapply(pedidos$tiempo_entrega, pedidos$region, median) aplica la función a cada nivel del factor en una sola llamada.",
+			"Ejecutar median(pedidos$tiempo_entrega) quince veces, cambiando manualmente el nombre de la región en cada llamada a la función."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Un ingeniero filtra un data frame con df2 <- df[df$region == \"Valparaíso\", ]. Al ejecutar nlevels(df2$region) el resultado es 15, aunque df2 contiene registros únicamente de Valparaíso. ¿Por qué ocurre esto y cómo se corrige?",
+		options: [
+			"Los factores conservan los niveles originales al hacer un subset; se corrige con droplevels(df2) para eliminar los niveles vacíos.",
+			"El filtro no se aplicó; df2 conserva todas las regiones porque R evalúa la condición de forma diferida (lazy evaluation) hasta que se usa el objeto.",
+			"Es un comportamiento erróneo de R; los factores deberían actualizar sus niveles de forma automática cada vez que se aplica un filtro con [.",
+			"nlevels() reporta los niveles del data frame original completo, sin considerar ningún filtro aplicado sobre la columna especificada."
+		],
+		correctIndex: 0
+	}
+]} />

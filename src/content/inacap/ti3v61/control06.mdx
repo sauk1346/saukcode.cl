@@ -1,0 +1,64 @@
+## Control 06
+
+<Quiz questions={[
+	{
+		question: "Se comparan dos modelos: Modelo A (2 predictores, R²=0,72, R²adj=0,71) vs. Modelo B (8 predictores, R²=0,75, R²adj=0,68). El cliente prefiere el Modelo B por tener mayor R². ¿Es correcta esta elección?",
+		options: [
+			"La elección del cliente es correcta; mayor R² siempre indica el mejor modelo, independientemente del número de predictores.",
+			"No; el R² ajustado del Modelo B (0,68) es menor que el del A (0,71), indicando que los 6 predictores adicionales no justifican la complejidad. El Modelo A es más parsimonioso y generaliza mejor.",
+			"El Modelo B es mejor porque usar más variables siempre mejora la calidad predictiva del modelo.",
+			"Los dos modelos son equivalentes; R² y R² ajustado siempre llevan a la misma conclusión al comparar modelos."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Para predecir el salario de un nuevo empleado de TI se usa predict() con interval=\"prediction\", level=0.95, y el resultado es: fit=2.800.000, lwr=1.950.000, upr=3.650.000. ¿Cómo se comunican estos resultados al área de RRHH?",
+		options: [
+			"El salario del candidato será exactamente $2.800.000; el intervalo es el error del modelo y no debe reportarse.",
+			"El salario mínimo a ofrecer es $1.950.000 y el máximo es $3.650.000 según lo que establece el mercado.",
+			"El intervalo indica que el modelo solo es confiable para el 95% de los candidatos con ese perfil exacto.",
+			"El salario predicho es $2.800.000, pero con 95% de confianza el valor real del candidato podría estar entre $1.950.000 y $3.650.000. La predicción puntual no debe comunicarse como exacta."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Al ejecutar summary(lm(consumo_kwh ~ temperatura + dia_semana + n_personas, data=df)), el coeficiente de \"dia_semana\" tiene p-value=0,41. ¿Qué decisión metodológica se toma?",
+		options: [
+			"El p-value de 0,41 no tiene interpretación en regresión múltiple; solo es relevante en regresión simple.",
+			"Todos los predictores con p-value > 0,05 deben eliminarse automáticamente del modelo sin más análisis.",
+			"p-value alto confirma que dia_semana es el predictor más importante del modelo y no debe eliminarse.",
+			"p-value=0,41 >> 0,05 indica que dia_semana no es estadísticamente significativo en el modelo actual; se evalúa su eliminación para simplificar, verificando que el R² ajustado no empeore al hacerlo."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Un modelo de detección de spam tiene Precisión=0,98 pero Recall=0,42. ¿Qué significa esto en términos prácticos para los usuarios?",
+		options: [
+			"Alta precisión con bajo recall indica sobreajuste al dataset de entrenamiento.",
+			"Casi ningún correo legítimo es bloqueado incorrectamente (alta precisión), pero solo se detecta el 42% del spam real; el 58% del spam llega a la bandeja de entrada.",
+			"El 98% de los correos del usuario son spam y solo el 42% llegan a la bandeja de entrada.",
+			"El modelo bloquea correctamente el 98% de todos los correos y deja pasar el 42% del spam."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un equipo predice la demanda mensual de cemento con un modelo de regresión múltiple. Al usar predict() sobre nuevos datos, algunos valores predichos son negativos. ¿Qué problema indica esto y cómo se aborda?",
+		options: [
+			"Es un error de R; predict() nunca puede generar valores negativos para variables de demanda.",
+			"Las predicciones negativas siempre deben reemplazarse por cero antes de reportarlas al cliente.",
+			"El modelo se extrapola fuera del rango de entrenamiento o la relación no es lineal en todo el rango; se puede aplicar transformación logarítmica (lm(log(demanda) ~ ...)) o usar un modelo con restricción de positividad.",
+			"El problema se soluciona agregando más variables predictoras al modelo para capturar los rangos faltantes."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Una empresa de telecomunicaciones tiene 100.000 clientes activos. Su modelo predice que 8.000 abandonarán el próximo mes. La precisión del modelo en el set de prueba es 0,60. ¿Cuántos de los 8.000 predichos son realmente clientes en riesgo?",
+		options: [
+			"La precisión del 60% significa que 6.000 de los 8.000 son clientes en riesgo real.",
+			"Aproximadamente 4.800 (60% de 8.000) son clientes realmente en riesgo; los otros ~3.200 son falsos positivos que probablemente no abandonarían.",
+			"Solo 480 son clientes en riesgo real; 8.000 es el total incluyendo todos los errores del modelo.",
+			"Los 8.000 son todos clientes en riesgo real; el modelo es determinista con ese número."
+		],
+		correctIndex: 1
+	}
+]} />

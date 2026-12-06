@@ -1,0 +1,64 @@
+## Control 05
+
+<Quiz questions={[
+	{
+		question: "Al analizar datos de ventas de 200 comunas de Chile, se detecta r=0,88 entre \"poblacion_comuna\" y \"total_ventas_retail\". ¿Qué variable de confusión podría explicar mejor esta correlación?",
+		options: [
+			"No hay variable de confusión; la relación es directamente causal: más población causa más ventas sin excepciones.",
+			"El número de locales comerciales es la única variable de confusión posible en este contexto.",
+			"La correlación es completamente espuria; no existe relación real entre población y ventas retail.",
+			"El ingreso promedio por habitante de la comuna es una variable de confusión relevante: las comunas más pobladas tienden a tener mayor actividad económica e ingreso per cápita, lo que explica las ventas independientemente de la cantidad de habitantes."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Un equipo aplica cor(df_salud, use=\"pairwise.complete.obs\") en lugar de \"complete.obs\". ¿Cuál es la diferencia clave entre ambos métodos?",
+		options: [
+			"Son idénticos; ambos métodos producen exactamente el mismo resultado en todos los casos.",
+			"\"complete.obs\" usa solo filas sin ningún NA (misma muestra para toda la matriz); \"pairwise.complete.obs\" usa el máximo de datos disponibles para cada par específico de variables, maximizando el uso de datos a costa de posibles inconsistencias.",
+			"\"pairwise\" es más lento computacionalmente y debe evitarse en datasets con más de 1.000 observaciones.",
+			"\"complete.obs\" solo funciona con data frames; \"pairwise.complete.obs\" funciona con matrices y data frames."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "cor(df_sensores) retorna ~0 para \"temperatura_ambiente\" con todas las demás variables. Sin embargo, el scatter plot con producción muestra una forma de U. ¿Qué concluye?",
+		options: [
+			"La correlación de 0 confirma que los sensores de temperatura están mal calibrados y los datos deben descartarse antes del análisis.",
+			"La relación es cuadrática (en U), no lineal; Pearson mide solo relaciones lineales y retorna ~0 para relaciones simétricas no lineales. Se debe usar un término cuadrático en regresión o correlación de Spearman.",
+			"La temperatura no tiene ninguna relación con la producción; Pearson=0 es una medida definitiva que descarta cualquier tipo de relación entre ambas variables.",
+			"El cálculo de correlación tiene un error; debe repetirse con use=\"pairwise.complete.obs\" para obtener el resultado correcto."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Una analista del INE detecta r=0,79 entre \"índice de hacinamiento habitacional\" y \"tasa de deserción escolar\" por comuna. El Ministerio de Educación propone reducir el hacinamiento para bajar la deserción. ¿Cuál es la precaución metodológica más importante?",
+		options: [
+			"El análisis es correcto porque usa datos de toda la población de comunas, no una muestra.",
+			"La correlación es insuficiente para cualquier recomendación; solo r > 0,90 justifica intervenciones de política pública.",
+			"La interpretación es correcta y suficiente; r=0,79 establece la relación causal y justifica la política pública.",
+			"La correlación es observacional y a nivel de comunas; existe riesgo de falacia ecológica y variables de confusión (pobreza, desempleo, distancia a establecimientos). Se necesita análisis multivariado y diseño cuasiexperimental para establecer causalidad."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Una empresa de retail calcula que r=-0,63 entre número de cajeros activos y tiempo de espera de clientes. El gerente propone contratar más cajeros. ¿Esta conclusión es correcta desde el punto de vista estadístico y causal?",
+		options: [
+			"Estadísticamente la correlación es consistente con la hipótesis y existe un mecanismo causal directo y plausible; sin embargo, debería validarse con un experimento controlado antes de una inversión grande.",
+			"r=-0,63 es demasiado bajo para justificar cualquier decisión de contratación; se necesita al menos r=-0,80.",
+			"No es correcta; una correlación negativa indica que más cajeros aumenta el tiempo de espera.",
+			"Como |r| < 0,70, la correlación no es estadísticamente significativa y no se puede concluir nada."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "pairs(df_financiero) muestra que \"utilidad_neta vs. flujo_caja\" tiene nube compacta y diagonal; \"precio_acción vs. volatilidad\" tiene nube dispersa sin forma. ¿Qué se puede concluir?",
+		options: [
+			"La nube compacta de utilidad vs. flujo indica que los datos tienen muy poca variabilidad y necesitan más observaciones para ser estadísticamente útiles.",
+			"La nube dispersa del par precio-volatilidad indica errores de medición sistemáticos que deben corregirse antes de calcular correlaciones.",
+			"La nube compacta y diagonal indica correlación positiva fuerte entre utilidad y flujo de caja; la nube dispersa indica ausencia de relación lineal entre precio y volatilidad.",
+			"pairs() visualiza solo correlaciones negativas; las nubes diagonales ascendentes son artefactos visuales del algoritmo de graficación de R."
+		],
+		correctIndex: 2
+	}
+]} />
