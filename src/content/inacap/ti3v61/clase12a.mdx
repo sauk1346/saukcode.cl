@@ -1,8 +1,8 @@
 # Análisis descriptivo con R
 
-**Material:** [Cuaderno original (.ipynb)](/inacap/ti3v61/docs/clase10c.ipynb)
+**Material:** [Cuaderno original (.ipynb)](/inacap/ti3v61/docs/clase12a.ipynb)
 
-Repasa con más explicación lo visto en la [tercera clase](/inacap/ti3v61/clase10b): estadísticos descriptivos y correlación.
+Repasa con más explicación lo visto en la [tercera clase](/inacap/ti3v61/clase11b): estadísticos descriptivos y correlación.
 
 Una de las fases principales de un proyecto de ciencia de datos es el **análisis exploratorio de datos**. En esta etapa se hacen los primeros hallazgos, se verifica la calidad de los datos, se detectan anomalías, se identifican patrones y se plantean las preguntas clave que permiten comenzar a hacer inferencias o, si es el caso, a proponer modelos con fines predictivos.
 
@@ -148,7 +148,7 @@ ggplot(data2) +
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-01.jpg"
+	src="/inacap/ti3v61/images/clase12a-01.jpg"
 	alt="Gráfico de dispersión de cilindrada contra rendimiento en carretera, con una recta de tendencia descendente"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
@@ -167,7 +167,7 @@ ggplot(data2 %>% filter(displ < 7)) +
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-02.jpg"
+	src="/inacap/ti3v61/images/clase12a-02.jpg"
 	alt="El mismo gráfico con una curva de tendencia: desciende y vuelve a subir levemente en las cilindradas más altas"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
@@ -217,7 +217,7 @@ ggplot(A) + aes(x, y) + geom_point()
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-03.jpg"
+	src="/inacap/ti3v61/images/clase12a-03.jpg"
 	alt="Nube de puntos con forma de curva cúbica"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
@@ -227,7 +227,7 @@ plot(x, y)
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-04.jpg"
+	src="/inacap/ti3v61/images/clase12a-04.jpg"
 	alt="El mismo gráfico de dispersión hecho con la función plot"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
@@ -268,7 +268,7 @@ select(mtcars, mpg, disp, hp, drat, wt, qsec) %>% plot()
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-05.jpg"
+	src="/inacap/ti3v61/images/clase12a-05.jpg"
 	alt="Matriz de gráficos de dispersión de seis variables de mtcars, dibujada en tamaño pequeño"
 	style={{ display: 'block', margin: '0 auto', width: '60%', background: '#fff' }}
 />
@@ -287,7 +287,7 @@ aux %>% plot()
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-06.jpg"
+	src="/inacap/ti3v61/images/clase12a-06.jpg"
 	alt="La misma matriz de gráficos de dispersión, en tamaño mayor y legible"
 	style={{ display: 'block', margin: '0 auto', width: '85%', background: '#fff' }}
 />
@@ -345,7 +345,7 @@ corrplot(cor(aux, method = "pearson"),
 ```
 
 <img
-	src="/inacap/ti3v61/images/clase10c-07.jpg"
+	src="/inacap/ti3v61/images/clase12a-07.jpg"
 	alt="Gráfico de correlación de seis variables de mtcars, con círculos azules para las correlaciones positivas y rojos para las negativas"
 	style={{ display: 'block', margin: '0 auto', width: '75%', background: '#fff' }}
 />

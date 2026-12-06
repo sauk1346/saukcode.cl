@@ -1,372 +1,360 @@
-# Estadística descriptiva y correlación
+# Condicionales y ciclos
 
 **Material:** [Cuaderno original (.ipynb)](/inacap/ti3v61/docs/clase10b.ipynb)
 
-Tercera clase de R. Con lo visto hasta aquí ya se puede analizar una tabla de datos real. Se trabajan dos temas:
+Todo lenguaje de programación necesita expresiones que permitan controlar el flujo de un proceso: decidir qué código se ejecuta y cuántas veces. En R esas expresiones son la sentencia `if else` y los ciclos `repeat`, `while` y `for`.
 
-- **Estadística descriptiva:** medidas de posición, de tendencia central y de dispersión.
-- **Correlación:** cuánto se relacionan dos variables.
+En los ejemplos se usa la tabla `precipitaciones`, que se construye y se guarda al final de la [vista general de R (continuación)](/inacap/ti3v61/clase10a).
 
-Se usan `ggplot2` y los *data frames*, presentados en el [caso práctico](/inacap/ti3v61/clase10a).
+:::callout[Atajos de teclado en RStudio]{type="tip"}
+En RStudio, estos atajos ayudan a ordenar el código:
 
-## 1. Los datos: `mpg`
+- `Ctrl + Shift + R`: inserta una sección.
+- `Ctrl + Shift + C`: comenta o descomenta las líneas seleccionadas.
+- `Ctrl + Shift + A`: da formato al código seleccionado.
+:::
 
-`mpg` es una tabla de ejemplo que viene con `ggplot2`. Tiene 234 modelos de automóviles con su consumo de combustible. `data()` la carga en la sesión.
+## 1. Control de flujo
+
+### Sentencia `if else`
+
+La sintaxis es bastante estándar. Las llaves son opcionales cuando la sentencia se escribe en una sola línea.
 
 ```r
-library(ggplot2)
-data(mpg)
-mpg
+if (condicion_logica) {
+  # código que se ejecuta si la condición es verdadera
+} else {
+  # código que se ejecuta si es falsa
+}
+```
+
+Una sentencia condicional que compara una variable con un valor:
+
+```r
+x <- 10
+
+if (x > 6) {
+  print("Sí, x es mayor a 6")
+} else {
+  print("Ups")
+}
 ```
 
 ```terminal
-   manufacturer              model displ year cyl      trans drv cty hwy fl
-1          audi                 a4   1.8 1999   4   auto(l5)   f  18  29  p
-2          audi                 a4   1.8 1999   4 manual(m5)   f  21  29  p
-3          audi                 a4   2.0 2008   4 manual(m6)   f  20  31  p
-4          audi                 a4   2.0 2008   4   auto(av)   f  21  30  p
-5          audi                 a4   2.8 1999   6   auto(l5)   f  16  26  p
-6          audi                 a4   2.8 1999   6 manual(m5)   f  18  26  p
-7          audi                 a4   3.1 2008   6   auto(av)   f  18  27  p
-8          audi         a4 quattro   1.8 1999   4 manual(m5)   4  18  26  p
-9          audi         a4 quattro   1.8 1999   4   auto(l5)   4  16  25  p
-10         audi         a4 quattro   2.0 2008   4 manual(m6)   4  20  28  p
-# ... se muestran 10 de las 234 filas; falta la columna class
+[1] "Sí, x es mayor a 6"
 ```
 
-```r
-?mpg
-```
+### `if` evalúa una sola condición
 
-La ayuda describe cada columna. Las que se usan en esta clase son:
-
-- `cty`: rendimiento en ciudad, en millas por galón.
-- `hwy`: rendimiento en carretera, en millas por galón.
-- `displ`: cilindrada del motor, en litros.
-
-## 2. Estadística descriptiva
-
-### Medidas de posición
-
-Las medidas de posición dividen los datos ordenados en partes con la misma cantidad de observaciones. `summary()` entrega el mínimo, los tres cuartiles, la media y el máximo.
+¿Y si se compara un vector con una variable?
 
 ```r
-summary(mpg$cty)   # rendimiento en millas por galón en ciudad
+y <- c(1, 4, 20)
+
+if (x > y) {
+  print("Sí, x es mayor a 6")
+} else {
+  print("Ups")
+}
 ```
 
 ```terminal
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-   9.00   14.00   17.00   16.86   19.00   35.00
+Error in if (x > y) {: the condition has length > 1
 ```
 
-`quantile()` calcula los percentiles que se le pidan. Con 0.25, 0.5 y 0.75 entrega los cuartiles: un 25 % de los autos rinde 14 millas por galón o menos, la mitad rinde 17 o menos y un 75 % rinde 19 o menos.
+`x > y` devuelve tres valores (`TRUE`, `TRUE`, `FALSE`), pero `if` necesita una sola respuesta para decidir, y por eso da error.
+
+:::callout[Cambio entre versiones de R]{type="warning"}
+Hasta la versión 4.1, R no daba error en este caso: evaluaba solo el primer valor del vector y mostraba una advertencia. Desde R 4.2 es un error.
+:::
+
+### La función `ifelse()`
+
+Para evaluar varios valores a la vez se usa la función `ifelse()`, que es vectorizada. Recibe una condición y dos alternativas: donde la condición es `TRUE` toma el valor de la primera, y donde es `FALSE`, el de la segunda.
 
 ```r
-quantile(mpg$cty, probs = c(0.25, 0.5, 0.75))
+a <- c("x", "y", "z", "w", "q")
+b <- c(1, 2, 3, 4, 5)
+ifelse(c(TRUE, FALSE, TRUE, FALSE, TRUE), a, b)
 ```
 
 ```terminal
-25% 50% 75% 
- 14  17  19
+[1] "x" "2" "z" "4" "q"
 ```
 
-### Medidas de tendencia central
-
-Indican el valor en torno al cual se agrupan los datos.
+El resultado es todo texto porque un vector solo guarda un tipo de dato: al mezclar letras y números, estos se convierten en texto.
 
 ```r
-mean(mpg$cty)
+a <- c(2, 5, 1, -2, 10)
+b <- c(1, 2, 3, 4, 5)
+ifelse(a >= b, "Si se cumplió", "no se cumplió")
 ```
 
 ```terminal
-[1] 16.85897
+[1] "Si se cumplió" "Si se cumplió" "no se cumplió" "no se cumplió"
+[5] "Si se cumplió"
 ```
 
+### Ejemplo con la tabla de precipitaciones
+
+Se carga en el ambiente actual el *data frame* con las precipitaciones simuladas. Según el formato en que se guardó, se usa `load()` para `.RData` o `readRDS()` para `.rds`. La pregunta es cómo usar `ifelse()` para generar los mismos valores de la columna `Llueve`. Una columna nueva se crea igual que una casilla nueva en una lista.
+
 ```r
-median(mpg$cty)
+precipit <- readRDS("precipitaciones.rds")
+precipit
 ```
 
 ```terminal
-[1] 17
-```
-
-### Medidas de dispersión
-
-Indican qué tan separados están los datos entre sí. La **desviación estándar** es la raíz cuadrada de la varianza; `sd()` la calcula directamente.
-
-```r
-sqrt(var(mpg$cty))   # desviación estándar
-```
-
-```terminal
-[1] 4.255946
-```
-
-```r
-sd(mpg$cty)   # desviación estándar
-```
-
-```terminal
-[1] 4.255946
-```
-
-```r
-sd(mpg$hwy)   # millas por galón en carretera
-```
-
-```terminal
-[1] 5.954643
-```
-
-### Coeficiente de variación
-
-La desviación estándar está en la misma unidad que los datos, así que no sirve para comparar variables de escalas distintas. El **coeficiente de variación** mide la dispersión relativa: divide la desviación estándar por la media. Suele expresarse como porcentaje y permite comparar la variabilidad de conjuntos de datos con distintas escalas o unidades.
-
-```r
-sd(mpg$cty) / mean(mpg$cty)
-sd(mpg$hwy) / mean(mpg$hwy)
-```
-
-```terminal
-[1] 0.2524439
-[1] 0.2540358
-```
-
-El rendimiento en carretera tiene mayor desviación estándar que el de ciudad (5,95 contra 4,26), pero también una media más alta. En términos relativos, ambos varían lo mismo: cerca de un 25 %.
-
-## 3. Correlación de variables
-
-La **correlación** busca cuantificar el nivel de asociación que existe entre dos variables. El coeficiente más usado es el de **Pearson**, que toma valores entre −1 y 1:
-
-- **1:** correlación positiva o directamente proporcional. La nube de puntos sigue una recta de pendiente positiva.
-- **−1:** correlación negativa o inversamente proporcional.
-- **0:** no hay relación lineal.
-
-### Seleccionar las variables
-
-`dplyr` es una librería para manipular tablas. Su función `select()` se queda con las columnas indicadas.
-
-```r
-library(dplyr)   # librería de manipulación de tablas
-datos <- select(mpg, displ, hwy)   # hwy: millas por galón; displ: cilindrada
-datos
-```
-
-```terminal
-   displ hwy
-1    1.8  29
-2    1.8  29
-3    2.0  31
-4    2.0  30
-5    2.8  26
-6    2.8  26
-7    3.1  27
-8    1.8  26
-9    1.8  25
-10   2.0  28
-# ... se muestran 10 de las 234 filas
-```
-
-### Ver la relación en un gráfico
-
-Antes de calcular, conviene mirar. `geom_point()` dibuja la nube de puntos y `geom_smooth()` le agrega una línea de tendencia; con `method = "lm"` esa línea es una recta.
-
-```r
-ggplot(datos) + aes(x = displ, y = hwy) + geom_point() + geom_smooth(method = "lm")
-```
-
-```terminal
-`geom_smooth()` using formula = 'y ~ x'
-```
-
-<img
-	src="/inacap/ti3v61/images/clase10b-01.png"
-	alt="Gráfico de dispersión de cilindrada contra rendimiento en carretera, con una recta de tendencia descendente"
-	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
-/>
-
-La relación es inversa: a mayor cilindrada, menor rendimiento. La banda gris en torno a la recta es su margen de incertidumbre.
-
-El operador `%>%` de `dplyr` encadena operaciones: pasa la tabla de la izquierda a la función de la derecha. Aquí `filter()` deja solo los autos de cilindrada menor que 5, y con `method = "auto"` la línea de tendencia deja de ser recta y sigue la forma de los datos.
-
-```r
-ggplot(datos %>% filter(displ < 5)) + aes(x = displ, y = hwy) + geom_point() + geom_smooth(method = "auto")
-```
-
-```terminal
-`geom_smooth()` using method = 'loess' and formula = 'y ~ x'
-```
-
-<img
-	src="/inacap/ti3v61/images/clase10b-02.png"
-	alt="Gráfico de dispersión de los autos de cilindrada menor que 5, con una curva de tendencia descendente"
-	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
-/>
-
-### Calcular la correlación
-
-`cor()` sobre una tabla entrega la **matriz de correlaciones**: cada casilla es la correlación entre la variable de su fila y la de su columna. La diagonal vale 1 porque cada variable se correlaciona perfectamente consigo misma.
-
-```r
-cor(datos)   # Pearson
-```
-
-```terminal
-         displ      hwy
-displ  1.00000 -0.76602
-hwy   -0.76602  1.00000
-```
-
-Una correlación de −0,77 confirma lo que mostraba el gráfico: una relación inversa y fuerte.
-
-Con `method` se elige otro coeficiente. **Spearman** y **Kendall** no miden si los puntos forman una recta, sino si una variable crece (o decrece) siempre que la otra lo hace, aunque sea en curva.
-
-```r
-cor(datos, method = "spearman")
-```
-
-```terminal
-           displ        hwy
-displ  1.0000000 -0.8266576
-hwy   -0.8266576  1.0000000
-```
-
-```r
-cor(datos, method = "kendall")
-```
-
-```terminal
-           displ        hwy
-displ  1.0000000 -0.6536974
-hwy   -0.6536974  1.0000000
-```
-
-### Una relación que no es lineal
-
-```r
-install.packages("tidyverse")
-install.packages("corrplot")
-```
-
-Para ver la diferencia entre los coeficientes se fabrican datos con una relación conocida. `rnorm()` genera números aleatorios con distribución normal (gaussiana). `x` son 100 de esos números, `e` es un ruido aleatorio y `y` depende de `x` al cubo: la relación existe, pero es una curva, no una recta.
-
-```r
-x <- rnorm(100)
-e <- rnorm(100, sd = 1)
-y <- 1 + 3 * x^3 + e
-A <- data.frame(x = x, y = y)
-A
-```
-
-```terminal
-             x            y
-1   0.46763390   1.06022789
-2   0.49375890   0.54742167
-3  -0.17540166   2.25594555
-4   0.61574938   2.18691901
-5   1.33463997   6.13356291
-6   2.31355546  37.73018865
-7   1.21931396   6.63425357
-8   0.60383875   0.67070268
-9   1.42058539   7.82763977
-10 -0.75124387   0.07106418
+   Dia_semana Temperatura Llueve Estacion
+1           L    24.10430  FALSE       E1
+2           M    21.88284  FALSE       E1
+3           W    22.33129  FALSE       E1
+4           J    16.27914   TRUE       E1
+5           V    12.73774   TRUE       E1
+6           S    20.55120  FALSE       E1
+7           D    18.81058   TRUE       E1
+8           L    20.41361  FALSE       E1
+9           M    21.48217  FALSE       E1
+10          W    18.52075   TRUE       E1
 # ... se muestran 10 de las 100 filas
 ```
 
-Como los datos son aleatorios, cada ejecución entrega valores distintos.
+:::callout[Otra muestra]{type="info"}
+La tabla se genera con números al azar, y estos valores son de una muestra distinta a la de la clase anterior. La lógica es la misma: llueve cuando la temperatura es menor que 20.
+:::
+
+La columna nueva se crea con `$`. `Llueve` es `TRUE` cuando la temperatura es menor que 20; con `ifelse()` se escribe al revés: si la temperatura es mayor o igual a 20, `FALSE`, y si no, `TRUE`.
 
 ```r
-ggplot(A) + aes(x, y) + geom_point()
-```
-
-<img
-	src="/inacap/ti3v61/images/clase10b-03.png"
-	alt="Nube de puntos con forma de curva cúbica: casi plana al centro y muy empinada en los extremos"
-	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
-/>
-
-El mismo gráfico se obtiene con `plot()`, la función de gráficos que viene con R:
-
-```r
-plot(x, y)
-```
-
-<img
-	src="/inacap/ti3v61/images/clase10b-04.png"
-	alt="El mismo gráfico de dispersión hecho con la función plot"
-	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
-/>
-
-```r
-cor(x, y, method = "spearman")
+precipit$temp2 <- ifelse(precipit$Temperatura >= 20, FALSE, TRUE)
+precipit
 ```
 
 ```terminal
-[1] 0.890021
+   Dia_semana Temperatura Llueve Estacion temp2
+1           L    24.10430  FALSE       E1 FALSE
+2           M    21.88284  FALSE       E1 FALSE
+3           W    22.33129  FALSE       E1 FALSE
+4           J    16.27914   TRUE       E1  TRUE
+5           V    12.73774   TRUE       E1  TRUE
+6           S    20.55120  FALSE       E1 FALSE
+7           D    18.81058   TRUE       E1  TRUE
+8           L    20.41361  FALSE       E1 FALSE
+9           M    21.48217  FALSE       E1 FALSE
+10          W    18.52075   TRUE       E1  TRUE
+# ... se muestran 10 de las 100 filas
 ```
 
-Spearman da una correlación alta, 0,89, porque `y` crece siempre que `x` crece, aunque no lo haga en línea recta.
+La columna `temp2` coincide con `Llueve` en todas las filas.
 
-### Gráfico de correlación
+## 2. Ciclos
 
-`corrplot()` dibuja la matriz de correlaciones. Con `method = "circle"`, cada casilla es un círculo: el tamaño indica la fuerza de la correlación y el color su signo, azul para las positivas y rojo para las negativas.
+En R existen tres tipos de ciclos (*loops*): `repeat`, `while` y `for`.
+
+### 2.1 `repeat`
+
+`repeat` simplemente repite una expresión. Para detener el ciclo se usa la instrucción `break`. Su sintaxis es:
 
 ```r
-library(corrplot)
+repeat {
+  # expresión
+}
+```
+
+:::callout[Ciclo infinito]{type="warning"}
+Sin una condición de salida, el ciclo no termina nunca: imprime «lala» indefinidamente hasta que se interrumpe la ejecución a mano.
+:::
+
+```r
+repeat {
+  print("lala")
+}
+```
+
+Con `break`, el ciclo se detiene en la primera vuelta.
+
+```r
+repeat {
+  print("lala")
+  break
+}
 ```
 
 ```terminal
-corrplot 0.92 loaded
+[1] "lala"
 ```
 
-```r
-corrplot(cor(datos, method = "pearson"), method = "circle")
-```
-
-<img
-	src="/inacap/ti3v61/images/clase10b-05.png"
-	alt="Gráfico de correlación de dos variables: círculos azules en la diagonal y rojos fuera de ella"
-	style={{ display: 'block', margin: '0 auto', width: '60%', background: '#fff' }}
-/>
-
-Una tabla también se puede pasar directamente a `plot()`:
+Usando `repeat` y la sentencia `if`, se imprime la palabra «lala» 25 veces: un contador aumenta en cada vuelta y el ciclo se corta cuando pasa de 25.
 
 ```r
-select(datos, displ, hwy) %>% plot()
-```
+cont <- 1
+repeat {
+  print("lala")
+  cont <- cont + 1
 
-<img
-	src="/inacap/ti3v61/images/clase10b-06.png"
-	alt="Gráfico de dispersión de cilindrada contra rendimiento en carretera hecho con plot"
-	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
-/>
-
-## Tarea
-
-Hacer un análisis descriptivo de la tabla `mtcars`: aplicar los comandos de esta clase, interpretar sus resultados y analizar la correlación entre sus variables. El enunciado y su solución están en la [clase 11](/inacap/ti3v61/clase11a).
-
-`mtcars` viene con R. Tiene 32 automóviles y 11 variables.
-
-```r
-data(mtcars)
-mtcars
+  if (cont > 25) {
+    break
+  }
+}
 ```
 
 ```terminal
-                     mpg cyl  disp  hp drat    wt  qsec vs am gear carb
-Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
-Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4
-Datsun 710          22.8   4 108.0  93 3.85 2.320 18.61  1  1    4    1
-Hornet 4 Drive      21.4   6 258.0 110 3.08 3.215 19.44  1  0    3    1
-Hornet Sportabout   18.7   8 360.0 175 3.15 3.440 17.02  0  0    3    2
-Valiant             18.1   6 225.0 105 2.76 3.460 20.22  1  0    3    1
-Duster 360          14.3   8 360.0 245 3.21 3.570 15.84  0  0    3    4
-Merc 240D           24.4   4 146.7  62 3.69 3.190 20.00  1  0    4    2
-Merc 230            22.8   4 140.8  95 3.92 3.150 22.90  1  0    4    2
-Merc 280            19.2   6 167.6 123 3.92 3.440 18.30  1  0    4    4
-# ... se muestran 10 de las 32 filas
+[1] "lala"
+[1] "lala"
+[1] "lala"
+# ... 25 líneas iguales en total
 ```
 
+En R, muchas veces un ciclo se puede reemplazar por una función vectorizada. `rep()` entrega las 25 repeticiones en una sola instrucción, como un vector:
+
 ```r
-?mtcars
+rep("lala", 25)
+```
+
+```terminal
+ [1] "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala"
+[11] "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala" "lala"
+[21] "lala" "lala" "lala" "lala" "lala"
+```
+
+### 2.2 `while`
+
+`while` funciona igual que en la mayoría de los lenguajes: repite la expresión mientras la condición sea verdadera.
+
+```r
+while (condicion) {
+  # expresión
+}
+```
+
+El mismo ejemplo, imprimir «lala» 25 veces:
+
+```r
+cont <- 1
+while (cont <= 25) {
+  print("lala")
+  cont <- cont + 1
+}
+```
+
+```terminal
+[1] "lala"
+[1] "lala"
+[1] "lala"
+# ... 25 líneas iguales en total
+```
+
+### 2.3 `for`
+
+Uno de los ciclos más usados es `for`, que ejecuta una expresión recorriendo los elementos de un arreglo. Ese arreglo puede ser un vector, no necesariamente numérico, o incluso una lista.
+
+```r
+for (variable in vector_o_lista) {
+  # expresión
+}
+
+for (x in c(1, 5, 7, 10)) {
+  print(x * 10)
+}
+```
+
+```terminal
+[1] 10
+[1] 50
+[1] 70
+[1] 100
+```
+
+Aquí también hay una alternativa vectorizada, que entrega el mismo resultado como un solo vector:
+
+```r
+c(1, 5, 7, 10) * 10
+```
+
+```terminal
+[1]  10  50  70 100
+```
+
+Con `for` se puede repetir la impresión de «lala», mostrando además el número de cada vuelta.
+
+```r
+for (i in 1:25) {
+  print("lala"); print(i)
+}
+```
+
+```terminal
+[1] "lala"
+[1] 1
+[1] "lala"
+[1] 2
+[1] "lala"
+[1] 3
+# ... y así hasta el 25
+```
+
+También se puede recorrer un vector que no es numérico. `paste()` une textos, separándolos con un espacio.
+
+```r
+palabras <- c("juan", "pedro", "horacio", "miguel")
+
+for (p in palabras) {
+  print(paste("hola: ", p))
+}
+```
+
+```terminal
+[1] "hola:  juan"
+[1] "hola:  pedro"
+[1] "hola:  horacio"
+[1] "hola:  miguel"
+```
+
+Aparecen dos espacios porque `"hola: "` ya termina en uno y `paste()` agrega otro.
+
+```r
+paste("hola: ", "miguel")
+```
+
+```terminal
+[1] "hola:  miguel"
+```
+
+Incluso se pueden recorrer las columnas de un *data frame*, que es una lista de columnas. Aquí se resume cada columna de `precipit`.
+
+```r
+for (c in precipit) {
+  print(summary(c))
+}
+```
+
+```terminal
+ D  J  L  M  S  V  W 
+14 14 15 15 14 14 14 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.581  16.991  21.800  21.727  25.913  46.987 
+   Mode   FALSE    TRUE 
+logical      65      35 
+   Length     Class      Mode 
+      100 character character 
+   Mode   FALSE    TRUE 
+logical      65      35
+```
+
+Salen cinco resúmenes, uno por columna y en el mismo orden: `Dia_semana`, `Temperatura`, `Llueve`, `Estacion` y `temp2`. El primero es un conteo por día porque en este archivo esa columna está guardada como factor. El último es igual al tercero, lo que confirma que `temp2` reproduce a `Llueve`.
+
+De manera más general, se pueden recorrer los elementos de una lista, aunque sean de tipos distintos.
+
+```r
+for (l in list(1, c("A", "b"), data.frame(x = c(1, 2)))) {
+  print(l)
+}
+```
+
+```terminal
+[1] 1
+[1] "A" "b"
+  x
+1 1
+2 2
 ```

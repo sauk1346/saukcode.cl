@@ -217,17 +217,13 @@ const courseData = {
           href: 'clase08b'
         },
         {
-          text: 'Ejercicios de repaso',
-          href: 'clase08c'
-        },
-        {
           text: 'Libro: R para principiantes (J. B. Mendoza)',
           href: 'https://bookdown.org/jboscomendoza/r-principiantes4/'
         },
         {
           text: 'Libro: R para principiantes (E. Paradis)',
           href: 'https://cran.r-project.org/doc/contrib/rdebuts_es.pdf'
-        },
+        }
       ]
     },
     { 
@@ -236,17 +232,13 @@ const courseData = {
       date: 'Lun 16, Nov 2026', 
       description: [
         {
-          text: 'Matrices, valores especiales y texto',
+          text: 'Ejercicios de repaso',
           href: 'clase09a'
         },
         {
-          text: 'Vista general de R (continuación)',
+          text: 'Matrices, valores especiales y texto',
           href: 'clase09b'
-        },
-        {
-          text: 'Condicionales y ciclos',
-          href: 'clase09c'
-        },
+        }
       ]
     },
     { 
@@ -255,17 +247,13 @@ const courseData = {
       date: 'Jue 19, Nov 2026', 
       description: [
         {
-          text: 'Caso práctico: matrices, gráficos y cruce de tablas',
+          text: 'Vista general de R (continuación)',
           href: 'clase10a'
         },
         {
-          text: 'Estadística descriptiva y correlación',
+          text: 'Condicionales y ciclos',
           href: 'clase10b'
-        },
-        {
-          text: 'Análisis descriptivo con R',
-          href: 'clase10c'
-        },
+        }
       ]
     },
     { 
@@ -274,17 +262,13 @@ const courseData = {
       date: 'Lun 23, Nov 2026', 
       description: [
         {
-          text: 'Tarea: análisis descriptivo de mtcars',
+          text: 'Caso práctico: matrices, gráficos y cruce de tablas',
           href: 'clase11a'
         },
         {
-          text: 'Regresión lineal',
+          text: 'Estadística descriptiva y correlación',
           href: 'clase11b'
-        },
-        {
-          text: 'Tarea: análisis gráfico de tenistas chilenos',
-          href: 'clase11c'
-        },
+        }
       ]
     },
     { 
@@ -293,8 +277,12 @@ const courseData = {
       date: 'Jue 26, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Análisis descriptivo con R',
+          href: 'clase12a'
+        },
+        {
+          text: 'Tarea: análisis descriptivo de mtcars',
+          href: 'clase12b'
         }
       ]
     },
@@ -304,8 +292,12 @@ const courseData = {
       date: 'Lun 30, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Regresión lineal',
+          href: 'clase13a'
+        },
+        {
+          text: 'Tarea: análisis gráfico de tenistas chilenos',
+          href: 'clase13b'
         }
       ]
     },

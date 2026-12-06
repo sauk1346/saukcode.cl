@@ -1,251 +1,372 @@
-# Regresión lineal
+# Estadística descriptiva y correlación
 
-**Material:**
+**Material:** [Cuaderno original (.ipynb)](/inacap/ti3v61/docs/clase11b.ipynb)
 
-- [Cuaderno original (.ipynb)](/inacap/ti3v61/docs/clase11b.ipynb)
-- [datos_compras.csv](/inacap/ti3v61/data/datos_compras.csv)
+Tercera clase de R. Con lo visto hasta aquí ya se puede analizar una tabla de datos real. Se trabajan dos temas:
 
-La [correlación](/inacap/ti3v61/clase10b) dice qué tan relacionadas están dos variables. La **regresión lineal** va un paso más allá: busca la recta que mejor describe esa relación, y con ella permite **predecir** el valor de una variable a partir de otras.
+- **Estadística descriptiva:** medidas de posición, de tendencia central y de dispersión.
+- **Correlación:** cuánto se relacionan dos variables.
 
-La variable que se quiere predecir se llama **respuesta**, y las que se usan para predecirla, **explicativas** o covariables.
+Se usan `ggplot2` y los *data frames*, presentados en el [caso práctico](/inacap/ti3v61/clase11a).
 
-## 1. Los datos
+## 1. Los datos: `mpg`
 
-El archivo `datos_compras.csv` tiene 99 ventas de teléfonos, con la fecha, el producto, la cantidad vendida, el precio unitario y el total de la venta.
+`mpg` es una tabla de ejemplo que viene con `ggplot2`. Tiene 234 modelos de automóviles con su consumo de combustible. `data()` la carga en la sesión.
 
 ```r
 library(ggplot2)
-```
-
-A diferencia del archivo del [caso práctico](/inacap/ti3v61/clase10a), este no viene en el formato que `read.csv()` espera por defecto, así que hay que indicarle:
-
-- `header = TRUE`: la primera línea contiene los nombres de las columnas.
-- `sep = ";"`: las columnas están separadas por punto y coma, no por coma.
-- `fileEncoding = "Windows-1252"`: la codificación del archivo, para que lea bien los caracteres especiales.
-
-```r
-Total <- read.csv("datos_compras.csv", header = TRUE, row.names = NULL, sep = ";", fileEncoding = "Windows-1252")
-```
-
-:::callout[Ruta del archivo]{type="info"}
-En Google Colab, los archivos que se suben quedan en la carpeta `/content/`, y la ruta es `'/content/datos_compras.csv'`. Fuera de Colab, si el archivo está en el directorio de trabajo, basta con el nombre.
-:::
-
-`head()` acepta la cantidad de filas a mostrar.
-
-```r
-head(Total, 5)
+data(mpg)
+mpg
 ```
 
 ```terminal
-       fecha           producto cantidad precio total
-1 01/01/2014 Samsung Galaxy A20        4    263  1052
-2 02/01/2014    BLU Advance 5.0        2    330   660
-3 02/01/2014 Samsung Galaxy S69        1    324   324
-4 02/01/2014 Samsung Galaxy S69        2    324   648
-5 02/01/2014  Samsung Galaxy J7        4    154   616
+   manufacturer              model displ year cyl      trans drv cty hwy fl
+1          audi                 a4   1.8 1999   4   auto(l5)   f  18  29  p
+2          audi                 a4   1.8 1999   4 manual(m5)   f  21  29  p
+3          audi                 a4   2.0 2008   4 manual(m6)   f  20  31  p
+4          audi                 a4   2.0 2008   4   auto(av)   f  21  30  p
+5          audi                 a4   2.8 1999   6   auto(l5)   f  16  26  p
+6          audi                 a4   2.8 1999   6 manual(m5)   f  18  26  p
+7          audi                 a4   3.1 2008   6   auto(av)   f  18  27  p
+8          audi         a4 quattro   1.8 1999   4 manual(m5)   4  18  26  p
+9          audi         a4 quattro   1.8 1999   4   auto(l5)   4  16  25  p
+10         audi         a4 quattro   2.0 2008   4 manual(m6)   4  20  28  p
+# ... se muestran 10 de las 234 filas; falta la columna class
 ```
 
-## 2. Un modelo con una variable
-
-`lm()` (*linear model*) ajusta una regresión lineal. La relación se escribe como una **fórmula**: a la izquierda de `~` va la variable respuesta y a la derecha las explicativas. `total ~ precio` se lee «el total en función del precio».
-
 ```r
-mod_lm1 <- lm(formula = total ~ precio, data = Total)
+?mpg
 ```
 
-Al imprimir el modelo aparecen sus **coeficientes**.
+La ayuda describe cada columna. Las que se usan en esta clase son:
+
+- `cty`: rendimiento en ciudad, en millas por galón.
+- `hwy`: rendimiento en carretera, en millas por galón.
+- `displ`: cilindrada del motor, en litros.
+
+## 2. Estadística descriptiva
+
+### Medidas de posición
+
+Las medidas de posición dividen los datos ordenados en partes con la misma cantidad de observaciones. `summary()` entrega el mínimo, los tres cuartiles, la media y el máximo.
 
 ```r
-mod_lm1
+summary(mpg$cty)   # rendimiento en millas por galón en ciudad
 ```
 
 ```terminal
-
-Call:
-lm(formula = total ~ precio, data = Total)
-
-Coefficients:
-(Intercept)       precio  
-    472.238        1.824
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   9.00   14.00   17.00   16.86   19.00   35.00
 ```
 
-Los coeficientes definen la recta:
-
-$$
-\text{total} = 472{,}238 + 1{,}824 \cdot \text{precio}
-$$
-
-- El **intercepto** (`(Intercept)`) es el valor de la recta cuando el precio es cero.
-- El coeficiente de `precio` es la **pendiente**: por cada unidad que sube el precio, el total estimado sube 1,824.
-
-### Resumen del modelo
-
-`summary()` entrega el detalle del ajuste.
+`quantile()` calcula los percentiles que se le pidan. Con 0.25, 0.5 y 0.75 entrega los cuartiles: un 25 % de los autos rinde 14 millas por galón o menos, la mitad rinde 17 o menos y un 75 % rinde 19 o menos.
 
 ```r
-summary(mod_lm1)
+quantile(mpg$cty, probs = c(0.25, 0.5, 0.75))
 ```
 
 ```terminal
-
-Call:
-lm(formula = total ~ precio, data = Total)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--1257.6  -426.1  -392.7   -84.2  6105.1 
-
-Coefficients:
-            Estimate Std. Error t value Pr(>|t|)    
-(Intercept) 472.2377   232.8882   2.028 0.045329 *  
-precio        1.8240     0.4862   3.751 0.000299 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-Residual standard error: 1271 on 97 degrees of freedom
-Multiple R-squared:  0.1267,	Adjusted R-squared:  0.1177 
-F-statistic: 14.07 on 1 and 97 DF,  p-value: 0.0002993
+25% 50% 75% 
+ 14  17  19
 ```
 
-Del resumen se puede leer lo siguiente:
+### Medidas de tendencia central
 
-:::table{#tabla01 caption="Partes del resumen de un modelo lineal" layout="mixed" widths="220px,auto"}
-| Sección | Qué muestra |
-| --- | --- |
-| **Residuals** | Estadísticos de posición de los residuos, es decir, de las diferencias entre cada valor real y el que predice el modelo |
-| **Coefficients** | Los coeficientes estimados (`Estimate`), su error estándar (`Std. Error`), el estadístico t (`t value`), con el que se evalúa si el coeficiente es significativo, y el valor p de esa prueba (`Pr(>\|t\|)`) |
-| **Residual standard error** | Error estándar del ajuste: la raíz cuadrada del error cuadrático medio, penalizado por los grados de libertad |
-| **Multiple R-squared** | Porcentaje de la varianza de la respuesta que explica el modelo |
-| **Adjusted R-squared** | Versión penalizada del anterior, que toma en cuenta posibles sobreajustes del modelo |
-| **F-statistic** | Estadístico de la prueba F de Fisher, que evalúa si el modelo en su conjunto es significativo |
-:::
-
-Un coeficiente se considera **significativo** cuando su valor p es menor que 0,05, el nivel de significancia habitual. Los asteriscos lo indican de un vistazo: mientras más asteriscos, menor el valor p.
-
-En este modelo:
-
-- El coeficiente de `precio` tiene un valor p de 0,0003: es significativo. El precio sí se relaciona con el total.
-- El **R cuadrado** es 0,1267: el precio explica apenas un 12,7 % de la variación del total. El modelo es significativo, pero predice mal.
-- Los residuos confirman que hay ventas que el modelo no logra describir: el mayor es de 6105, una venta cuyo total real superó en esa cantidad a la predicción.
-
-## 3. Un modelo con dos variables
-
-Las variables explicativas se suman en la fórmula con `+`. El segundo modelo agrega la cantidad vendida.
+Indican el valor en torno al cual se agrupan los datos.
 
 ```r
-#names(Total)
-
-mod_lm2 <- lm(total ~ cantidad + precio, data = Total)
-
-mod_lm2
+mean(mpg$cty)
 ```
 
 ```terminal
-
-Call:
-lm(formula = total ~ cantidad + precio, data = Total)
-
-Coefficients:
-(Intercept)     cantidad       precio  
-   -678.717      295.101        2.286
+[1] 16.85897
 ```
 
-$$
-\text{total} = -678{,}717 + 295{,}101 \cdot \text{cantidad} + 2{,}286 \cdot \text{precio}
-$$
-
-Cada coeficiente indica cuánto cambia el total estimado cuando esa variable sube una unidad y la otra se mantiene fija: 295,1 por cada teléfono adicional y 2,29 por cada unidad de precio.
-
-## 4. Predecir con `predict()`
-
-`predict()` aplica un modelo a datos nuevos. Recibe el modelo y un *data frame* con los valores de las variables explicativas, que deben llamarse igual que en el modelo.
-
-Con el segundo modelo, para una venta de 4 teléfonos a un precio de 263:
-
 ```r
-test <- data.frame(precio = 263, cantidad = 4)
-predict(mod_lm2, test)
+median(mpg$cty)
 ```
 
 ```terminal
-       1 
-1102.991
+[1] 17
 ```
 
-Con el primer modelo, que solo conoce el precio:
+### Medidas de dispersión
+
+Indican qué tan separados están los datos entre sí. La **desviación estándar** es la raíz cuadrada de la varianza; `sd()` la calcula directamente.
 
 ```r
-test <- data.frame(precio = 263)
-predict(mod_lm1, test)
+sqrt(var(mpg$cty))   # desviación estándar
 ```
 
 ```terminal
-       1 
-951.9613
+[1] 4.255946
 ```
 
-Esos valores son los de la primera fila de la tabla, cuyo total real es 1052. El modelo con dos variables se equivoca por 51 y el de una variable por 100.
+```r
+sd(mpg$cty)   # desviación estándar
+```
 
-## 5. Graficar la recta ajustada
-
-¿Cómo se agrega la recta del modelo al gráfico de dispersión? Con `geom_line()`, usando como altura los valores que predice el modelo. Cuando a `predict()` no se le entregan datos nuevos, devuelve los valores ajustados para los mismos datos con que se entrenó el modelo.
+```terminal
+[1] 4.255946
+```
 
 ```r
-ggplot(Total) +
-  aes(x = precio, y = total) +
-  geom_point() +
-  geom_line(aes(x = precio, y = predict(mod_lm1)), col = "red")
+sd(mpg$hwy)   # millas por galón en carretera
+```
+
+```terminal
+[1] 5.954643
+```
+
+### Coeficiente de variación
+
+La desviación estándar está en la misma unidad que los datos, así que no sirve para comparar variables de escalas distintas. El **coeficiente de variación** mide la dispersión relativa: divide la desviación estándar por la media. Suele expresarse como porcentaje y permite comparar la variabilidad de conjuntos de datos con distintas escalas o unidades.
+
+```r
+sd(mpg$cty) / mean(mpg$cty)
+sd(mpg$hwy) / mean(mpg$hwy)
+```
+
+```terminal
+[1] 0.2524439
+[1] 0.2540358
+```
+
+El rendimiento en carretera tiene mayor desviación estándar que el de ciudad (5,95 contra 4,26), pero también una media más alta. En términos relativos, ambos varían lo mismo: cerca de un 25 %.
+
+## 3. Correlación de variables
+
+La **correlación** busca cuantificar el nivel de asociación que existe entre dos variables. El coeficiente más usado es el de **Pearson**, que toma valores entre −1 y 1:
+
+- **1:** correlación positiva o directamente proporcional. La nube de puntos sigue una recta de pendiente positiva.
+- **−1:** correlación negativa o inversamente proporcional.
+- **0:** no hay relación lineal.
+
+### Seleccionar las variables
+
+`dplyr` es una librería para manipular tablas. Su función `select()` se queda con las columnas indicadas.
+
+```r
+library(dplyr)   # librería de manipulación de tablas
+datos <- select(mpg, displ, hwy)   # hwy: millas por galón; displ: cilindrada
+datos
+```
+
+```terminal
+   displ hwy
+1    1.8  29
+2    1.8  29
+3    2.0  31
+4    2.0  30
+5    2.8  26
+6    2.8  26
+7    3.1  27
+8    1.8  26
+9    1.8  25
+10   2.0  28
+# ... se muestran 10 de las 234 filas
+```
+
+### Ver la relación en un gráfico
+
+Antes de calcular, conviene mirar. `geom_point()` dibuja la nube de puntos y `geom_smooth()` le agrega una línea de tendencia; con `method = "lm"` esa línea es una recta.
+
+```r
+ggplot(datos) + aes(x = displ, y = hwy) + geom_point() + geom_smooth(method = "lm")
+```
+
+```terminal
+`geom_smooth()` using formula = 'y ~ x'
 ```
 
 <img
 	src="/inacap/ti3v61/images/clase11b-01.png"
-	alt="Gráfico de dispersión de precio contra total, con una recta roja ascendente que deja muchos puntos lejos"
+	alt="Gráfico de dispersión de cilindrada contra rendimiento en carretera, con una recta de tendencia descendente"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
 
-La recta sube, pero muchos puntos quedan lejos de ella, sobre todo las ventas de total alto con precios bajos. Es lo que anticipaba el R cuadrado de 0,13.
+La relación es inversa: a mayor cilindrada, menor rendimiento. La banda gris en torno a la recta es su margen de incertidumbre.
 
-¿Y si se incluyen las demás covariables? Se repite el gráfico con el segundo modelo.
+El operador `%>%` de `dplyr` encadena operaciones: pasa la tabla de la izquierda a la función de la derecha. Aquí `filter()` deja solo los autos de cilindrada menor que 5, y con `method = "auto"` la línea de tendencia deja de ser recta y sigue la forma de los datos.
 
 ```r
-ggplot(Total) +
-  aes(x = precio, y = total) +
-  geom_point() +
-  geom_line(aes(x = precio, y = predict(mod_lm2)), col = "red")
+ggplot(datos %>% filter(displ < 5)) + aes(x = displ, y = hwy) + geom_point() + geom_smooth(method = "auto")
+```
+
+```terminal
+`geom_smooth()` using method = 'loess' and formula = 'y ~ x'
 ```
 
 <img
 	src="/inacap/ti3v61/images/clase11b-02.png"
-	alt="El mismo gráfico con las predicciones del segundo modelo: la línea roja zigzaguea siguiendo de cerca los puntos"
+	alt="Gráfico de dispersión de los autos de cilindrada menor que 5, con una curva de tendencia descendente"
 	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
 />
 
-La línea ya no es una recta sino un zigzag. No es un error: el segundo modelo depende también de la cantidad, y el gráfico solo tiene el precio en el eje horizontal. Dos ventas con el mismo precio y distinta cantidad tienen predicciones distintas, y la línea salta entre ellas. Lo importante es que ahora pasa mucho más cerca de los puntos.
+### Calcular la correlación
 
-:::callout[Por qué mejora tanto]{type="tip"}
-En esta tabla, el total de cada venta es exactamente la cantidad por el precio. Una regresión lineal no multiplica variables, las suma, así que no puede reproducir esa relación de forma exacta, pero al conocer la cantidad se acerca mucho más que cuando solo ve el precio.
-:::
-
-## 6. Intervalos de confianza
-
-Los coeficientes son estimaciones hechas a partir de una muestra. `confint()` entrega un **intervalo de confianza** para cada uno: el rango donde se espera que esté el valor real, con el nivel de confianza indicado en `level`.
+`cor()` sobre una tabla entrega la **matriz de correlaciones**: cada casilla es la correlación entre la variable de su fila y la de su columna. La diagonal vale 1 porque cada variable se correlaciona perfectamente consigo misma.
 
 ```r
-confint(mod_lm2, level = 0.95)
+cor(datos)   # Pearson
 ```
 
 ```terminal
-                  2.5 %     97.5 %
-(Intercept) -831.856904 -525.57728
-cantidad     276.859847  313.34277
-precio         2.001757    2.57089
+         displ      hwy
+displ  1.00000 -0.76602
+hwy   -0.76602  1.00000
 ```
 
-Las columnas `2.5 %` y `97.5 %` son los límites inferior y superior del intervalo del 95 %. Cada fila es un coeficiente del modelo:
+Una correlación de −0,77 confirma lo que mostraba el gráfico: una relación inversa y fuerte.
 
-- **Intercepto:** entre −831,86 y −525,58.
-- **Cantidad:** entre 276,86 y 313,34. Con un 95 % de confianza, cada teléfono adicional aumenta el total entre 277 y 313.
-- **Precio:** entre 2,00 y 2,57. Cada unidad adicional de precio aumenta el total entre 2,00 y 2,57.
+Con `method` se elige otro coeficiente. **Spearman** y **Kendall** no miden si los puntos forman una recta, sino si una variable crece (o decrece) siempre que la otra lo hace, aunque sea en curva.
 
-Los intervalos permiten ver no solo el efecto estimado de cada variable, sino también la precisión de esa estimación: mientras más estrecho el intervalo, más precisa es. Además, ninguno de los tres incluye el cero, lo que indica que los tres coeficientes son significativos.
+```r
+cor(datos, method = "spearman")
+```
+
+```terminal
+           displ        hwy
+displ  1.0000000 -0.8266576
+hwy   -0.8266576  1.0000000
+```
+
+```r
+cor(datos, method = "kendall")
+```
+
+```terminal
+           displ        hwy
+displ  1.0000000 -0.6536974
+hwy   -0.6536974  1.0000000
+```
+
+### Una relación que no es lineal
+
+```r
+install.packages("tidyverse")
+install.packages("corrplot")
+```
+
+Para ver la diferencia entre los coeficientes se fabrican datos con una relación conocida. `rnorm()` genera números aleatorios con distribución normal (gaussiana). `x` son 100 de esos números, `e` es un ruido aleatorio y `y` depende de `x` al cubo: la relación existe, pero es una curva, no una recta.
+
+```r
+x <- rnorm(100)
+e <- rnorm(100, sd = 1)
+y <- 1 + 3 * x^3 + e
+A <- data.frame(x = x, y = y)
+A
+```
+
+```terminal
+             x            y
+1   0.46763390   1.06022789
+2   0.49375890   0.54742167
+3  -0.17540166   2.25594555
+4   0.61574938   2.18691901
+5   1.33463997   6.13356291
+6   2.31355546  37.73018865
+7   1.21931396   6.63425357
+8   0.60383875   0.67070268
+9   1.42058539   7.82763977
+10 -0.75124387   0.07106418
+# ... se muestran 10 de las 100 filas
+```
+
+Como los datos son aleatorios, cada ejecución entrega valores distintos.
+
+```r
+ggplot(A) + aes(x, y) + geom_point()
+```
+
+<img
+	src="/inacap/ti3v61/images/clase11b-03.png"
+	alt="Nube de puntos con forma de curva cúbica: casi plana al centro y muy empinada en los extremos"
+	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
+/>
+
+El mismo gráfico se obtiene con `plot()`, la función de gráficos que viene con R:
+
+```r
+plot(x, y)
+```
+
+<img
+	src="/inacap/ti3v61/images/clase11b-04.png"
+	alt="El mismo gráfico de dispersión hecho con la función plot"
+	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
+/>
+
+```r
+cor(x, y, method = "spearman")
+```
+
+```terminal
+[1] 0.890021
+```
+
+Spearman da una correlación alta, 0,89, porque `y` crece siempre que `x` crece, aunque no lo haga en línea recta.
+
+### Gráfico de correlación
+
+`corrplot()` dibuja la matriz de correlaciones. Con `method = "circle"`, cada casilla es un círculo: el tamaño indica la fuerza de la correlación y el color su signo, azul para las positivas y rojo para las negativas.
+
+```r
+library(corrplot)
+```
+
+```terminal
+corrplot 0.92 loaded
+```
+
+```r
+corrplot(cor(datos, method = "pearson"), method = "circle")
+```
+
+<img
+	src="/inacap/ti3v61/images/clase11b-05.png"
+	alt="Gráfico de correlación de dos variables: círculos azules en la diagonal y rojos fuera de ella"
+	style={{ display: 'block', margin: '0 auto', width: '60%', background: '#fff' }}
+/>
+
+Una tabla también se puede pasar directamente a `plot()`:
+
+```r
+select(datos, displ, hwy) %>% plot()
+```
+
+<img
+	src="/inacap/ti3v61/images/clase11b-06.png"
+	alt="Gráfico de dispersión de cilindrada contra rendimiento en carretera hecho con plot"
+	style={{ display: 'block', margin: '0 auto', width: '70%', background: '#fff' }}
+/>
+
+## Tarea
+
+Hacer un análisis descriptivo de la tabla `mtcars`: aplicar los comandos de esta clase, interpretar sus resultados y analizar la correlación entre sus variables. El enunciado y su solución están en la [clase 12](/inacap/ti3v61/clase12b).
+
+`mtcars` viene con R. Tiene 32 automóviles y 11 variables.
+
+```r
+data(mtcars)
+mtcars
+```
+
+```terminal
+                     mpg cyl  disp  hp drat    wt  qsec vs am gear carb
+Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
+Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4
+Datsun 710          22.8   4 108.0  93 3.85 2.320 18.61  1  1    4    1
+Hornet 4 Drive      21.4   6 258.0 110 3.08 3.215 19.44  1  0    3    1
+Hornet Sportabout   18.7   8 360.0 175 3.15 3.440 17.02  0  0    3    2
+Valiant             18.1   6 225.0 105 2.76 3.460 20.22  1  0    3    1
+Duster 360          14.3   8 360.0 245 3.21 3.570 15.84  0  0    3    4
+Merc 240D           24.4   4 146.7  62 3.69 3.190 20.00  1  0    4    2
+Merc 230            22.8   4 140.8  95 3.92 3.150 22.90  1  0    4    2
+Merc 280            19.2   6 167.6 123 3.92 3.440 18.30  1  0    4    4
+# ... se muestran 10 de las 32 filas
+```
+
+```r
+?mtcars
+```
