@@ -354,7 +354,7 @@ const courseData = {
       date: 'Sáb 28, Nov 2026', 
       description: {
           text: 'Cada conexión deja una señal en la red',
-          href: ''
+          href: 'lectura09'
       }
     },
   ]

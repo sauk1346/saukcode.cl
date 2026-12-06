@@ -1,0 +1,141 @@
+# Cada conexión deja una señal en la red
+
+El monitoreo y análisis del tráfico de red es fundamental para comprender el comportamiento de los sistemas digitales y fortalecer la seguridad de la información en entornos tecnológicos. Su estudio permite **identificar riesgos**, asegurar la **continuidad operativa** y apoyar procesos de **auditoría basados en evidencia**.
+
+El recorrido avanza en tres pasos:
+
+1. **Monitoreo de red:** el proceso de supervisión continua de dispositivos, servicios y comunicaciones, para comprender cómo fluye la información en la infraestructura y detectar eventos que puedan afectar su funcionamiento normal.
+2. **Análisis de tráfico:** los indicadores de comportamiento sospechoso, la correlación de eventos, los sistemas IDS, IPS y SIEM, y herramientas como Wireshark, NetFlow y las plataformas de monitoreo.
+3. **Evaluación:** la seguridad de la infraestructura se evalúa mediante el análisis de eventos, la interpretación de registros y la identificación de incidentes, aplicando criterios de auditoría y la normativa vigente.
+
+## 1. Monitoreo de red
+
+El **monitoreo de red** corresponde al proceso de **supervisión continua** de los dispositivos, servicios y comunicaciones que forman parte de una infraestructura tecnológica. Su objetivo consiste en obtener **visibilidad** sobre el comportamiento de la red para detectar oportunamente problemas operacionales, incidentes de seguridad y posibles amenazas.
+
+Según las buenas prácticas promovidas por **NIST**, el monitoreo continuo constituye un **componente esencial de la gestión de seguridad**, ya que permite identificar cambios en el entorno tecnológico y responder de manera temprana frente a eventos que puedan afectar la **confidencialidad, integridad o disponibilidad** de la información.
+
+El monitoreo efectivo permite responder preguntas como:
+
+- ¿Quién accedió a la red?
+- ¿Qué recursos fueron utilizados?
+- ¿Existen comportamientos anómalos?
+- ¿Se están produciendo intentos de acceso no autorizados?
+- ¿La infraestructura opera dentro de parámetros normales?
+
+La capacidad de responder estas preguntas resulta fundamental para mantener la seguridad y continuidad de las operaciones organizacionales.
+
+### Componentes del monitoreo de red
+
+El monitoreo de red implica la supervisión de distintos elementos de la infraestructura tecnológica:
+
+- Dispositivos de red
+- Servidores
+- Aplicaciones
+- Eventos de seguridad
+
+Además, puede organizarse en distintas **categorías** según el tipo de información observada y el objetivo de seguridad asociado:
+
+:::table{#tabla01 caption="Tipos de monitoreo y su propósito" layout="mixed" widths="150px,auto,auto"}
+| Tipo de monitoreo | Ejemplo de información observada | Finalidad |
+| --- | --- | --- |
+| **Disponibilidad** | Estado de enlaces, dispositivos y servicios | Detectar caídas o interrupciones operacionales |
+| **Rendimiento** | Latencia, pérdida de paquetes, uso de ancho de banda | Identificar degradación de servicio |
+| **Seguridad** | Intentos de acceso, tráfico anómalo, eventos IDS/IPS | Detectar incidentes o comportamientos sospechosos |
+| **Configuración** | Cambios en reglas, rutas o parámetros de dispositivos | Identificar modificaciones no autorizadas |
+| **Tráfico** | Flujos, protocolos, puertos y destinos | Analizar patrones de comunicación y posibles amenazas |
+:::
+
+### Sistemas IDS e IPS
+
+Los eventos generados por IDS, IPS, *firewalls*, *switches*, *routers* y servidores deben **centralizarse** idealmente en una plataforma de gestión de *logs* o **SIEM**. Esto permite correlacionar eventos, detectar patrones anómalos y generar **alertas tempranas** ante posibles incidentes.
+
+Una de las tecnologías más utilizadas para supervisar infraestructuras corresponde a los sistemas IDS e IPS:
+
+:::table{#tabla02 caption="Diferencias entre IDS e IPS" layout="mixed" widths="200px,auto,auto"}
+| Sistema | Qué hace | Ejemplos |
+| --- | --- | --- |
+| **IDS** (*Intrusion Detection System*) | **Detecta** actividades potencialmente maliciosas: analiza tráfico de red, eventos de seguridad y patrones de comportamiento. Ante una situación sospechosa, **genera alertas** para que el equipo de seguridad investigue | Escaneos de puertos, intentos repetidos de autenticación, comportamientos anómalos |
+| **IPS** (*Intrusion Prevention System*) | Además de detectar amenazas, incorpora **respuesta automática** | Bloquear conexiones, filtrar tráfico malicioso, interrumpir actividades sospechosas |
+:::
+
+Por su capacidad de respuesta, los IPS son considerados mecanismos de **protección activa** dentro de la infraestructura.
+
+## 2. Análisis de tráfico de red
+
+Cada vez que un dispositivo se conecta, envía o recibe información, genera **tráfico** dentro de la infraestructura de red. El tráfico de red corresponde al conjunto de datos que circula entre dispositivos conectados a una infraestructura tecnológica. Analizarlo permite conocer cómo se comunican los sistemas, qué recursos utilizan y si existen comportamientos que puedan representar un riesgo para la seguridad.
+
+Desde una perspectiva de auditoría y monitoreo, el análisis de tráfico ayuda a **identificar** actividades anómalas, **detectar** incidentes potenciales y **obtener** evidencias sobre el funcionamiento de la red. No se trata únicamente de observar el volumen de datos, sino de comprender:
+
+- ¿**Quién** se comunica?
+- ¿**Qué** servicios se utilizan?
+- ¿**Cuándo** ocurren las comunicaciones?
+- ¿**Cuánto** volumen de información se intercambia?
+
+### Indicadores de tráfico sospechoso
+
+Existen ciertos patrones que suelen alertar a los equipos de seguridad:
+
+:::table{#tabla03 caption="Indicadores de tráfico sospechoso" layout="mixed" widths="220px,auto"}
+| Indicador | Puede evidenciar |
+| --- | --- |
+| **Volúmenes inusuales de tráfico** | Exfiltración de información, ataques de denegación de servicio, *malware* activo |
+| **Conexiones hacia destinos desconocidos** | Comunicación con servidores maliciosos, actividad de *botnets*, compromiso de sistemas internos |
+| **Intentos reiterados de autenticación** | Ataques de fuerza bruta, robo de credenciales, accesos no autorizados |
+| **Tráfico fuera de horarios habituales** | Uso indebido de recursos, actividades internas sospechosas, persistencia de atacantes |
+:::
+
+### Herramientas para análisis de tráfico
+
+Las organizaciones utilizan diversas herramientas para observar y analizar el comportamiento de sus redes:
+
+:::table{#tabla04 caption="Herramientas para análisis de tráfico" layout="mixed" widths="200px,auto"}
+| Herramienta | Uso |
+| --- | --- |
+| **Wireshark** | Captura y analiza **paquetes** de red en detalle. Ampliamente utilizado para diagnóstico, investigación de incidentes y análisis forense |
+| **NetFlow** | Entrega información sobre los **flujos** de comunicación entre dispositivos: consumo de ancho de banda, origen y destino de las conexiones y tendencias de tráfico |
+| **Microsoft Sentinel** | Solución **SIEM** basada en la nube que centraliza eventos de seguridad y facilita el monitoreo continuo |
+| **Splunk** | Recopila, correlaciona y analiza grandes volúmenes de **registros** y eventos |
+:::
+
+### SIEM y correlación de eventos
+
+Las infraestructuras modernas generan miles o incluso millones de eventos diariamente, y analizar manualmente esta información resulta prácticamente imposible. Por esta razón, las organizaciones implementan plataformas **SIEM** (*Security Information and Event Management*, gestión de información y eventos de seguridad).
+
+Estas soluciones permiten:
+
+- Centralizar registros.
+- **Correlacionar** eventos.
+- Detectar amenazas.
+- Generar alertas.
+- Facilitar investigaciones.
+
+:::callout[Ejemplo]{type="info"}
+Un SIEM puede relacionar un **intento fallido de autenticación**, un **cambio de permisos** y una **transferencia masiva de datos**, y determinar que dichas actividades podrían formar parte de un **mismo incidente** de seguridad.
+:::
+
+Las tecnologías de monitoreo no actúan de forma aislada: IDS, IPS y SIEM trabajan en conjunto para entregar **visibilidad, contexto** y apoyo en la toma de decisiones dentro de entornos complejos.
+
+## 3. Indicadores y gestión de riesgos
+
+### Indicadores de seguridad y monitoreo
+
+La evaluación de la seguridad requiere **métricas** que permitan medir el desempeño de los controles implementados. Algunos indicadores frecuentes:
+
+- Número de incidentes detectados.
+- Tiempo promedio de detección.
+- Tiempo promedio de respuesta.
+- Cantidad de dispositivos monitoreados.
+- Eventos críticos registrados.
+- Vulnerabilidades pendientes de remediación.
+
+Estos indicadores permiten evaluar la **madurez** de la seguridad de infraestructura y apoyar la toma de decisiones.
+
+### Relación entre monitoreo y gestión de riesgos
+
+El monitoreo continuo no solo permite detectar incidentes, sino también **mejorar los procesos de gestión de riesgos**. La información obtenida mediante *logs*, SIEM, IDS, IPS y análisis de tráfico permite identificar nuevas amenazas y **actualizar permanentemente** las evaluaciones de riesgo realizadas por la organización.
+
+De esta forma, la seguridad deja de ser una actividad **reactiva** y se transforma en un proceso de **mejora continua**.
+
+:::callout[Para reflexionar]{type="tip"}
+La seguridad no depende solo de proteger, sino también de **observar de manera continua** lo que ocurre en la red. La identificación de eventos, patrones y el uso de herramientas especializadas permiten observar el comportamiento real de una infraestructura; la correlación de eventos con IDS, IPS y SIEM fortalece la capacidad de respuesta frente a incidentes. En la práctica, estas competencias permiten interpretar **señales tempranas de riesgo** y transformar la información en acciones concretas de protección y mejora continua.
+:::
