@@ -27,7 +27,7 @@ const courseData = {
       weighting: '15%',
       description: {
         text: 'Prueba Mixta (alternativa-escrita)',
-        href: '',
+        href: 'eval01',
       }
     },
     {

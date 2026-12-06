@@ -1,0 +1,267 @@
+# Evaluación 1 - Fundamentos de la minería de datos
+
+## Sección de Alternativas (32 puntos)
+
+<Quiz questions={[
+	{
+		question: "En la base IMC, el IMC medio es 27,03 kg/m² y la mediana 26,9. ¿Qué conclusión descriptiva es correcta?",
+		options: [
+			"El valor central de la base cae en el rango de Sobrepeso (25 a 29,9).",
+			"La mayoría de la base tiene obesidad.",
+			"La distribución es muy asimétrica porque la media y la mediana difieren.",
+			"Todas las personas de la base tienen sobrepeso."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Una persona de la base IMC es alta y muy liviana: ni su estatura ni su peso son extremos por separado. ¿Qué distancia la detecta mejor como atípica?",
+		options: [
+			"Hamming.",
+			"Gauss variable por variable.",
+			"Mahalanobis.",
+			"Jaccard."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Un cliente está 15 años sobre la edad media (σ = 15 años) y otro gasta $15.000 sobre el gasto medio (σ = $5.000). ¿Cuál es más inusual respecto de su variable?",
+		options: [
+			"Son iguales, porque ambas diferencias valen 15 unidades.",
+			"No se pueden comparar, porque son variables de distinto tipo.",
+			"El de la edad, porque 15 años es una diferencia muy grande.",
+			"El del gasto: 3 desviaciones, frente a 1 desviación de la edad."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "En la base IMC, el CV del peso es ≈ 15,3 % y el del IMC ≈ 11,0 %. ¿Qué se concluye?",
+		options: [
+			"No se pueden comparar porque tienen unidades distintas.",
+			"El peso tiene mayor variabilidad relativa que el IMC.",
+			"El IMC varía más porque sus valores son menores.",
+			"Ambas varían igual."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Entre la inversión en publicidad y las ventas mensuales se obtiene r = 0,85. ¿Qué conclusión es correcta?",
+		options: [
+			"Relación positiva fuerte, pero eso no prueba que la publicidad cause las ventas.",
+			"La relación es débil, porque r no alcanza el valor máximo de 1.",
+			"La publicidad causa el 85 % de las ventas mensuales de la empresa.",
+			"Las ventas causan la inversión en publicidad, y no al revés."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un modelo de precio de viviendas usa «metros cuadrados» y «número de habitaciones», y ambas tienen VIF = 14. ¿Qué indica y qué hacer?",
+		options: [
+			"Multicolinealidad: ambas aportan casi lo mismo; conviene eliminar o combinar una.",
+			"Que ambas son irrelevantes para el precio y deben eliminarse.",
+			"Que el modelo es muy bueno, porque ambas variables pesan mucho.",
+			"Que faltan muchos datos en ambas variables y hay que imputarlos."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un nodo de un árbol contiene solo clientes que compraron. ¿Cuánto valen su entropía y su Gini, y qué hace el algoritmo?",
+		options: [
+			"Entropía 0 y Gini 1; el algoritmo elimina el nodo.",
+			"No se pueden calcular, porque el nodo tiene una sola clase.",
+			"Ambos valen 0: el nodo es puro y no necesita dividirse más.",
+			"Entropía 1 y Gini 0,5; el algoritmo sigue dividiendo."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "La clasificación de IMC tiene 4 clases. Si las 4 tuvieran la misma proporción, ¿cuál sería la entropía?",
+		options: [
+			"2 bits.",
+			"1 bit.",
+			"4 bits.",
+			"0 bits."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un modelo de ventas entrenado antes de una crisis sin precedentes empieza a fallar después de ella. ¿Qué ocurrió?",
+		options: [
+			"Deriva de datos: los textos son más sofisticados.",
+			"Un error de programación.",
+			"Sobreajuste en el entrenamiento.",
+			"Deriva de concepto."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Se sospecha que la relación entre estatura y peso no es igual en mujeres y hombres. ¿Qué visualización permite revisarlo mejor?",
+		options: [
+			"Un gráfico de dispersión estatura–peso con los puntos coloreados por sexo.",
+			"Dos gráficos de torta, uno por sexo, con la proporción de cada rango de peso.",
+			"Un histograma del peso de toda la base, con 20 intervalos.",
+			"Un gráfico de barras con el número de personas de cada sexo."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Si a los tiempos 4, 6, 8, 10 y 12 minutos se les suman 5 minutos a todos (por un nuevo trámite fijo), ¿qué pasa con la media y la desviación estándar?",
+		options: [
+			"La media sube de 8 a 13 minutos; la desviación estándar no cambia (≈ 2,83).",
+			"Ambas suben 5 minutos, porque todos los datos aumentaron.",
+			"La media sube a 13 y la desviación sube a 7,83 minutos.",
+			"Ninguna cambia, porque se sumó lo mismo a todas las observaciones."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "En el caso de telecomunicaciones, ¿qué par de datos adicionales mejoraría más plausiblemente la predicción del abandono?",
+		options: [
+			"La fecha en que se creó la base de datos.",
+			"El número de identificación del cliente y el color de su teléfono.",
+			"Atrasos de pago y contactos con soporte.",
+			"Una segunda columna con el valor de «abandonó»."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Un analista aplica k-means a la base de clientes «para ver qué sale», sin una pregunta previa, y presenta 7 grupos numerados sin describirlos. ¿Cuál es el principal problema desde la definición de minería de datos?",
+		options: [
+			"Ejecutó un algoritmo «porque sí».",
+			"El problema es que no usó redes neuronales.",
+			"Siete grupos son demasiados; con tres el análisis sería correcto.",
+			"Debió usar KNN, porque k-means no sirve para clientes."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "La regla «pañales + cerveza → snacks» tiene soporte 12 % y confianza 68 %. Si los snacks aparecen en el 34 % de todas las compras, ¿cuánto vale el lift y qué indica?",
+		options: [
+			"Lift = 0,12: la asociación es débil, como indica el soporte.",
+			"Lift = 0,5: comprar pañales y cerveza reduce la compra de snacks.",
+			"Lift = 2,6: la asociación es negativa por la confianza.",
+			"Lift = 2: duplica la probabilidad de llevar snacks; asociación positiva."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "Un estudiante responde: «Los clientes con 4 reclamos abandonan; por lo tanto, los reclamos causan el abandono». Según el solucionario, ¿cómo debe tratarse la utilidad de una variable antes de modelar?",
+		options: [
+			"Como una causa demostrada por la tabla.",
+			"Como una conclusión, porque un solo cliente basta para demostrarlo.",
+			"Como irrelevante, porque las variables numéricas no predicen.",
+			"Como una hipótesis razonable que debe comprobarse con datos."
+		],
+		correctIndex: 3
+	},
+	{
+		question: "«Clasificación binaria con precisión mínima de 75 % y recall de 70 %» se define en la fase 1. ¿Para qué sirve definirlo tan temprano?",
+		options: [
+			"Para no tener que preparar los datos antes de modelar.",
+			"Para tener un criterio con el que la Evaluación decida si el modelo cumple.",
+			"Para elegir desde el inicio el lenguaje de programación del proyecto.",
+			"Para poder saltarse la fase de evaluación antes del despliegue."
+		],
+		correctIndex: 1
+	}
+]} />
+
+## Parte de Desarrollo (48 puntos)
+
+### Caso 1 - Identificar problema, información y variables (16 puntos)
+
+Una empresa de telecomunicaciones quiere anticipar qué clientes podrían cancelar su contrato durante los próximos 30 días. Dispone de información histórica de sus clientes.
+
+:::table{#tabla01 caption="Variables disponibles" layout="mixed" widths="240px,auto"}
+| Variable | Ejemplo |
+| --- | --- |
+| Edad | 42 años |
+| Antigüedad como cliente | 36 meses |
+| Plan contratado | Premium |
+| Pago mensual | \$45.000 |
+| Número de reclamos | 4 |
+| Consumo mensual de datos | 35 GB |
+| Canal de contratación | Web |
+| Abandonó la empresa | Sí |
+:::
+
+Responda y justifique:
+
+1. ¿Cuál es el problema de negocio que se intenta resolver?
+2. ¿Cuál sería la variable objetivo?
+3. Clasifique las variables en numéricas y categóricas.
+4. ¿El problema se aproxima más a clasificación, regresión o agrupamiento? Justifique.
+5. ¿Qué variables considera inicialmente más útiles y por qué?
+6. ¿Qué información adicional podría ser útil para mejorar el análisis?
+
+:::solution
+1. **Problema de negocio:** anticipar qué clientes podrían cancelar su contrato (abandono o *churn*).
+2. **Variable objetivo:** «Abandonó la empresa», con valores Sí/No.
+3. **Tipos de variables:**
+    - **Numéricas:** edad, antigüedad como cliente, pago mensual, número de reclamos y consumo mensual de datos.
+    - **Categóricas:** plan contratado, canal de contratación y abandonó la empresa.
+4. **Clasificación**, porque la variable objetivo contiene clases discretas (Sí/No): es una clasificación binaria. No es regresión, porque no se estima un valor numérico continuo, ni agrupamiento, porque sí existe una variable objetivo etiquetada.
+5. **Variables útiles:** número de reclamos, antigüedad, pago mensual, consumo y plan contratado. Su utilidad real es una **hipótesis razonable** que debe comprobarse con datos (EDA y medidas como la ganancia de información). La variable objetivo no se usa como predictora.
+6. **Información adicional:** atrasos de pago, contactos con soporte, cambios de plan, satisfacción y promociones recibidas.
+
+Una respuesta completa identifica el problema y la variable objetivo, clasifica correctamente las variables, reconoce un problema de clasificación y trata la utilidad de las variables como hipótesis que se comprueba con datos.
+:::
+
+### Caso 2 - Minería de textos y webmining (16 puntos)
+
+Una cadena de restaurantes recibe miles de comentarios desde encuestas, redes sociales y reseñas web. La gerencia quiere conocer los principales motivos de insatisfacción y detectar qué temas aparecen con mayor frecuencia.
+
+Responda y justifique:
+
+1. ¿Qué tipo de datos predominan en este caso: estructurados o no estructurados?
+2. ¿Qué técnica general sería apropiada: minería de textos, webmining o ambas? Justifique.
+3. Proponga tres variables o características que podrían obtenerse desde los textos.
+4. ¿Qué información de la web podría complementar los comentarios?
+5. Explique cómo los resultados podrían convertirse en una decisión empresarial.
+
+:::solution
+1. **No estructurados:** comentarios y reseñas en lenguaje natural.
+2. **Minería de textos** para analizar el contenido de los comentarios, y **webmining** si además se explora el comportamiento o el contenido web (por ejemplo, las reseñas y su contexto en cada sitio). En este caso conviene usar ambas.
+3. **Características desde los textos:** sentimiento, tema principal, frecuencia de términos y presencia de conceptos como «demora», «precio» o «atención».
+4. **Información web:** puntuación, fecha, canal, página visitada, ubicación general de la sucursal o interacción.
+5. **Decisión empresarial:** según los temas y sucursales con más comentarios negativos, mejorar los tiempos de atención, capacitar al personal, corregir productos o priorizar sucursales.
+
+El valor está en convertir los hallazgos en decisiones: la minería de textos analiza el contenido y el webmining aporta el comportamiento o el contenido web.
+:::
+
+### Caso 3 - Distancia euclidiana y similitud entre clientes (16 puntos)
+
+Una empresa representa a sus clientes usando dos variables ya estandarizadas.
+
+:::table{#tabla02 caption="Clientes estandarizados" layout="mixed" widths="120px,auto,auto"}
+| Cliente | Variable 1 | Variable 2 |
+| --- | --- | --- |
+| A | 1 | 1 |
+| B | 5 | 4 |
+| C | 2 | 2 |
+:::
+
+Responda y justifique:
+
+1. Calcule la distancia euclidiana entre A y B.
+2. Calcule la distancia euclidiana entre A y C.
+3. ¿Qué cliente es más parecido a A: B o C?
+4. Explique por qué el escalado de variables es importante antes de calcular distancias.
+5. Mencione una técnica de minería de datos donde resulte útil medir cercanía entre observaciones.
+
+:::solution
+1. Distancia entre A y B:
+
+$$
+d(A,B) = \sqrt{(5-1)^2 + (4-1)^2} = \sqrt{16 + 9} = \sqrt{25} = 5
+$$
+
+2. Distancia entre A y C:
+
+$$
+d(A,C) = \sqrt{(2-1)^2 + (2-1)^2} = \sqrt{1 + 1} = \sqrt{2} \approx 1{,}41
+$$
+
+3. **C** es más parecido a A, porque su distancia es menor ($1{,}41 < 5$).
+4. **Escalado:** una variable de gran magnitud puede dominar artificialmente la distancia. Al escalar, todas las variables contribuyen en una escala comparable.
+5. **Técnica:** KNN (vecinos más cercanos) o *clustering*, ya que ambas se basan en la cercanía entre observaciones.
+:::
