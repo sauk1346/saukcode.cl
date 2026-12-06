@@ -1,0 +1,313 @@
+# Anticipar el futuro y clasificar para decidir
+
+Hasta ahora has descrito, explorado y comprendido los datos mediante estadísticas, visualizaciones y análisis de correlación. Ahora darás el salto cualitativo que distingue el **análisis descriptivo** del **análisis predictivo**: ya no solo preguntarás «¿cómo son los datos?», sino «¿qué valor o resultado esperamos para una nueva observación?». Para ello trabajarás con dos modelos fundamentales: la **regresión lineal**, que permite predecir valores numéricos, y la **regresión logística**, que permite clasificar resultados binarios, como sí/no, fraude/no fraude o abandono/no abandono.
+
+Implementarás modelos predictivos en R usando `lm()` para la regresión lineal y `glm()` con familia binomial para la regresión logística. Aprenderás a interpretar coeficientes, p-valores, R-cuadrado, residuos, probabilidades y *odds ratios*; a generar predicciones con `predict()`, y a evaluar el desempeño de los modelos mediante el análisis de residuos, la matriz de confusión y métricas como *accuracy*, *precision*, *recall* y F1. El contexto será siempre aplicado: datos de arriendos, producción, ventas u otros del entorno local chileno.
+
+La correlación que analizaste previamente es la **base intuitiva** de la regresión lineal. Si dos variables tienen alta correlación positiva, la recta de regresión tendrá pendiente positiva y el R-cuadrado será alto; las variables con baja correlación no son buenas predictoras en un modelo lineal simple. Esta conexión permite pasar desde la identificación de patrones en los datos hacia la construcción de modelos capaces de estimar valores o clasificar nuevos casos.
+
+## 1. Regresión lineal simple con `lm()`
+
+La **regresión lineal simple** modela la relación entre una variable respuesta $Y$ (dependiente) y una variable predictora $X$ (independiente) mediante una recta:
+
+$$
+Y = b_0 + b_1 X + \text{error}
+$$
+
+En R, la función `lm()` ajusta este modelo:
+
+```r
+modelo <- lm(precio ~ superficie, data=df_arriendos)
+summary(modelo)
+```
+
+El *output* de `summary(modelo)` contiene los elementos que se deben saber interpretar:
+
+:::table{#tabla01 caption="Componentes del output de summary(lm())" layout="mixed" widths="200px,auto"}
+| Componente del *output* | Cómo interpretarlo |
+| --- | --- |
+| **Intercept** ($b_0$) | Valor predicho de $Y$ cuando $X = 0$. En la práctica puede no tener interpretación directa (ej.: propiedad de 0 m²), pero es el ancla matemática de la recta |
+| **Coeficiente de $X$** ($b_1$) | Cambio esperado en $Y$ por cada unidad de aumento en $X$, manteniendo lo demás constante. Si $b_1 = 12$ para superficie, cada m² adicional aumenta el precio en 12 UF |
+| **Std. Error** | Error estándar de cada coeficiente. Menor = estimación más precisa |
+| **p-valor del coeficiente** | Prueba t para cada coeficiente. $p < 0{,}05$ indica que el coeficiente es estadísticamente distinto de cero (la variable aporta al modelo) |
+| **R-cuadrado** ($R^2$) | Proporción de la varianza de $Y$ explicada por el modelo. $R^2 = 0{,}70$ → el modelo explica el 70 % de la variabilidad en $Y$; el 30 % restante se debe a factores no incluidos |
+| **$R^2$ ajustado** | Penaliza la complejidad del modelo: aumenta solo si el nuevo predictor mejora el ajuste más que lo esperado por azar. Usar siempre para comparar modelos con diferente número de predictores |
+| **Residual standard error** | Error típico de las predicciones, en las mismas unidades que $Y$. Cuantifica la dispersión promedio de las predicciones |
+:::
+
+## 2. Regresión lineal múltiple
+
+La **regresión múltiple** incorpora dos o más predictores:
+
+$$
+Y = b_0 + b_1 X_1 + b_2 X_2 + \dots + \text{error}
+$$
+
+Cada coeficiente $b_i$ representa el efecto de $X_i$ sobre $Y$ manteniendo las demás variables constantes (**efecto parcial**).
+
+```r
+modelo_mult <- lm(precio ~ superficie + habitaciones + ano_construccion, data=df)
+summary(modelo_mult)
+```
+
+### Multicolinealidad: el problema oculto de la regresión múltiple
+
+Si los predictores están altamente correlacionados entre sí ($r > 0{,}8$–$0{,}9$), los coeficientes se vuelven **inestables**, pueden cambiar de signo y son difíciles de interpretar. Se diagnostica con el **factor de inflación de la varianza** (VIF):
+
+```r
+library(car)
+vif(modelo_mult)
+```
+
+:::table{#tabla02 caption="Diagnóstico de multicolinealidad con VIF" layout="mixed" widths="100px,auto,auto"}
+| VIF | Diagnóstico | Acción recomendada |
+| --- | --- | --- |
+| **< 5** | Sin multicolinealidad | Mantener todas las variables |
+| **5 – 10** | Multicolinealidad moderada | Revisar correlaciones entre predictores |
+| **> 10** | Multicolinealidad severa | Eliminar o combinar los predictores problemáticos |
+:::
+
+## 3. Predicciones con `predict()`
+
+```r
+# Predicción puntual para nuevos datos
+nuevos <- data.frame(superficie=80, habitaciones=3, ano_construccion=2010)
+predict(modelo_mult, newdata=nuevos)
+
+# Con intervalo de confianza al 95% para el valor medio esperado
+predict(modelo_mult, newdata=nuevos, interval="confidence", level=0.95)
+
+# Con intervalo de predicción al 95% para una observación individual
+predict(modelo_mult, newdata=nuevos, interval="prediction", level=0.95)
+```
+
+### Intervalo de confianza frente a intervalo de predicción
+
+- **Intervalo de confianza** (`interval="confidence"`): rango del **valor medio esperado** de $Y$ para ese perfil de $X$. Es más estrecho.
+- **Intervalo de predicción** (`interval="prediction"`): rango para una **nueva observación individual**. Siempre es más amplio que el de confianza, porque incluye la variabilidad individual.
+
+:::callout[Al comunicar predicciones]{type="tip"}
+Al comunicar predicciones al cliente o tomador de decisiones, siempre se reporta el **intervalo**, no solo el valor puntual: «El arriendo esperado es \$850.000, con un rango plausible del 95 % entre \$780.000 y \$920.000».
+:::
+
+## 4. Diagnóstico del modelo: análisis de residuos
+
+Los **supuestos** del modelo lineal se evalúan visualmente con `plot(modelo)`, que genera cuatro gráficos diagnósticos:
+
+:::table{#tabla03 caption="Gráficos diagnósticos de plot(modelo)" layout="mixed" widths="200px,auto,auto"}
+| Gráfico | Qué evalúa | Señal de problema |
+| --- | --- | --- |
+| **Residuals vs. Fitted** | Linealidad y homocedasticidad | Patrón no aleatorio (curva, embudo, etc.) |
+| **Normal Q-Q** | Normalidad de los residuos | Puntos alejados de la diagonal en los extremos |
+| **Scale-Location** | Homocedasticidad (varianza constante) | Línea no horizontal o patrón de embudo |
+| **Residuals vs. Leverage** | Observaciones influyentes | Puntos con alta influencia (distancia de Cook > 1) |
+:::
+
+:::callout[Sobre el R²]{type="warning"}
+$R^2$ solo mide qué tan bien el modelo se ajusta a los datos de **entrenamiento**. Un $R^2$ alto con pocos datos puede ser resultado de **sobreajuste** (*overfitting*). Siempre evalúa el modelo en datos nuevos o con validación cruzada: $R^2 = 0{,}88$ en entrenamiento y $0{,}51$ en evaluación es la señal clásica de sobreajuste.
+:::
+
+El recorrido completo es: observar la relación entre las variables, representar esa relación con una recta e interpretar qué informa el modelo.
+
+### Actividad: los números del modelo cuentan una historia
+
+Una empresa de *retail* desarrolló un modelo de regresión para analizar qué factores se relacionan con sus ventas mensuales. Este es el *output* de `summary(lm())`:
+
+```terminal
+Call:
+lm(formula = ventas_miles ~ publicidad_miles +
+    precio_promedio, data = df_ventas)
+
+Residuals:
+   Min      1Q  Median      3Q     Max
+-45.20  -11.40    0.85   12.10   49.60
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)
+(Intercept)       120.500     35.200   3.423   0.0009 ***
+publicidad_miles    4.800      0.900   5.333  < 0.001 ***
+precio_promedio    -1.200      0.850  -1.412   0.1610
+
+Residual standard error: 18.5 on 97 degrees of freedom
+Multiple R-squared: 0.680
+Adjusted R-squared: 0.673
+F-statistic: 103.1 on 2 and 97 DF
+p-value: < 0.001
+```
+
+**Pregunta 1.** La empresa utiliza un nivel de significancia del 5 % ($\alpha = 0{,}05$). ¿Qué conclusión es correcta respecto de los coeficientes del modelo?
+
+:::callout[Resolución]{type="note"}
+**El intercepto y `publicidad_miles` son significativos; `precio_promedio` no presenta evidencia suficiente al nivel del 5 %.** En la columna `Pr(>|t|)`, los p-valores del intercepto (0,0009) y de `publicidad_miles` (< 0,001) son inferiores a 0,05, por lo que existe evidencia estadística para considerar sus coeficientes distintos de cero. El de `precio_promedio` (0,1610) es mayor que 0,05. Que un coeficiente sea distinto de cero o negativo no basta: la significancia se decide comparando cada p-valor con $\alpha$.
+:::
+
+**Pregunta 2.** El modelo presenta `Multiple R-squared: 0.680`, `Adjusted R-squared: 0.673` y `Residual standard error: 18.5`. ¿Cuál es la interpretación más adecuada?
+
+:::callout[Resolución]{type="note"}
+**El modelo explica aproximadamente el 68 % de la variabilidad observada en las ventas, mientras que cerca del 32 % queda sin explicar por estas variables.** El $R^2$ no corresponde a un porcentaje de aciertos ni indica que las variables «produjeron» el 68 % de las ventas: expresa qué proporción de la variabilidad de la variable dependiente explica el modelo. El $R^2$ ajustado es levemente menor (0,673) porque considera la cantidad de variables incluidas.
+:::
+
+## 5. Regresión logística con `glm()`
+
+Muchos problemas de negocio requieren predecir una **categoría**: ¿este cliente abandonará el servicio o no? ¿Este correo es *spam* o no? ¿Este paciente tiene riesgo alto o bajo de readmisión? Cuando la variable a predecir es **binaria** (dos categorías: sí/no, 0/1, fraude/no fraude), la herramienta estadística apropiada es la **regresión logística**.
+
+La regresión logística es una **extensión de la regresión lineal** que usa una función de enlace logística para asegurar que las predicciones estén en el rango de probabilidad $[0, 1]$. Los coeficientes se interpretan de otra forma (en *log-odds*, no en unidades de la respuesta), pero el proceso de ajuste, selección de variables y evaluación sigue la misma lógica.
+
+En R se ajusta con `glm()` (*Generalized Linear Model*) especificando `family=binomial`:
+
+```r
+modelo_log <- glm(churn ~ antiguedad + n_reclamos + saldo_promedio,
+                  data=df_clientes, family=binomial)
+summary(modelo_log)
+```
+
+Los coeficientes se expresan en ***log-odds***. Para una interpretación práctica se transforman en ***odds ratios*** (OR) con `exp()`:
+
+```r
+exp(coef(modelo_log))      # odds ratios de todos los predictores
+exp(confint(modelo_log))   # intervalos de confianza de los OR
+```
+
+:::table{#tabla04 caption="Interpretación de los odds ratios" layout="mixed" widths="100px,auto,auto"}
+| *Odds ratio* | Interpretación | Ejemplo práctico |
+| --- | --- | --- |
+| **OR > 1** | La variable aumenta la probabilidad del evento | OR = 2,5 para `n_reclamos`: por cada reclamo adicional, las *odds* de abandono se multiplican por 2,5 |
+| **OR < 1** | La variable disminuye la probabilidad del evento | OR = 0,16 para `promedio_notas`: cada punto más de promedio reduce las *odds* de deserción en un 84 % |
+| **OR = 1** | La variable no tiene efecto sobre la probabilidad | La variable no es estadísticamente significativa en el modelo |
+:::
+
+### Predicción y umbral de clasificación
+
+```r
+# Probabilidades predichas (entre 0 y 1)
+prob_churn <- predict(modelo_log, newdata=df_test, type="response")
+
+# Aplicar umbral de clasificación (default: 0,5)
+clase_predicha <- ifelse(prob_churn > 0.5, "Si", "No")
+
+# Umbral más bajo para maximizar recall (detectar más casos positivos)
+clase_predicha_recall <- ifelse(prob_churn > 0.3, "Si", "No")
+```
+
+El **umbral óptimo es una decisión de negocio**. El umbral de 0,5 es solo el punto de partida; el óptimo depende del **costo relativo de los errores**:
+
+- **Detección de fraude o enfermedad grave:** bajar el umbral (ej.: 0,3) para aumentar el *recall*. El costo de un falso negativo (no detectar el caso real) es mucho mayor que el de un falso positivo.
+- **Filtro de *spam*:** subir el umbral (ej.: 0,7) para aumentar la precisión. El costo de bloquear un correo legítimo es mayor que el de dejar pasar un *spam*.
+- Esta decisión debe tomarse con los ***stakeholders*** del negocio, no de forma unilateral por el analista.
+
+## 6. Matriz de confusión y métricas de evaluación
+
+La **matriz de confusión** compara las clases reales con las predichas en el conjunto de prueba:
+
+```r
+table(clase_real=df_test$churn, clase_predicha=clase_predicha)
+```
+
+De ella se derivan cuatro métricas fundamentales (VP: verdaderos positivos; VN: verdaderos negativos; FP: falsos positivos; FN: falsos negativos):
+
+:::table{#tabla05 caption="Métricas derivadas de la matriz de confusión" layout="mixed" widths="180px,220px,auto"}
+| Métrica | Fórmula | Cuándo priorizarla |
+| --- | --- | --- |
+| ***Accuracy*** (exactitud) | $\dfrac{VP + VN}{\text{Total}}$ | Datos balanceados. Engañosa con clases desbalanceadas |
+| **Precisión** | $\dfrac{VP}{VP + FP}$ | Cuando los falsos positivos son costosos (ej.: *spam*, alertas de operación) |
+| ***Recall*** (sensibilidad) | $\dfrac{VP}{VP + FN}$ | Cuando los falsos negativos son costosos (ej.: fraude, detección de enfermedades, fallas en equipos) |
+| **F1-score** | $\dfrac{2 \times \text{Precisión} \times \text{Recall}}{\text{Precisión} + \text{Recall}}$ | Cuando hay desbalance de clases y se busca equilibrio entre precisión y *recall* |
+:::
+
+:::callout[Accuracy paradox]{type="warning"}
+Con clases muy desbalanceadas (ej.: 95 % clase negativa / 5 % positiva), un modelo que clasifique **siempre** como negativo alcanzaría *accuracy* = 95 % sin aprender nada útil. En clasificación binaria con clases desbalanceadas, siempre se reportan el ***recall*** y el **F1** de la clase minoritaria como métricas principales.
+:::
+
+### Actividad: ordena la decisión, ¿qué modelo conviene utilizar?
+
+Reconstruir la secuencia de análisis, desde la identificación del problema de negocio hasta la selección del modelo de clasificación más adecuado, ordenando estas etapas:
+
+- Se elige el modelo B, porque su mayor *recall* permite detectar una proporción más alta de los fraudes reales.
+- La organización necesita elegir un modelo para detectar transacciones fraudulentas.
+- Se determina que no detectar un fraude real es 50 veces más costoso que bloquear temporalmente una transacción legítima.
+- Se comparan dos alternativas: el modelo A tiene mayor precisión, mientras que el modelo B tiene mayor *recall*.
+
+:::callout[Resolución]{type="note"}
+1. La organización necesita elegir un modelo para detectar transacciones fraudulentas.
+2. Se comparan dos alternativas: el modelo A tiene mayor precisión, mientras que el modelo B tiene mayor *recall*.
+3. Se determina que no detectar un fraude real es 50 veces más costoso que bloquear temporalmente una transacción legítima.
+4. Se elige el modelo B, porque su mayor *recall* permite detectar una proporción más alta de los fraudes reales.
+
+Primero se identifica el problema y se comparan las métricas de los modelos. Luego se analiza qué tipo de error tiene consecuencias más graves para el negocio. Como un fraude no detectado es mucho más costoso que una falsa alarma, se prioriza el *recall*.
+:::
+
+## Preguntas de reflexión
+
+### Regresión y predicción en R
+
+- Un modelo de regresión para predecir el precio de arriendo en Santiago tiene: Intercept = 150.000 y coeficiente de superficie = 8.500. ¿Cómo interpretas el coeficiente de superficie? Si una propiedad tiene 75 m², ¿qué arriendo predice el modelo?
+- Ajustas un modelo con $R^2 = 0{,}91$ usando 30 observaciones y 8 variables predictoras. Tu colega dice que el modelo es excelente. ¿Está en lo correcto? ¿Qué aspectos revisarías antes de aceptar esa conclusión?
+- `summary(lm(ventas ~ publicidad))` muestra que el coeficiente de publicidad tiene p-value = 0,23. ¿Qué significa esto y qué decisión tomarías respecto a esta variable en el modelo?
+- Al analizar los residuos de tu modelo con `plot(modelo)`, el gráfico Residuals vs. Fitted muestra un patrón en forma de embudo (los residuos aumentan con los valores predichos). ¿Qué supuesto del modelo se está violando y cómo podrías corregirlo?
+- Tienes un modelo de regresión para predecir la demanda eléctrica en Chile basado en temperatura, día de la semana y trimestre. ¿Qué implicancias éticas tiene usar este modelo para tomar decisiones de generación energética sin validarlo primero con datos de un período distinto al de entrenamiento?
+
+### Modelos predictivos aplicados
+
+- Tu modelo logístico para predecir deserción escolar tiene *accuracy* = 0,92. Sin embargo, solo el 8 % de los estudiantes deserta. ¿Es la *accuracy* una métrica confiable en este caso? ¿Qué alternativa usarías?
+- El OR del predictor `n_reprobaciones` en tu modelo es 3,8. ¿Cómo comunicas este resultado a un director académico que no tiene formación estadística?
+- Debes elegir entre dos modelos para detectar fraude bancario: modelo A (precisión = 0,95, *recall* = 0,40) y modelo B (precisión = 0,65, *recall* = 0,90). El costo de un fraude no detectado es 50 veces mayor que el costo de bloquear una transacción legítima. ¿Cuál modelo eliges y por qué?
+- Al cambiar el umbral de clasificación de 0,5 a 0,3 en tu modelo de *churn*, la precisión baja de 0,82 a 0,68, pero el *recall* sube de 0,55 a 0,84. Como empresa de telecomunicaciones con alto costo de adquisición de nuevos clientes, ¿qué umbral usarías y por qué?
+
+:::callout[Para recordar]{type="tip"}
+Con esta lectura se completa el **ciclo del análisis estadístico en R**: cargar y explorar datos, limpiarlos, transformarlos, describirlos con visualizaciones y correlaciones, y finalmente **predecir** con modelos de regresión lineal y logística. Es el fundamento sobre el cual se construyen las técnicas más avanzadas de la minería de datos.
+:::
+
+## Actividad de Práctica
+
+<Quiz questions={[
+	{
+		question: "Un analista de bienes raíces ajusta lm(precio_uf ~ m2, data=df_propiedades) y obtiene: Intercept=500, coeficiente_m2=12, R²=0,68. ¿Cómo se interpreta correctamente cada elemento?",
+		options: [
+			"Intercept=500 UF es el precio base; por cada m² adicional el precio aumenta 12 UF; el modelo explica el 68% de la variabilidad de los precios y el 32% restante se debe a factores no incluidos.",
+			"Intercept=500 es el R² ajustado y coeficiente_m2=12 es el error residual del modelo.",
+			"R²=0,68 significa que el modelo predice correctamente el precio del 68% de las propiedades del dataset.",
+			"coeficiente_m2=12 indica que el precio medio de las propiedades es 12 UF por m², independientemente de otros factores."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Al ejecutar summary(lm(consumo_kwh ~ temperatura + dia_semana + n_personas, data=df)), el coeficiente de «dia_semana» tiene p-value=0,41. ¿Qué decisión metodológica se toma?",
+		options: [
+			"El p-value alto confirma que dia_semana es el predictor más importante del modelo y no debe eliminarse.",
+			"p-value=0,41 >> 0,05 indica que dia_semana no es estadísticamente significativo en el modelo actual; se evalúa su eliminación para simplificar, verificando que el R² ajustado no empeore al hacerlo.",
+			"Todos los predictores con p-value > 0,05 deben eliminarse automáticamente del modelo sin más análisis.",
+			"El p-value de 0,41 no tiene interpretación en regresión múltiple; solo es relevante en regresión simple."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Al ejecutar plot(modelo) en R, el gráfico «Residuals vs. Fitted» muestra una línea horizontal en cero con los residuos distribuidos aleatoriamente a ambos lados sin ningún patrón visible. ¿Qué indica esto?",
+		options: [
+			"El modelo tiene sobreajuste severo; los residuos deberían mostrar mayor variabilidad para ser creíbles.",
+			"Los supuestos de linealidad y homocedasticidad se están cumpliendo: el modelo captura adecuadamente la relación y no quedan patrones sistemáticos no explicados en los residuos.",
+			"La línea horizontal en cero indica que todos los residuos son exactamente cero (ajuste perfecto al dataset).",
+			"Este gráfico solo es diagnósticamente relevante para regresión múltiple, no para regresión simple."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un analista de CODELCO ajusta un modelo logístico para predecir fallos de equipos mineros. La matriz de confusión en el set de prueba muestra: VP=45, VN=820, FP=12, FN=23. ¿Cuál es el recall, la precisión, y cuál métrica es más crítica en este contexto?",
+		options: [
+			"Recall=0,79 y Precisión=0,66; en minería la precisión es más crítica para evitar paradas innecesarias.",
+			"Recall=0,66 y Precisión=0,79; el recall es más crítico porque un fallo no predicho puede causar accidentes graves y paralización de la producción.",
+			"Recall=0,66 y Precisión=0,79; ambas métricas son igualmente importantes y ninguna tiene prioridad.",
+			"Accuracy=(45+820)/900=0,96 es la única métrica relevante en aplicaciones industriales de seguridad."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un grupo de estudiantes entrega un modelo glm() con Accuracy=0,97 en entrenamiento y 0,61 en prueba, con F1=0,31 en prueba. El dataset tiene 97% de clase negativa. ¿Cuál es el diagnóstico del docente?",
+		options: [
+			"El modelo es excelente en entrenamiento, pero necesita más datos de prueba para mejorar los resultados.",
+			"F1=0,31 en prueba es un resultado aceptable para datos con alto desbalance de clases.",
+			"Accuracy paradox (97% clase negativa) más sobreajuste severo: el modelo no aprende patrones reales. Se necesita balanceo de clases y usar F1/recall como métricas principales.",
+			"El problema es haber usado glm(); se debe cambiar a un algoritmo más potente como random forest."
+		],
+		correctIndex: 2
+	}
+]} />

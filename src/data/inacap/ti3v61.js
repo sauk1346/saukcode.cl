@@ -427,7 +427,7 @@ const courseData = {
       date: 'Dom 29, Nov 2026', 
       description: {
           text: 'Anticipar el futuro: regresión y predicción en R / Clasificar para decidir: modelos predictivos aplicados',
-          href: ''
+          href: 'lectura08'
       }
     },
     { 
