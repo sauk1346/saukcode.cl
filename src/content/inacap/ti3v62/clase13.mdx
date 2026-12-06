@@ -1,13 +1,14 @@
 # Sistema de gestión de seguridad: por qué la nube cambia el problema
 
-Llevar los servicios a la **nube** cambia el problema de la seguridad: cambian el apetito de riesgo, el modelo de financiamiento, los conceptos de control de acceso y las exigencias legales.
+Cuando los servicios pasan a la **nube**, cambia la forma de pagar la infraestructura, desaparece el perímetro de la red propia y aparecen obligaciones legales. Por eso la seguridad se organiza por **capas** y tiene que poder **demostrarse**.
 
-Temas: el apetito de riesgo, el financiamiento con OPEX y CAPEX, IAM y *zero trust*, la LPDP, los *buckets* S3 y los servicios de seguridad de AWS, la ANCI y los OIV, la defensa en profundidad, el SSO, el WAF y las cabeceras como higiene informática, y el NIST.
+Temas: el apetito de riesgo y el financiamiento (CAPEX y OPEX), el control de acceso con IAM y *zero trust*, los datos en la nube (*buckets* S3), el marco legal (LPDP, ANCI y OIV), la defensa en profundidad con SSO, WAF y cabeceras, y cómo demostrar la protección (NIST y KQL).
 
 ## 1. Por qué la nube cambia el problema
 
-- **Apetito de riesgo:** cuánto riesgo está dispuesta a aceptar la organización.
-- **Financiamiento:** la inversión se clasifica en **CAPEX** u **OPEX**, y la **nube** es **OPEX**.
+### Cambia el financiamiento
+
+En una infraestructura propia, la organización **compra** servidores, discos y equipos de red: es una inversión de capital (**CAPEX**). En la **nube** no compra nada: **paga por uso** cada mes, como un gasto operacional (**OPEX**).
 
 :::table{#tabla01 caption="CAPEX y OPEX" layout="mixed" widths="160px,auto"}
 | Tipo | Qué es |
@@ -16,38 +17,63 @@ Temas: el apetito de riesgo, el financiamiento con OPEX y CAPEX, IAM y *zero tru
 | **OPEX** (*operational expenditure*) | Gasto operacional: pago periódico por uso, como la nube |
 :::
 
-- **Conceptos:** **IAM** (*Identity and Access Management*, gestión de identidades y accesos) + **ZT** (***zero trust***, confianza cero).
-- **LPDP:** Ley de Protección de Datos Personales.
-- ***Bucket* S3:** contenedor de almacenamiento de objetos en **AWS** (Amazon S3).
-- **AWS** ofrece servicios de seguridad como **XDR** y **firewall**.
+Pasar a OPEX no elimina el riesgo, solo lo traslada. Cuánto se protege y cuánto se paga por esa protección depende del **apetito de riesgo**, es decir, de cuánto riesgo está dispuesta a aceptar la organización (ver [clase 09](/inacap/ti3v62/clase09)).
 
-## 2. ANCI y OIV
+### Cambia el control de acceso
 
-- **OIV:** operadores de importancia vital (ver [clase 04](/inacap/ti3v62/clase04)).
-- La **ANCI** exige una **postura segura**. Las **multas** llegan a **40.000 UTM**.
+En la red propia, lo que estaba dentro del firewall se consideraba confiable. En la nube, los datos están en los servidores del proveedor y se accede a ellos desde cualquier lugar: **ya no hay un perímetro** que separe «dentro» de «fuera». El control pasa a la **identidad** de quien accede:
+
+- **IAM** (*Identity and Access Management*, gestión de identidades y accesos): define quién es cada usuario y qué puede hacer.
+- **ZT** (***zero trust***, confianza cero): no se confía en nadie por estar «dentro». Cada acceso se verifica.
+
+### Cambia dónde están los datos
+
+En AWS, los archivos se guardan en ***buckets* S3**, contenedores de almacenamiento de objetos. Un *bucket* mal configurado puede quedar expuesto a internet. El proveedor entrega herramientas de seguridad, como **XDR** y **firewall**, pero configurarlas es responsabilidad de la organización.
+
+## 2. El marco legal obliga
+
+Proteger los datos en la nube no es opcional:
+
+- La **LPDP** (Ley de Protección de Datos Personales) obliga a custodiar los datos de las personas.
+- La **ANCI** exige a las organizaciones una **postura segura**, con multas de hasta **40.000 UTM**. Las exigencias son mayores para los **OIV** (operadores de importancia vital; ver [clase 04](/inacap/ti3v62/clase04)).
 
 ## 3. Defensa en profundidad
 
-La **defensa en profundidad** protege por **capas**, como una **cebolla**: si una capa falla, la siguiente sigue protegiendo.
+Ningún control basta por sí solo. La **defensa en profundidad** protege por **capas**, como una **cebolla**: si una capa falla, la siguiente sigue protegiendo. Los conceptos del curso se ubican en distintas capas:
 
-## 4. SSO
+:::table{#tabla02 caption="Capas de la defensa en profundidad" layout="mixed" widths="160px,auto"}
+| Capa | Controles |
+| --- | --- |
+| **Identidad** | IAM, *zero trust*, SSO, MFA |
+| **Red** | Firewalls, segmentación, XDR (ver [clase 11](/inacap/ti3v62/clase11)) |
+| **Aplicación** | WAF, cabeceras de seguridad (ver [clase 12](/inacap/ti3v62/clase12)) |
+| **Datos** | Configuración de los *buckets*, respaldo (ver [clase 09](/inacap/ti3v62/clase09)) |
+:::
 
-**SSO** (*Single Sign-On*, inicio de sesión único): una sola cuenta da acceso a varios servicios. Ejemplo en **INACAP**: la misma cuenta entra a **Microsoft 365** y al **aula virtual**.
+### SSO
 
-## 5. WAF y cabeceras
+El **SSO** (*Single Sign-On*, inicio de sesión único) es un control de identidad: una sola cuenta da acceso a varios servicios. Ejemplo en **INACAP**: la misma cuenta entra a **Microsoft 365** y al **aula virtual**. Su contracara: si esa cuenta se compromete, se comprometen todos los servicios. Por eso se combina con MFA.
 
-- El **WAF** **es necesario** (ver [clase 11](/inacap/ti3v62/clase11)).
-- Las **cabeceras de seguridad** son **higiene informática** (ver [clase 12](/inacap/ti3v62/clase12)).
+### WAF y cabeceras
 
-## 6. Tesis y NIST
+- El **WAF** **es necesario**: un firewall de capa 3 no protege una aplicación web, porque no inspecciona la capa 7.
+- Las **cabeceras de seguridad** son **higiene informática**: un mínimo básico y barato que siempre debe estar configurado.
 
-- **Tesis:** la pregunta central es **¿cómo lo protege?**
-- **NIST:** marco que define **procedimientos**. Para las consultas se usa **KQL** (*Kusto Query Language*, el lenguaje de consultas de Microsoft para registros).
+## 4. Demostrar la protección
+
+### La pregunta de la tesis
+
+En las defensas de tesis, a los estudiantes se les pregunta **«¿cómo protege su proyecto?»**. Responderla exige nombrar los controles concretos de cada capa: quién accede y cómo se verifica, qué filtra el tráfico, qué protege la aplicación y dónde quedan los datos.
+
+### NIST y KQL
+
+- El **NIST** entrega **procedimientos** para gestionar la seguridad de forma ordenada.
+- Para revisar los registros (*logs*) y detectar incidentes se hacen consultas en **KQL** (*Kusto Query Language*, el lenguaje de consultas de Microsoft para registros).
 
 :::callout[Para recordar]{type="tip"}
-- La nube cambia el problema: **apetito de riesgo**, financiamiento **OPEX** (no CAPEX), **IAM** y ***zero trust***.
-- La **ANCI** exige una **postura segura**, con multas de hasta **40.000 UTM**.
-- La **defensa en profundidad** protege por **capas**, como una cebolla.
-- El **SSO** da acceso a varios servicios con una sola cuenta.
-- El **WAF** es necesario y las **cabeceras de seguridad** son higiene informática.
+- La nube cambia el financiamiento: de **CAPEX** (comprar) a **OPEX** (pagar por uso). Cuánto se protege depende del **apetito de riesgo**.
+- Sin perímetro, el control pasa a la identidad: **IAM** y ***zero trust***.
+- La **LPDP** y la **ANCI** (multas de hasta **40.000 UTM**) hacen obligatoria la protección.
+- La **defensa en profundidad** protege por **capas**, como una cebolla: identidad (SSO), red (firewall), aplicación (WAF y cabeceras) y datos.
+- Un proyecto debe poder responder **«¿cómo lo protege?»**, con procedimientos (**NIST**) y evidencia de los registros (**KQL**).
 :::
