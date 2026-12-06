@@ -435,13 +435,22 @@ const courseData = {
       lecture: '09', 
       date: 'Dom 06, Dic 2026', 
       description: {
+          text: 'Procesamiento y análisis de datos',
+          href: 'docs/lectura09.pdf'
+      }
+    },
+    { 
+      week: '07', 
+      lecture: '10', 
+      date: 'Dom 06, Dic 2026', 
+      description: {
           text: 'El arsenal analítico: técnicas que transforman datos, normas ISO y marcos de referencia',
-          href: ''
+          href: 'lectura10'
       }
     },
     { 
       week: '08', 
-      lecture: '10', 
+      lecture: '11', 
       date: 'Dom 13, Dic 2026', 
       description: {
           text: 'Normas en acción: analítica con estándares e inferencia estadística en R',
@@ -450,7 +459,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      lecture: '11', 
+      lecture: '12', 
       date: 'Dom 20, Dic 2026', 
       description: {
           text: 'Datos que hablan: interpretar resultados con criterio',

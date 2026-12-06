@@ -1,0 +1,451 @@
+# El arsenal analítico y la calidad de los datos
+
+Piensa en estas situaciones: una empresa necesita saber qué variables explican sus ventas, cómo evolucionará la demanda o qué actores están más conectados dentro de una red. Al mismo tiempo, Marketing informa 42.000 clientes activos y Finanzas, 38.500, aunque ambas áreas utilizan sistemas oficiales. Estos casos muestran que no basta con disponer de datos: también es necesario **formular correctamente la pregunta**, **seleccionar la técnica adecuada** y asegurar que existan **definiciones, reglas y criterios compartidos**.
+
+En esta lectura conocerás técnicas como **regresión**, **análisis estadístico**, **series temporales** y **análisis de redes**, revisando su propósito, los datos que requieren y las decisiones que pueden apoyar. Además, estudiarás referencias para gestionar la calidad de los datos, como **ISO 8000**, **ISO/IEC 25012**, **TDQM** y **DAMA-DMBOK**, que permiten establecer características, métricas, responsabilidades y procesos de mejora dentro de un marco de gobierno.
+
+Para aplicar cualquier técnica analítica, primero debes contar con datos confiables, trazables y pertinentes. Un modelo no puede compensar fechas incorrectas, categorías ambiguas o definiciones contradictorias. Por eso, el punto de partida es identificar la pregunta, la estructura de los datos y los controles necesarios antes de seleccionar una herramienta, de modo que los resultados puedan interpretarse, reproducirse y utilizarse con confianza.
+
+## 1. Analítica de datos orientada al valor del negocio
+
+La **analítica de datos** comprende métodos que describen, explican o anticipan fenómenos mediante datos. Su valor aparece cuando el resultado **modifica una decisión**: ajustar inventarios, priorizar mantenimiento, segmentar usuarios o asignar recursos. Una correlación interesante que no conduce a una acción pertinente puede ser técnicamente correcta, pero tener **escaso valor** organizacional.
+
+Una técnica es un **instrumento de diagnóstico**. Antes de usarla, debes saber qué pregunta quieres responder, qué evidencia necesitas y qué costo tendría equivocarte. En un hospital, un falso negativo puede ser crítico; en una campaña de marketing, un falso positivo puede representar principalmente un costo de contacto. La misma métrica no tiene igual importancia en ambos escenarios.
+
+Las preguntas que orientan la elección de la técnica pueden ser de cuatro tipos:
+
+- **Descriptiva:** ¿qué está ocurriendo y cómo se distribuyen los datos?
+- **Explicativa:** ¿qué variables se relacionan con el resultado observado?
+- **Predictiva:** ¿qué valor o evento es probable que ocurra?
+- **Relacional:** ¿cómo se conectan actores, eventos o recursos?
+
+:::callout[Atención]{type="warning"}
+El valor del negocio no reemplaza la validez técnica. Una solución debe ser útil y, al mismo tiempo, metodológicamente defendible.
+:::
+
+Las técnicas analíticas más relevantes son las siguientes. Aunque pueden combinarse, cada una tiene una lógica particular: la regresión relaciona variables; el análisis estadístico resume y contrasta; las series temporales incorporan el orden cronológico, y las redes representan vínculos entre actores.
+
+:::table{#tabla01 caption="Mapa de técnicas analíticas" layout="mixed" widths="130px,auto,140px,140px"}
+| Técnica | Qué hace y cuándo usarla | Datos que requiere | Ejemplo |
+| --- | --- | --- | --- |
+| **Regresión** | Modela la relación entre una variable objetivo y una o más variables explicativas. Úsala cuando quieras **explicar o predecir un valor** | Datos numéricos con una variable objetivo y predictores | *Retail*: estimar ventas según precio y promociones |
+| **Análisis estadístico** | Resume, describe y compara datos para identificar diferencias y patrones. Úsalo para **describir y contrastar grupos** | Datos numéricos y categóricos | Clínica: comparar satisfacción entre centros |
+| **Series temporales** | Analiza observaciones ordenadas cronológicamente para identificar tendencias y pronosticar. Úsalas cuando **el tiempo sea parte del problema** | Datos con orden temporal | Empresa eléctrica: pronosticar demanda |
+| **Análisis de redes** | Representa entidades como nodos y sus relaciones como aristas. Úsalo cuando **importen las conexiones** | Datos relacionales o de vínculos | Banco: detectar cuentas puente |
+:::
+
+## 2. Regresión: cuantificar relaciones y estimar resultados
+
+La **regresión** permite modelar la relación entre una **variable objetivo** y una o más **variables explicativas**. En una regresión lineal simple, la forma general es:
+
+$$
+y = \beta_0 + \beta_1 x + \varepsilon
+$$
+
+donde $\beta_0$ es el intercepto, $\beta_1$ representa el cambio esperado en $y$ por cada unidad de $x$, y $\varepsilon$ reúne la variación no explicada.
+
+Imagina una línea que resume la tendencia de una nube de puntos. La línea no pasa por todos los casos, pero permite estimar el **valor promedio esperado**. En un negocio, podría relacionar inversión publicitaria y ventas; en minería, temperatura y consumo energético; en logística, distancia y tiempo de entrega.
+
+La regresión no es una única técnica. El modelo adecuado depende de la **naturaleza de la variable objetivo**, no del formato en que el *software* almacena los datos. Antes de construir un modelo, la pregunta es: **¿qué tipo de resultado queremos estimar?**
+
+:::table{#tabla02 caption="Tipos de regresión según la variable objetivo" layout="mixed" widths="130px,auto,auto,auto"}
+| | Regresión lineal | Regresión logística | Regresión de Poisson |
+| --- | --- | --- | --- |
+| **Pregunta que responde** | ¿Cuánto cambiará una variable continua cuando cambia otra? | ¿Cuál es la probabilidad de que ocurra un evento? | ¿Cuántas veces ocurrirá un evento? |
+| **Cuándo utilizarla** | La variable objetivo es un valor numérico continuo y la relación es aproximadamente lineal | La variable objetivo es una categoría binaria: sí/no, falla/no falla, compra/no compra | La variable objetivo es un conteo: incidentes, fallas, solicitudes recibidas |
+| **Ejemplos de uso** | Marketing: ventas según inversión publicitaria. Energía: consumo eléctrico según temperatura. Logística: tiempo de entrega según distancia | Mantenimiento industrial: probabilidad de falla de un equipo. Ciberseguridad: si una conexión corresponde a actividad sospechosa | Industria: fallas mensuales en equipos. *Retail*: reclamos diarios |
+| **Resultado esperado** | Un valor numérico: «el consumo esperado será de 850 kWh» | Una probabilidad o clasificación: «existe un 85 % de probabilidad de falla» | Un número esperado de eventos: «se estiman 12 incidentes durante el próximo mes» |
+:::
+
+La regresión lineal estima una **tendencia promedio**; la logística no predice un valor continuo, sino la **probabilidad de pertenecer a una categoría**, y los modelos de conteo analizan eventos que ocurren durante un período. Otros modelos generalizados permiten adaptar la distribución de la respuesta.
+
+### Regresión múltiple
+
+En muchos problemas reales, una sola variable no basta para explicar un resultado. La **regresión múltiple** incorpora varios predictores al mismo modelo (por ejemplo, ventas = precio + promociones + estacionalidad) y analiza cuánto aporta cada variable considerando la influencia de las demás. Un buen modelo no solo incorpora más datos: también evalúa si las variables seleccionadas aportan información útil y confiable.
+
+- **Interpretar cada coeficiente:** representa el cambio esperado en la variable objetivo cuando un predictor aumenta una unidad, **manteniendo constantes las demás variables**. Si el coeficiente de promociones es positivo: «a mayor inversión en promociones, se espera un aumento en las ventas, considerando el efecto de las otras variables». Un coeficiente representa una **asociación parcial**, no una relación aislada.
+- **Revisar relaciones entre variables:** cuando dos o más predictores presentan alta correlación entre sí aparece la **multicolinealidad**. Por ejemplo, un modelo de consumo energético que usa temperatura exterior y uso de climatización: si ambas están fuertemente relacionadas, es difícil separar su efecto individual.
+- **Detectar la multicolinealidad:** provoca coeficientes inestables, cambios inesperados de signo e intervalos de estimación más amplios. Para evaluarla se revisan matrices de correlación, el **factor de inflación de varianza** (VIF) y el conocimiento del contexto del problema.
+- **Ajustar el modelo:** eliminar variables redundantes, transformar variables o aplicar métodos más robustos.
+
+También se debe distinguir entre **ajuste** y **predicción**. Un modelo puede describir bien los datos históricos y aun así generalizar mal. Por eso, además de $R^2$, se requieren conjuntos de validación, error fuera de muestra y comparación con un modelo base.
+
+:::callout[En un proyecto profesional]{type="tip"}
+La pregunta no es solo «¿explica?», sino **«¿mantiene desempeño cuando recibe datos nuevos?»**.
+:::
+
+### Supuestos básicos de la regresión lineal
+
+La interpretación de una regresión lineal depende de ciertas condiciones sobre los datos y los errores del modelo:
+
+:::table{#tabla03 caption="Supuestos de la regresión lineal" layout="mixed" widths="150px,auto,auto,auto"}
+| Supuesto | Qué significa | Si no se cumple | Acción recomendada |
+| --- | --- | --- | --- |
+| **Linealidad** | Los cambios en los predictores se asocian con cambios proporcionales en la respuesta. Ej.: si aumenta la inversión publicitaria, las ventas muestran una tendencia consistente de crecimiento | El modelo representa incorrectamente la relación | Revisar gráficos de dispersión, evaluar transformaciones, considerar otros modelos |
+| **Independencia de errores** | Los errores (diferencia entre lo observado y lo estimado) no dependen unos de otros. Ej.: en una serie temporal, el error de este mes no debería influir en el del siguiente | Las estimaciones de incertidumbre son poco confiables | Analizar patrones en los residuos, considerar la estructura temporal |
+| **Homocedasticidad** | La variabilidad de los errores se mantiene relativamente constante a lo largo del rango de predicciones. Ej.: un modelo de ventas no debería ser muy preciso para ventas bajas y muy variable para ventas altas | Algunas estimaciones presentan mayor incertidumbre | Revisar gráficos de residuos, transformar variables, usar métodos robustos |
+| **Normalidad de los residuos** | Al hacer inferencias, se espera que los residuos sean aproximadamente normales. No significa que los datos originales deban ser normales | Las conclusiones estadísticas requieren métodos alternativos | Analizar la distribución de residuos, aplicar transformaciones o métodos robustos |
+:::
+
+Los supuestos no son reglas rígidas que invalidan automáticamente un análisis, pero permiten **identificar limitaciones**: cuando uno no se cumple, el modelo puede requerir ajustes, transformaciones o métodos alternativos.
+
+### Aplicaciones
+
+Una cadena de *retail* puede estimar ventas según precio, promociones y estacionalidad; una empresa eléctrica, modelar consumo según temperatura; una operación minera, relacionar vibración, horas de uso y probabilidad de mantención. En todos los casos, la regresión aporta estimaciones y una medida de la asociación, pero **no demuestra causalidad** por sí sola.
+
+:::callout[Un dato importante]{type="info"}
+Un coeficiente estadísticamente significativo puede tener un efecto pequeño y poco relevante para el negocio. Siempre interpreta **magnitud, incertidumbre y contexto**.
+:::
+
+## 3. Análisis estadístico: describir, comparar y contrastar
+
+Los datos por sí solos no siempre entregan respuestas claras. El **análisis estadístico** organiza la variabilidad, resume información y evalúa si las diferencias observadas son relevantes o podrían deberse al azar. Tiene dos grandes enfoques:
+
+- **Estadística descriptiva:** responde «¿cómo son nuestros datos?». Resume información, identifica tendencias, detecta valores atípicos y describe la distribución mediante media, mediana, dispersión, cuantiles y gráficos. Ej.: una empresa analiza el tiempo habitual de atención de sus clientes.
+- **Estadística inferencial:** responde «¿lo observado en una muestra representa a una población?». Estima parámetros, compara grupos y contrasta hipótesis. Ej.: una empresa evalúa si dos sucursales tienen diferencias reales en sus tiempos de atención.
+
+Ambas se complementan: antes de probar una hipótesis, debes comprender la distribución y detectar problemas. Por ejemplo, una empresa puede comparar el tiempo medio de atención entre dos sucursales; un centro de formación, examinar tasas de aprobación por cohorte, y una planta, evaluar si el diámetro producido se mantiene dentro de especificaciones. En cada caso se requiere definir la **unidad de análisis**, la **variable** y el **criterio de comparación**.
+
+:::table{#tabla04 caption="Herramientas estadísticas frecuentes" layout="mixed" widths="200px,auto,auto"}
+| Tipo de variable | Herramientas | Pregunta que responde |
+| --- | --- | --- |
+| **Variables numéricas** | Histograma, *boxplot*, media, mediana, desviación estándar | ¿Cómo se distribuyen los valores? |
+| **Variables categóricas** | Frecuencias, proporciones | ¿Cómo se distribuyen las categorías? |
+| **Comparación de grupos** | Prueba t, ANOVA, métodos no paramétricos | ¿Existen diferencias entre grupos? |
+| **Asociación entre categorías** | Chi-cuadrado | ¿Existe relación entre dos variables categóricas? |
+:::
+
+## 4. Series temporales: datos con memoria cronológica
+
+Una **serie temporal** es una secuencia de observaciones ordenadas en el tiempo. A diferencia de una tabla donde el orden de las filas puede ser irrelevante, aquí **la posición temporal contiene información**. Ventas diarias, producción por turno, temperatura por minuto y demanda eléctrica por hora son ejemplos típicos.
+
+Piénsalo como una película y no como un conjunto de fotografías mezcladas: la película revela continuidad, ciclos y cambios. Una serie puede contener **tendencia**, **estacionalidad**, **ciclos** y **ruido**; separar estos componentes ayuda a comprender el comportamiento y construir pronósticos. Por ejemplo, una empresa de transporte proyecta pasajeros por hora; un supermercado anticipa demanda semanal, y una planta analiza la evolución de vibraciones para detectar degradación.
+
+Las series temporales incorporan **dependencia entre observaciones cercanas**: una venta de hoy puede relacionarse con la de ayer, con el mismo día de la semana anterior y con períodos promocionales. La **autocorrelación** mide esa dependencia a distintos rezagos. Si se ignora, los errores estándar y los pronósticos pueden resultar engañosos.
+
+### Antes de predecir, prepara la serie
+
+1. **Representar la serie:** visualizar los datos a lo largo del tiempo permite identificar tendencias de crecimiento o disminución, comportamientos repetitivos, cambios inesperados y períodos con mayor variabilidad.
+2. **Verificar la estructura temporal:** la serie requiere una frecuencia definida. Se revisan la periodicidad, el orden cronológico y los intervalos faltantes.
+3. **Identificar problemas en los datos:** valores faltantes, datos atípicos, cambios bruscos de comportamiento y cambios de régimen.
+4. **Separar entrenamiento y prueba respetando el tiempo:** el modelo aprende con información pasada y se evalúa con datos posteriores (ej.: entrenamiento de enero a octubre; prueba, noviembre y diciembre). No corresponde entrenar con datos futuros para predecir el pasado.
+5. **Seleccionar el modelo adecuado:** promedio móvil y suavizamiento exponencial entregan bases interpretables; los modelos ARIMA representan la autocorrelación, y enfoques más complejos pueden incorporar variables externas. Un modelo más complejo no siempre es mejor: debe justificarse por una **mejora real** en el pronóstico y mantenerse operativo en el tiempo.
+
+:::callout[Atención]{type="warning"}
+Una tendencia histórica puede cambiar por una nueva política, una crisis, una campaña o una modificación tecnológica. El pronóstico siempre depende de supuestos sobre continuidad.
+:::
+
+## 5. Análisis de redes: comprender relaciones
+
+Algunos problemas no dependen únicamente de las características de cada elemento, sino de la forma en que estos se relacionan. El **análisis de redes** representa las entidades como **nodos** y sus relaciones como **aristas**. Es apropiado cuando la estructura de los vínculos importa tanto como las características individuales, y puede aplicarse a personas, cuentas, equipos, proveedores, rutas, computadores o documentos.
+
+- **Nodo:** una entidad dentro de la red (persona, empresa, equipo, computador, documento). En una red logística, un nodo puede ser un centro de distribución.
+- **Arista:** la relación entre dos nodos. Su significado debe definirse con precisión: una compra, una llamada, una ruta o una dependencia.
+- **Dirección:** las redes pueden ser **dirigidas**, cuando la relación tiene origen y destino (una transferencia bancaria $A \to B$), o **no dirigidas**, cuando es recíproca (una colaboración entre equipos).
+- **Peso:** una red puede ser **ponderada**, cuando representa la intensidad o cantidad de una relación (una transferencia con dirección, monto y frecuencia), o **binaria**. No todas las conexiones tienen la misma importancia.
+
+Esta elección modifica la interpretación: en una red de transferencias, la dirección y el monto son relevantes; en una red de colaboración, una conexión recíproca puede modelarse sin dirección.
+
+:::table{#tabla05 caption="Métricas para comprender una red" layout="mixed" widths="200px,auto,auto,auto"}
+| Métrica | Qué mide | Ejemplo | Pregunta que responde |
+| --- | --- | --- | --- |
+| **Centralidad de grado** | Cantidad de conexiones directas de un nodo | Una persona con muchos contactos en una red social | ¿Quién está conectado directamente con muchos elementos? |
+| **Centralidad de intermediación** | Frecuencia con que un nodo aparece como puente entre otros grupos | Un proveedor que conecta varios procesos | ¿Quién facilita la conexión entre diferentes partes? |
+| **Centralidad de cercanía** | Qué tan rápido un nodo puede alcanzar al resto de la red | Un centro logístico bien ubicado | ¿Qué nodo puede llegar más rápidamente a otros? |
+| **Detección de comunidades** | Agrupaciones de nodos con conexiones más densas entre sí | Comunidades dentro de una red social | ¿Qué grupos naturales existen dentro de la red? |
+:::
+
+Ninguna métrica equivale automáticamente a «importancia»: su significado depende de la red y del objetivo. En un equipo pequeño, el nodo con más conexiones puede ser quien concentra las consultas; en una organización, una alta intermediación puede revelar una persona o sistema que conecta áreas y cuya ausencia genera un cuello de botella; en fraude, grupos de cuentas densamente conectadas pueden justificar revisión adicional, **sin que la conexión por sí sola demuestre una conducta indebida**.
+
+## 6. ¿Cómo seleccionar una técnica analítica?
+
+Seleccionar una técnica exige **traducir la necesidad del negocio a una pregunta analítica**, para no confundir el objetivo organizacional con el algoritmo:
+
+- «Reducir el abandono de clientes» es un **objetivo de negocio**.
+- «Estimar la probabilidad de que cada cliente abandone durante los próximos 60 días» es una **pregunta analítica**.
+- «Entrenar una regresión logística o un árbol de decisión» corresponde recién a la **elección técnica**.
+
+Si se omite esta secuencia, el equipo puede construir un modelo correcto que no responde a la decisión requerida. Un procedimiento práctico consiste en revisar cinco elementos:
+
+1. **Variable de interés:** numérica, categórica, temporal o relacional.
+2. **Tipo de respuesta buscada:** descripción, comparación, explicación, predicción o detección de estructura.
+3. **Unidad de análisis:** cliente, transacción, equipo, período o vínculo.
+4. **Disponibilidad de una variable objetivo** y etiquetas históricas.
+5. **Restricciones de uso:** necesidad de explicabilidad, tiempo de respuesta, capacidad de actualización y costo de error.
+
+:::table{#tabla06 caption="Pregunta analítica y técnica recomendada" layout="mixed" widths="260px,auto"}
+| Pregunta analítica | Técnica recomendada |
+| --- | --- |
+| ¿Cuánto venderá una sucursal el próximo mes? | La variable objetivo es numérica y existe historia: regresión o series temporales, según la presencia y relevancia del orden cronológico |
+| ¿Qué clientes presentan patrones similares? | No existe etiqueta objetivo: un enfoque descriptivo como *clustering* |
+| ¿Qué factores se asocian con una falla? | Regresión o clasificación, aclarando siempre que asociación no implica causalidad |
+| ¿Cómo se conectan proveedores, bodegas y rutas? | La estructura central son los vínculos: análisis de redes |
+| ¿Las medias de tres plantas difieren más de lo esperable por azar? | Inferencia estadística, por ejemplo ANOVA, después de revisar supuestos |
+:::
+
+:::callout[Un dato importante]{type="info"}
+La selección correcta de técnica se fundamenta en la **pregunta**, la **estructura del dato**, los **supuestos** y el **costo de error**. Un algoritmo más sofisticado no compensa una formulación incorrecta. Para profundizar, revisa la documentación de R sobre `lm()`, `ts()`, `forecast` y paquetes de redes como `igraph`.
+:::
+
+### Actividad: del problema al análisis adecuado
+
+Relaciona cada escenario de negocio con la técnica analítica que permite abordarlo de mejor manera (regresión, series temporales, análisis estadístico o análisis de redes):
+
+1. Una empresa quiere conocer qué factores influyen en sus ventas y estimar cómo cambiaría el resultado si aumenta la inversión publicitaria.
+2. Una cadena de supermercados quiere estimar cuánto venderá cada sucursal el próximo mes utilizando datos históricos de ventas, promociones y estacionalidad.
+3. Un centro de formación desea comparar si existen diferencias significativas en las tasas de aprobación entre distintas generaciones de estudiantes.
+4. Una empresa logística quiere identificar qué proveedores, rutas o centros de distribución tienen mayor influencia dentro de su red de operaciones.
+
+:::callout[Resolución]{type="note"}
+1. **Regresión:** explicar qué factores se relacionan con las ventas y estimar el efecto de la inversión publicitaria.
+2. **Series temporales:** pronosticar a partir de datos históricos donde el orden cronológico y la estacionalidad importan.
+3. **Análisis estadístico:** comparar grupos (generaciones) y evaluar si la diferencia es significativa.
+4. **Análisis de redes:** medir la influencia de cada elemento según sus conexiones.
+
+La elección depende del objetivo del análisis, el tipo de datos disponibles y el resultado que se busca: explicar relaciones, comparar grupos, predecir valores, encontrar patrones o analizar conexiones.
+:::
+
+## 7. Calidad de datos como adecuación al uso
+
+Volvamos al caso inicial: Marketing informa 42.000 clientes activos y Finanzas, 38.500. Ambas usan sistemas oficiales, pero aplican **definiciones, fechas de corte y reglas de duplicidad** diferentes. ¿Cuál cifra debería presentarse al directorio? El problema no se resuelve únicamente limpiando celdas: requiere **acuerdos, roles, métricas y controles**. Identificar un valor nulo es una tarea técnica; decidir quién es responsable de corregirlo, cuál es el umbral aceptable y cómo se evita su reaparición es una **tarea de gestión**.
+
+La **calidad de datos** puede entenderse como el grado en que los datos son **adecuados para un propósito**. Un registro puede ser válido para una operación y no para otra: una dirección con comuna, pero sin número de vivienda, puede servir para segmentación regional y ser insuficiente para despacho.
+
+Considera un sensor que registra temperatura cada cinco minutos. Si el objetivo es detectar sobrecalentamiento instantáneo, la actualidad y la precisión son críticas; si el objetivo es calcular un promedio mensual, pequeños retrasos pueden ser tolerables. Por este motivo, los requisitos de calidad deben vincularse con **el uso y el riesgo**.
+
+La calidad **no** se evalúa con una sola puntuación: un *dataset* puede ser completo, pero inexacto; actual, pero inconsistente; accesible, pero poco comprensible. Por eso, los modelos de calidad separan características que deben medirse y priorizarse según el uso, y las concretan con cuatro elementos:
+
+:::table{#tabla07 caption="Elementos para gestionar la calidad de datos" layout="mixed" widths="120px,auto,auto"}
+| Elemento | Definición | Ejemplo |
+| --- | --- | --- |
+| **Regla** | Condición que debe cumplir un dato | `fecha_fin >= fecha_inicio` |
+| **Métrica** | Forma cuantitativa de medir el cumplimiento | Porcentaje de registros completos |
+| **Umbral** | Nivel mínimo aceptable | Completitud ≥ 98 % |
+| **Control** | Procedimiento preventivo o correctivo que mantiene la calidad | Validación automática al registrar |
+:::
+
+La calidad de datos requiere más que corregir errores puntuales: implica establecer **criterios, procesos y responsabilidades** que permitan mantener información confiable a lo largo del tiempo. Cuatro referentes la abordan desde perspectivas complementarias: **ISO 8000** (estandarizar), **ISO/IEC 25012** (evaluar), **TDQM** (mejorar) y **DAMA-DMBOK** (gobernar).
+
+## 8. ISO 8000: estandarizar los datos maestros
+
+La familia **ISO 8000** reúne estándares sobre calidad de datos y **datos maestros**. Su alcance incluye conceptos, medición, intercambio y responsabilidades organizacionales. Más que una lista única de dimensiones, propone que los datos puedan **identificarse, comprenderse, intercambiarse y gestionarse** de manera consistente, con énfasis en vocabularios, intercambio, medición y gestión de datos maestros. Entre las dimensiones de calidad que considera están la exactitud, la completitud, la consistencia, la validez y la trazabilidad.
+
+Un **dato maestro** representa una entidad fundamental compartida por múltiples procesos, como producto, cliente, proveedor, activo o ubicación. Los errores en estos datos **se propagan**: un código de repuesto incorrecto puede afectar compras, inventario, mantención y contabilidad.
+
+:::table{#tabla08 caption="Cómo se estructura un dato maestro" layout="mixed" widths="150px,auto,auto"}
+| Elemento | Qué representa | Riesgo si falla |
+| --- | --- | --- |
+| **Proveedor** (entidad) | Entidad externa cuya información debe mantenerse estandarizada: nombre, identificador tributario, datos de contacto, condiciones comerciales | Errores en órdenes de compra, pagos o gestión contractual |
+| **Código único** | Identifica una entidad de manera persistente, con la misma identidad en todos los sistemas: código de producto, de activo, identificador de cliente | Registros duplicados, errores de integración y dificultad para rastrear información |
+| **Compras** | Usa datos maestros para gestionar adquisiciones: código correcto, descripción homologada, unidad de medida definida | Compras incorrectas, pedidos duplicados o materiales equivocados |
+| **Inventario** | Controla existencias, movimientos y valorizaciones: identificación del artículo, categoría, unidad de almacenamiento | Diferencias entre registros físicos y digitales |
+| **Mantención** | Asocia equipos, repuestos y actividades: código del activo, modelo del equipo, repuestos compatibles | Intervenciones equivocadas, retrasos y pérdida de trazabilidad del activo |
+:::
+
+Para gestionar un dato maestro se requieren **identificadores persistentes**, atributos obligatorios, reglas de unicidad, autoridad de fuente y procedimientos de alta, modificación y baja. Una práctica útil es definir un **«registro dorado»** o versión autorizada, pero este no debe confundirse con una copia estática: necesita procesos de conciliación y gobierno.
+
+:::callout[Atención]{type="warning"}
+Las normas ISO no sustituyen el análisis del contexto ni certifican automáticamente un *dataset*. Deben traducirse en requisitos, procesos y evidencias verificables.
+:::
+
+## 9. ISO/IEC 25012: evaluar características de calidad
+
+Tener muchos datos no garantiza que sean útiles. **ISO/IEC 25012** define un modelo general para evaluar datos estructurados en sistemas informáticos, y distingue características **inherentes** a los datos y características **dependientes del sistema**. Estas son las más utilizadas en proyectos analíticos:
+
+:::table{#tabla09 caption="Características de ISO/IEC 25012 más usadas en analítica" layout="mixed" widths="140px,auto,auto"}
+| Característica | Qué evalúa | Ejemplo aplicado |
+| --- | --- | --- |
+| **Exactitud** | Grado en que los datos representan correctamente el valor real o aceptado. Un dato puede tener formato válido y aun así ser incorrecto | El RUT tiene estructura correcta, pero está asociado a la persona equivocada |
+| **Completitud** | Si están presentes los datos necesarios para un propósito. No es tener todos los campos llenos, sino la información requerida para una decisión | Dirección con calle y número, pero sin comuna: impide la distribución |
+| **Consistencia** | Coherencia dentro de un sistema o entre fuentes, sin contradicciones | Fecha de nacimiento 15/03/1990 en el CRM y 20/07/1992 en facturación |
+| **Credibilidad** | Confianza de los usuarios en el dato según su origen, controles y trazabilidad | Datos del sistema oficial frente a un Excel sin responsable identificado |
+| **Actualidad** | Si el dato sigue siendo válido y oportuno para el momento en que se usa | Teléfonos de clientes registrados hace cinco años, para una campaña actual |
+| **Accesibilidad** | Si los usuarios **autorizados** pueden obtener los datos cuando los necesitan | Solo un área accede a las ventas y no hay proceso de solicitud |
+| **Trazabilidad** | Conocer el origen de un dato, sus transformaciones y los responsables | Ante una variación inesperada de un indicador, reconstruir fuente, procesos, transformaciones y responsables |
+:::
+
+El modelo completo incluye quince características:
+
+- **Inherentes:** exactitud (que puede ser **sintáctica**, cumplimiento de formato, o **semántica**, correspondencia con la realidad), completitud (se mide respecto de un universo esperado, no solo contando celdas llenas), consistencia, credibilidad y actualidad (debe distinguirse la fecha del evento, la de captura y la de actualización).
+- **Dependientes del sistema:** accesibilidad (considerando restricciones de seguridad), **conformidad** (cumplimiento de formatos, estándares, vocabularios y reglas), **confidencialidad** (protección frente a acceso o divulgación no autorizada), **eficiencia** (procesar y usar los datos con recursos y tiempos razonables), **precisión** (nivel de detalle o granularidad; no confundir con exactitud), trazabilidad, **comprensibilidad** (facilidad para interpretar significado, unidades, códigos y contexto), **disponibilidad** (accesibles cuando se requieren), **portabilidad** (mover y reutilizar los datos entre plataformas preservando su significado) y **recuperabilidad** (restaurar datos y operaciones tras fallas).
+
+:::callout[Importante]{type="tip"}
+No es necesario memorizar las quince características como una lista aislada: lo importante es convertirlas en **preguntas de diagnóstico y métricas**. Para trazabilidad: «¿podemos reconstruir el origen y las transformaciones de este indicador?»; para conformidad: «¿qué porcentaje de las fechas cumple ISO 8601?»; para comprensibilidad: «¿las variables poseen definición, unidad y dominio documentados?».
+:::
+
+## 10. TDQM: mejorar desde la causa raíz
+
+Los problemas de calidad suelen aparecer como errores visibles: registros incompletos, información desactualizada o valores inconsistentes. Sin embargo, corregir cada error de forma manual solo resuelve el problema **temporalmente**.
+
+El enfoque ***Total Data Quality Management*** (TDQM) adapta principios de gestión de calidad a la información: los datos se consideran **productos** con productores, procesos, consumidores y requisitos. Esto amplía el análisis más allá del error visible: un informe atrasado puede tener datos exactos, pero ser de baja calidad para una decisión urgente. En lugar de reaccionar ante errores, TDQM busca construir procesos capaces de generar información confiable **desde su origen**, mediante un ciclo de cuatro etapas:
+
+1. **Definir:** comprender qué necesitan los consumidores de los datos y acordar qué significa calidad para ellos. Un área comercial que necesita contactar clientes considera un teléfono antiguo como un problema de calidad, aunque fuera correcto cuando se registró. Preguntas clave: ¿quién utiliza este dato?, ¿para qué decisión?, ¿qué condiciones debe cumplir?
+2. **Medir:** establecer indicadores que permitan pasar de una percepción del problema a evidencia concreta, como el porcentaje de registros incompletos, la cantidad de duplicados, los datos fuera de formato o el tiempo promedio de actualización. Ej.: 12 % de direcciones inválidas.
+3. **Analizar:** encontrar la **causa raíz** para que el problema no se repita, por ejemplo con la técnica de los **«cinco porqués»**.
+4. **Mejorar:** rediseñar procesos y controles: nuevas reglas de validación, cambios en formularios, definición de responsables, automatización de controles y capacitación de usuarios.
+
+:::callout[Ejemplo: 12 % de direcciones inválidas]{type="info"}
+- ¿Por qué faltan datos? Porque algunos registros no tienen comuna.
+- ¿Por qué no tienen comuna? Porque el campo era opcional.
+- ¿Por qué era opcional? Porque el formulario fue diseñado para otro proceso.
+- ¿Por qué nadie lo corrigió? Porque no existía un responsable definido del dato.
+
+La solución sostenible no es completar manualmente los registros, sino **mejorar el proceso de captura**: el campo comuna pasa de opcional a obligatorio con validación automática, y se revisan la capacitación, la integración entre sistemas y la retroalimentación al responsable del proceso.
+:::
+
+## 11. DAMA-DMBOK: gobernar la calidad de datos
+
+Mantener datos confiables requiere más que herramientas de limpieza o validaciones automáticas. **DAMA-DMBOK** incorpora la calidad dentro de un **sistema de gestión de datos**, donde se definen responsabilidades, reglas, procesos y controles para que la información sea útil durante todo su ciclo de vida.
+
+:::table{#tabla10 caption="Elementos para gobernar la calidad de datos" layout="mixed" widths="180px,auto"}
+| Elemento | Función |
+| --- | --- |
+| **Dato confiable** | Objetivo central: información útil, consistente y disponible para apoyar decisiones. Requiere definiciones claras, reglas de calidad, responsables asignados y controles permanentes |
+| ***Data owner*** | Responsable del dato desde la perspectiva del negocio. Define y aprueba las reglas de negocio, los criterios de calidad y el uso permitido. Ej.: el responsable del dato de clientes establece qué condiciones debe cumplir un registro válido |
+| ***Data steward*** | Coordina la gestión diaria de la calidad y actúa como vínculo entre negocio y equipos técnicos: documenta definiciones, monitorea indicadores, gestiona incidencias y coordina mejoras |
+| **Equipos técnicos** (custodios) | Implementan los controles: validaciones automáticas, integraciones entre sistemas, seguridad, respaldos y recuperación |
+| **Consumidores** | Personas o áreas que usan los datos para analizar, operar o decidir. Sus necesidades definen qué significa «calidad» para un uso |
+| **Políticas y reglas** | Criterios comunes: definiciones de datos, estándares, reglas de validación y criterios de acceso, para que todas las áreas trabajen con los mismos conceptos |
+| **Monitoreo y mejora continua** | Revisión permanente mediante indicadores y controles para detectar problemas, medir avances y ajustar procesos |
+:::
+
+Esta separación de roles evita que la calidad se considere responsabilidad exclusiva del analista al final de la cadena. Los roles pueden variar según la organización, pero deben quedar **explícitos**.
+
+La **gestión de metadatos** es clave: un catálogo debe registrar nombre, definición, tipo, dominio, fuente, sensibilidad, responsable, frecuencia de actualización y reglas. Sin metadatos, dos áreas pueden usar «cliente activo» con ventanas temporales distintas y obtener cifras incompatibles, como en el caso de Marketing y Finanzas.
+
+DAMA-DMBOK organiza la gestión de datos en **11 áreas de conocimiento**:
+
+:::table{#tabla11 caption="Las 11 áreas de conocimiento de DAMA-DMBOK" layout="mixed" widths="260px,auto"}
+| Área | Qué hace |
+| --- | --- |
+| **Gobernanza de datos** | Fija las reglas, los cargos y las políticas para controlar el uso de los datos |
+| **Arquitectura de datos** | Diseña la estructura general de los datos para que apoyen los planes de la empresa |
+| **Modelado y diseño de datos** | Crea los esquemas de los datos (conceptuales, lógicos y físicos) |
+| **Almacenamiento y operaciones de datos** | Guarda, cuida y mueve los datos en el día a día |
+| **Seguridad de los datos** | Protege la información contra robos, filtraciones o accesos sin permiso |
+| **Integración e interoperabilidad de datos** | Mueve y une datos entre distintos sistemas de forma correcta |
+| **Gestión de documentos y contenido** | Administra archivos, textos y datos no estructurados |
+| **Datos maestros y de referencia** | Mantiene limpias y únicas las listas de datos más importantes (como clientes o productos) |
+| ***Data warehousing* y *business intelligence*** | Prepara los datos para los reportes, tableros y análisis de la empresa |
+| **Gestión de metadatos** | Explica qué significan los datos, de dónde vienen y cómo se usan |
+| **Calidad de los datos** | Revisa que los datos sirvan, estén sin errores, completos y sean de confianza |
+:::
+
+Por ejemplo, salud requiere gobierno y seguridad sobre información clínica; *retail* necesita datos maestros consistentes para productos; minería requiere trazabilidad de sensores y mantenimiento, y educación necesita definiciones compartidas de matrícula, retención y aprobación.
+
+## 12. Comparación integrada
+
+Cada marco aborda la calidad de datos desde una perspectiva diferente:
+
+:::table{#tabla12 caption="Aporte de cada marco a la calidad de datos" layout="mixed" widths="160px,auto"}
+| Marco | Aporte |
+| --- | --- |
+| **ISO/IEC 25012** | Responde **qué** características evaluar |
+| **ISO 8000** | Orienta **cómo estandarizar** y gestionar datos, especialmente los maestros |
+| **TDQM** | Propone cómo **mejorar los procesos** que generan información, desde la perspectiva del consumidor |
+| **DAMA-DMBOK** | Explica cómo organizar **roles, políticas** y áreas de gestión |
+:::
+
+Su combinación produce un enfoque más completo que aplicar cualquiera de manera aislada, y permite pasar de la corrección de errores aislados a una **gestión integral** de la calidad de datos.
+
+### Actividad: una red de clínicas necesita datos confiables
+
+Eres responsable de la gestión de datos en una red de clínicas que implementa una nueva plataforma de análisis para mejorar la atención a pacientes y optimizar la gestión operacional. Antes de utilizar los datos, el equipo detecta varios problemas:
+
+- Un mismo paciente aparece registrado con diferentes identificadores.
+- Existen campos incompletos en los registros.
+- Algunos sistemas contienen información contradictoria.
+- No existe claridad sobre quién es responsable de definir y mantener la calidad de los datos.
+
+Para cada situación, elige el enfoque más adecuado:
+
+1. La organización quiere identificar qué problemas de calidad presentan actualmente sus datos. ¿Qué marco debería utilizar inicialmente?
+2. Un mismo paciente tiene diferentes códigos en admisión, laboratorio y facturación. ¿Qué enfoque permite abordar este problema?
+3. Después de corregir registros duplicados, el problema vuelve a aparecer cada mes. ¿Qué enfoque debería aplicar?
+4. La organización necesita definir quién puede modificar datos de pacientes y quién controla su calidad. ¿Qué enfoque responde mejor?
+
+:::callout[Resolución]{type="note"}
+1. **ISO/IEC 25012**, para evaluar características como exactitud, completitud y consistencia: antes de mejorar, es necesario diagnosticar la situación inicial. Asignar responsables con DAMA-DMBOK será fundamental, pero primero hay que entender qué problemas existen; una herramienta de limpieza automática corrige errores visibles, pero no explica sus causas ni establece reglas sostenibles.
+2. **ISO 8000**, para definir identificadores persistentes y datos maestros: establece una identidad común para cada paciente y evita duplicidades. Una métrica de actualidad no resuelve la identificación única, y eliminar registros antiguos sin conciliación provoca pérdida de historial y nuevos errores.
+3. **TDQM**, para analizar causas y mejorar los procesos. Repetir la limpieza ataca el síntoma, no la causa raíz, y aumentar los reportes de errores mide, pero no transforma los resultados en mejoras.
+4. **DAMA-DMBOK**, definiendo roles como *data owner*, *data steward* y equipos técnicos. ISO/IEC 25012 evalúa características, pero no establece estructuras de gobierno, y la calidad no es responsabilidad exclusiva del equipo de análisis.
+
+Ningún marco resolvía por sí solo todos los problemas: la solución completa requiere **combinarlos**. El resultado no es solo una base «más limpia», sino un **sistema de gestión repetible**.
+:::
+
+## Preguntas de reflexión
+
+### Técnicas que transforman datos
+
+- Una empresa quiere reducir atrasos en entregas. ¿Qué variables analizarías y qué técnica elegirías para estimar el tiempo de despacho?
+- Una planta observa un aumento gradual de temperatura y fluctuaciones semanales. ¿Qué componentes de una serie temporal investigarías?
+- ¿En qué situación un análisis de redes aportaría más valor que una tabla de frecuencias?
+- ¿Qué error cometerías si eligieras una técnica solo porque sabes ejecutarla en R, sin revisar la pregunta de negocio?
+- ¿Cómo distinguirías una relación útil para tomar decisiones de una asociación estadística sin relevancia práctica?
+
+### Normas ISO y marcos de referencia
+
+- ¿Qué dimensión de calidad priorizarías en un sistema de alertas médicas y por qué?
+- Una empresa corrige registros cada mes, pero los errores reaparecen. ¿Qué aporte específico haría TDQM?
+- ¿Qué roles deberían participar en la definición de un dato maestro de producto?
+- ¿Cómo distinguirías un problema de completitud de uno de actualidad?
+- ¿Por qué un umbral de calidad debe depender del uso y del riesgo?
+
+:::callout[Para recordar]{type="tip"}
+Hasta acá has construido un mapa de **técnicas analíticas** y comprendido cómo las **normas y marcos de referencia** convierten la calidad de datos en un sistema de requisitos, métricas, roles y mejora continua. Más adelante aplicarás este enfoque en R para asegurar que los datos utilizados sean adecuados, trazables y confiables.
+:::
+
+## Actividad de Práctica
+
+<Quiz questions={[
+	{
+		question: "Una cadena de supermercados de Santiago quiere estimar las ventas semanales de cada sucursal usando precio promedio, inversión promocional, feriados y temperatura. ¿Qué técnica es la más adecuada?",
+		options: [
+			"Clustering para formar grupos de sucursales sin variable objetivo.",
+			"Análisis de redes para medir conexiones entre productos.",
+			"Regresión múltiple con ventas como variable objetivo.",
+			"Solo estadística descriptiva de las ventas históricas."
+		],
+		correctIndex: 2
+	},
+	{
+		question: "Una empresa eléctrica dispone de consumo horario durante cuatro años y necesita anticipar la demanda de las próximas 48 horas. ¿Qué característica del problema obliga a usar un enfoque temporal?",
+		options: [
+			"La variable objetivo está expresada en kilovatios.",
+			"El orden cronológico y la dependencia entre observaciones.",
+			"La existencia de más de una variable explicativa.",
+			"El tamaño del archivo superaría un millón de filas."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un banco analiza transferencias entre cuentas y desea identificar grupos densamente conectados y cuentas que actúan como puente. ¿Qué técnica responde directamente a esa pregunta?",
+		options: [
+			"Regresión lineal simple.",
+			"Análisis de redes.",
+			"ANOVA de una vía.",
+			"Suavizamiento exponencial."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Una empresa registra 97% de correos completos, pero 18% rebota porque las direcciones están desactualizadas. ¿Qué dimensión está principalmente comprometida?",
+		options: [
+			"Completitud.",
+			"Actualidad.",
+			"Densidad de red.",
+			"Linealidad."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Una organización define, mide, analiza causas y mejora el proceso de captura. ¿Qué marco describe mejor este ciclo?",
+		options: [
+			"TDQM.",
+			"Regresión lineal.",
+			"PCA.",
+			"Análisis de redes."
+		],
+		correctIndex: 0
+	}
+]} />
