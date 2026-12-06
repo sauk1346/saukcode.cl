@@ -889,7 +889,7 @@ export const calendar26 = [
   },
   {
     id: 150,
-    fecha: "2026-12-27",
+    fecha: "2026-11-27",
     titulo: "[TI3V61] Control 06",
     description: "Minería de Datos"
   },
