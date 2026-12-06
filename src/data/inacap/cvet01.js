@@ -56,8 +56,8 @@ const courseData = {
       weighting: '10%',
       description: [
         {
-          text: '',
-          href: '',
+          text: 'Controles',
+          href: 'controles',
         },
       ]
         

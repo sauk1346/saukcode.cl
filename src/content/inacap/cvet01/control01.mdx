@@ -1,0 +1,281 @@
+## Control 01 - Actividad Formativa N°1
+
+**Indicaciones:**
+
+- No use punto separador de miles en las cifras enteras. Ejemplo: 345000.
+- En las cifras decimales, utilice COMA decimal y redondee los valores con las cifras decimales solicitadas.
+- En caso que utilice punto como separador de decimal, la prueba le indicará que está incompleta, pero en la corrección sí reconocerá como correcto ese separador de decimal.
+- Solo ingrese datos numéricos, no ingrese letras ni símbolos.
+
+En un estudio realizado por un instituto de educación superior de arte y diseño, se aplicaron evaluaciones diagnósticas de Lenguaje, Matemáticas e Inglés a los nuevos alumnos ingresados antes del comienzo de clases. Previamente, se les invitó a participar en cursos en línea durante el verano para nivelar ciertos contenidos básicos. Los resultados de estas evaluaciones se encuentran en el archivo [StudentPerformance.xlsx](/inacap/cvet01/docs/control01-StudentPerformance.xlsx), el cual contiene las siguientes variables:
+
+- SEXO: Femenino o masculino.
+- Comuna: Comuna en donde viven.
+- Nivel Socioeconómico: Si pertenecen, según la información de la familia, a grupo AB, C1a, C1b, C2 o C3.
+- Curso de Preparación: El estado de los cursos de verano. (Terminado, incompleto o ninguno).
+- Puntaje Matemática: Puntaje obtenido en la evaluación de Matemática (escala de 0 a 90).
+- Puntaje Lenguaje: Puntaje obtenido en la evaluación de Lenguaje (escala de 0 a 90).
+- Puntaje Inglés: Puntaje obtenido en la evaluación de Inglés (escala de 0 a 90).
+
+:::callout[Cómo elegir la forma]{type="info"}
+En la hoja `FORMAS`, elegir la forma en la lista de la celda `B4`. La hoja `INFORMACIÓN` se llena con los 280 alumnos de esa forma: `B` SEXO, `C` Comuna, `D` Nivel Socioeconómico, `E` Curso de Preparación, `F` Puntaje Matemática, `G` Puntaje lenguaje y `H` Puntaje Inglés, en las filas 2 a 281. La hoja está protegida, así que los cálculos se hacen en una **hoja nueva** (por ejemplo, «Cálculos») que lee los datos de `INFORMACIÓN`.
+:::
+
+### Pregunta 1 - Estadística descriptiva (Variables y gráficas) (20 puntos)
+
+Debe ingresar a la **FORMA 9**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) ¿Cuál es la clasificación de las siguientes variables según su naturaleza?** (1 punto cada una)
+
+<GridQuiz
+    columns={["Nominal", "Ordinal", "Discreta", "Continua"]}
+    rows={[
+        { label: "Ciudad natal", correct: 0 },
+        { label: "Presión atmosférica en mmHg", correct: 3 },
+        { label: "Peso total de las manzanas compradas", correct: 3 },
+        { label: "Clasificación de esguince del tobillo según gravedad", correct: 1 },
+        { label: "Calidad de la manzana comprada", correct: 1 },
+    ]}
+/>
+
+:::solution
+- **Ciudad natal:** cualitativa **nominal**. Son nombres sin un orden entre ellos.
+- **Presión atmosférica en mmHg:** cuantitativa **continua**. Es una medición que puede tomar cualquier valor dentro de un rango.
+- **Peso total de las manzanas compradas:** cuantitativa **continua**. El peso se mide, no se cuenta.
+- **Clasificación de esguince según gravedad:** cualitativa **ordinal**. Las categorías (leve, moderado, grave) tienen un orden.
+- **Calidad de la manzana:** cualitativa **ordinal**. Las categorías de calidad se pueden ordenar de peor a mejor.
+:::
+
+**b) ¿Cuál de los siguientes gráficos representa mejor la información de la situación de los cursos de preparación?** (5 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-curso-graficos.jpg"
+	alt="Cuatro gráficos de torta de la proporción de estado de los cursos. Gráficos 1 y 3 con 19,29 %, 47,86 % y 32,86 %; gráficos 2 y 4 con 19,64 %, 50,36 % y 30 %. Los gráficos 1 y 2 rotulan el sector rojo como Ninguno; los gráficos 3 y 4, como Terminado"
+	caption="Gráficos 1 a 4: proporción de estado de los cursos"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la situación de los cursos de preparación?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 2
+	}
+]} />
+
+::::solution
+Se calcula el porcentaje de alumnos en cada estado del curso. En la hoja «Cálculos»:
+
+1. En `A2:A4` escribir `Terminado`, `Incompleto` y `Ninguno`.
+2. En `B2` contar los alumnos de cada estado y copiar hasta `B4`:
+
+```
+=CONTAR.SI(INFORMACIÓN!$E$2:$E$281;A2)
+```
+
+3. En `C2` calcular el porcentaje y copiar hasta `C4`:
+
+```
+=B2/SUMA($B$2:$B$4)*100
+```
+
+:::table{#tabla01 caption="Estado del curso de preparación (FORMA 9)" layout="mixed" widths="140px,auto,auto"}
+| Estado | Alumnos (`B`) | Porcentaje (`C`) |
+| --- | --- | --- |
+| Terminado | 54 | 19,29 % |
+| Incompleto | 134 | 47,86 % |
+| Ninguno | 92 | 32,86 % |
+| **Total** | **280** | **100 %** |
+:::
+
+`CONTAR.SI` no aparece en las AT. La forma del curso es una tabla dinámica con **Curso de Preparación** en **Filas** y en **Valores** ([Frecuencia absoluta con tabla dinámica](/inacap/cvet01/laboratorio#m1-1)), que entrega los mismos 54, 134 y 92.
+
+Los gráficos 1 y 3 tienen los porcentajes correctos (19,29 %, 47,86 % y 32,86 %); los gráficos 2 y 4 no. Entre los dos primeros, solo el **gráfico 3** rotula bien los sectores: el 19,29 % es **Terminado** y el 32,86 % es **Ninguno**. El gráfico 1 los tiene intercambiados.
+
+**Respuesta: Gráfico 3.**
+::::
+
+**c) ¿Cuál de los siguientes gráficos representa mejor la información del puntaje obtenido en Matemática?** (5 puntos)
+
+*Observación:* Al realizar la gráfica Boxplot en Excel, esta calcula los cuartiles con la función CUARTIL.EXC, en el cual excluye los valores 0 y 1 en estos valores. Debido a lo anterior, los valores del cuartil 1 y cuartil 3 pueden diferir. Para poder comparar, calcule y compare con la función CUARTIL.INC los cuartiles con las siguientes gráficas.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-matematica-graficos.jpg"
+	alt="Cuatro boxplots del puntaje de matemática. Gráfico 1: 16, 34, 41, 44,25 y 65. Gráfico 2: 31, 41, 44, 46 y 58. Gráfico 3: 24, 45, 50,5, 56 y 77. Gráfico 4: 15, 36, 40, 45 y 63"
+	caption="Gráficos 1 a 4: boxplot del puntaje de matemática"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor el puntaje obtenido en Matemática?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+::::solution
+Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja «Cálculos»:
+
+1. En `A7:A11` escribir los números 0 a 4 (el cuartil).
+2. En `B7` escribir la fórmula y copiarla hasta `B11`:
+
+```
+=CUARTIL.INC(INFORMACIÓN!$F$2:$F$281;A7)
+```
+
+:::table{#tabla02 caption="Cuartiles del puntaje de Matemática (FORMA 9)" layout="mixed" widths="80px,auto,auto"}
+| Cuartil (`A`) | Valor (`B`) | Significado |
+| --- | --- | --- |
+| 0 | 16 | Mínimo |
+| 1 | 34 | Primer cuartil |
+| 2 | 41 | Mediana |
+| 3 | 44,25 | Tercer cuartil |
+| 4 | 65 | Máximo |
+:::
+
+Solo el **gráfico 1** muestra 16, 34, 41, 44,25 y 65. Como advierte la observación, el boxplot de Excel usa `CUARTIL.EXC` y daría un tercer cuartil de 44,75, por eso la comparación se hace con `CUARTIL.INC`.
+
+Los puntos sueltos del gráfico 1 son valores atípicos. Con el rango intercuartil $44{,}25 - 34 = 10{,}25$, los límites son $34 - 1{,}5 \cdot 10{,}25 = 18{,}625$ y $44{,}25 + 1{,}5 \cdot 10{,}25 = 59{,}625$: quedan fuera los puntajes 16 y 18 por abajo y 60, 61, 62 y 65 por arriba.
+
+**Respuesta: Gráfico 1.**
+::::
+
+**d) ¿Cuál de los siguientes gráficos representa mejor la información del puntaje obtenido en Lenguaje?** (5 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-lenguaje-graficos.jpg"
+	alt="Cuatro histogramas del puntaje de Lenguaje con seis intervalos de 15 puntos. Gráfico 1: 0, 1, 61, 181, 36 y 1. Gráfico 2: 0, 19, 191, 66, 4 y 0. Gráfico 3: 0, 1, 62, 180, 36 y 1. Gráfico 4: 0, 19, 192, 65, 4 y 0"
+	caption="Gráficos 1 a 4: histograma del puntaje de Lenguaje"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor el puntaje obtenido en Lenguaje?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+::::solution
+Los histogramas usan seis intervalos de 15 puntos con la notación `[0-15[`, `[15-30[`, …, `[75-90]`: cada intervalo **incluye el límite inferior y excluye el superior**. Se cuenta cuántos alumnos caen en cada uno.
+
+En la hoja «Cálculos»:
+
+1. En `A14:A19` escribir los límites inferiores 0, 15, 30, 45, 60 y 75; en `B14:B19`, los superiores 15, 30, 45, 60, 75 y 90.
+2. En `C14` escribir la fórmula y copiarla hasta `C19`:
+
+```
+=CONTAR.SI.CONJUNTO(INFORMACIÓN!$G$2:$G$281;">="&A14;INFORMACIÓN!$G$2:$G$281;"<"&B14)
+```
+
+:::table{#tabla03 caption="Frecuencias del puntaje de Lenguaje (FORMA 9)" layout="mixed" widths="140px,auto"}
+| Intervalo | Alumnos (`C`) |
+| --- | --- |
+| [0-15[ | 0 |
+| [15-30[ | 1 |
+| [30-45[ | 61 |
+| [45-60[ | 181 |
+| [60-75[ | 36 |
+| [75-90] | 1 |
+| **Total** | **280** |
+:::
+
+`CONTAR.SI.CONJUNTO` no aparece en las AT. Con lo visto en el curso, se obtiene lo mismo con una tabla dinámica: **Puntaje lenguaje** en **Filas** y en **Valores**, y luego clic derecho sobre un puntaje → **Agrupar**, con **Comenzar en** 0, **Terminar en** 90 y **Por** 15 ([Intervalos con Agrupar](/inacap/cvet01/laboratorio#m1-6)). Los grupos 0-14, 15-29, 30-44, … son los mismos intervalos, porque los puntajes son enteros.
+
+Las frecuencias 0, 1, 61, 181, 36 y 1 corresponden al **gráfico 1**. El gráfico 3 se parece, pero tiene 62 y 180.
+
+:::callout[Ojo con el histograma de Excel]{type="warning"}
+El histograma automático de Excel usa intervalos que **excluyen el límite inferior e incluyen el superior**, como `(30, 45]`. Con esos intervalos, los conteos cambian (78 y 170 en lugar de 61 y 181), porque los puntajes iguales a 45 o 60 pasan al intervalo anterior.
+:::
+
+**Respuesta: Gráfico 1.**
+::::
+
+### Pregunta 2 - Estadística descriptiva (Cálculos estadísticos) (30 puntos)
+
+Debe ingresar a la **FORMA 10**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+a) ¿Cuál es el puntaje medio de la evaluación de Matemática? Trabajar con 1 decimal. (3 puntos)
+
+b) ¿Cuál es la desviación estándar poblacional de la evaluación de Matemática? Trabajar con 1 decimal. (3 puntos)
+
+c) ¿Cuál es el coeficiente de variación de la evaluación de Matemática? Trabajar con 2 decimales. (4 puntos)
+
+d) ¿Cuál es el puntaje medio de la evaluación de Inglés del sexo femenino? Trabajar con 1 decimal. (3 puntos)
+
+e) ¿Cuál es la desviación estándar poblacional de la evaluación de Inglés del sexo femenino? Trabajar con 1 decimal. (3 puntos)
+
+f) ¿Cuál es el coeficiente de variación de la evaluación de Inglés del sexo femenino? Trabajar con 2 decimales. (4 puntos)
+
+g) ¿Cuál es el puntaje medio de la evaluación de Lenguaje del sexo masculino? Trabajar con 1 decimal. (3 puntos)
+
+h) ¿Cuál es la desviación estándar poblacional de la evaluación de Lenguaje del sexo masculino? Trabajar con 1 decimal. (3 puntos)
+
+i) ¿Cuál es el coeficiente de variación de la evaluación de Lenguaje del sexo masculino? Trabajar con 2 decimales. (4 puntos)
+
+::::solution
+Con la FORMA 10 elegida, en la hoja «Cálculos» se escriben estas fórmulas. Para un solo grupo se usa `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)); el coeficiente de variación divide la desviación estándar por la media y se expresa en porcentaje ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)).
+
+**Matemática**
+
+a) En `B2`: **43,7**
+
+```
+=PROMEDIO(INFORMACIÓN!F2:F281)
+```
+
+b) En `B3`: **4,2**
+
+```
+=DESVEST.P(INFORMACIÓN!F2:F281)
+```
+
+c) En `B4`: **9,60 %**
+
+```
+=B3/B2*100
+```
+
+**Inglés del sexo femenino**
+
+d) En `B6`: **40,8**
+
+```
+=PROMEDIO(SI(INFORMACIÓN!B2:B281="Femenino";INFORMACIÓN!H2:H281))
+```
+
+e) En `B7`: **7,4**
+
+```
+=DESVEST.P(SI(INFORMACIÓN!B2:B281="Femenino";INFORMACIÓN!H2:H281))
+```
+
+f) En `B8`: **18,16 %**
+
+```
+=B7/B6*100
+```
+
+**Lenguaje del sexo masculino**
+
+g) En `B10`: **41,3**
+
+```
+=PROMEDIO(SI(INFORMACIÓN!B2:B281="Masculino";INFORMACIÓN!G2:G281))
+```
+
+h) En `B11`: **6,4**
+
+```
+=DESVEST.P(SI(INFORMACIÓN!B2:B281="Masculino";INFORMACIÓN!G2:G281))
+```
+
+i) En `B12`: **15,60 %**
+
+```
+=B11/B10*100
+```
+
+- Se usa `DESVEST.P` porque el enunciado pide la desviación estándar **poblacional**.
+- El coeficiente de variación se calcula con los valores **sin redondear** de las celdas, y recién el resultado se deja con 2 decimales. Si se dividen los valores ya redondeados, por ejemplo $4{,}2 / 43{,}7$, se obtiene 9,61 en lugar de 9,60.
+- Hay 135 alumnas y 145 alumnos en la FORMA 10.
+::::
