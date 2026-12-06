@@ -203,11 +203,23 @@ const CourseDetails = ({
       }, {})
     : {};
 
+  // Se recalcula cada minuto y al volver a la pestaña, para que el cambio de
+  // semana (domingo → lunes) se vea aunque la página quede abierta
   useEffect(() => {
-    setCurrentWeeks({
-      clases: getCurrentWeek(classesByWeek),
-      lecturas: getCurrentWeek(lecturesByWeek),
+    const refresh = () => setCurrentWeeks((prev) => {
+      const next = {
+        clases: getCurrentWeek(classesByWeek),
+        lecturas: getCurrentWeek(lecturesByWeek),
+      };
+      return prev.clases === next.clases && prev.lecturas === next.lecturas ? prev : next;
     });
+    refresh();
+    const timer = setInterval(refresh, 60 * 1000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [classData, lectureData]);
 
