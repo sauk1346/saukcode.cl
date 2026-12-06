@@ -1,0 +1,79 @@
+# Cabeceras de seguridad HTTP
+
+Las **cabeceras** (*headers*) de seguridad son instrucciones que el servidor envía al navegador para **mitigar ataques del lado del cliente**, como el XSS.
+
+Temas: el ataque XSS, qué es una cabecera, las cabeceras principales (HSTS, CSP, Permissions-Policy), las *cookies* y la ley de protección de datos, las herramientas para revisar cabeceras, NGINX y las ACL.
+
+## 1. Ataques y cabeceras
+
+- **XSS** (*Cross-Site Scripting*): **inyección de código** en una página. El código inyectado se ejecuta en el navegador del cliente y puede enviar información, como las *cookies*, al atacante.
+- **Content-Type:** otra cabecera; indica el **tipo de contenido** que se envía: PDF, Word, etc.
+
+## 2. Qué es una cabecera
+
+- Una cabecera es un **par clave-valor**, por ejemplo:
+
+```
+Strict-Transport-Security: max-age=31536000
+```
+
+- Es **texto que envía el servidor** junto con la respuesta.
+- Sirve para **mitigar ataques del lado del cliente**.
+- Las cabeceras también transportan la **sesión**, mediante las ***cookies***.
+
+## 3. Cabeceras principales
+
+- **HSTS** (*HTTP Strict Transport Security*): obliga al navegador a usar **HTTPS**. Su parámetro **`max-age`** indica durante cuántos segundos se recuerda esa obligación.
+- **CSP** (*Content Security Policy*): define desde qué orígenes se pueden cargar scripts y otros recursos.
+- **Permissions-Policy:** define qué funciones del navegador puede usar el sitio (cámara, micrófono, ubicación…).
+
+Existen **mínimo 6 cabeceras** de seguridad:
+
+:::table{#tabla01 caption="Cabeceras de seguridad básicas" layout="mixed" widths="260px,auto"}
+| Cabecera | Qué controla |
+| --- | --- |
+| **Strict-Transport-Security** (HSTS) | Uso obligatorio de HTTPS |
+| **Content-Security-Policy** (CSP) | Orígenes permitidos para scripts y recursos |
+| **X-Frame-Options** | Si la página se puede incrustar en otra (evita el *clickjacking*) |
+| **X-Content-Type-Options** | Que el navegador respete el Content-Type declarado |
+| **Referrer-Policy** | Qué información de origen se envía al navegar a otro sitio |
+| **Permissions-Policy** | Funciones del navegador que el sitio puede usar |
+:::
+
+## 4. *Cookies*
+
+- La ***cookie*** **guarda todo**: la sesión y las preferencias del usuario.
+- Ejemplo: los **anuncios** (*ads*) **leen las *cookies*** y así **capturan las preferencias del usuario**.
+- La **ley de protección de datos** obliga a las empresas a **no vender las *cookies***: los datos quedan **custodiados**.
+
+## 5. Herramientas para revisar cabeceras
+
+:::table{#tabla02 caption="Herramientas para cabeceras" layout="mixed" widths="220px,auto"}
+| Herramienta | Uso |
+| --- | --- |
+| **securityheaders.com** | **Identificar** qué cabeceras tiene un sitio |
+| **OWASP Top 10** ([top10.owasp.org](https://top10.owasp.org)) | ***Framework*** de referencia de riesgos web |
+:::
+
+Las cabeceras se configuran en el **servicio en la nube** o en **NGINX**, que ofrecen las **opciones** para agregarlas.
+
+## 6. NGINX
+
+- Es **muy estable**.
+- Funciona como **proxy inverso**: se ubica **delante del servidor** y recibe las peticiones en su nombre.
+- Un **proxy** (directo) **intercepta las llamadas** del cliente.
+- Es **software libre** (licencia BSD).
+
+## 7. ACL
+
+**ACL** (*Access Control List*): **lista de control de acceso**. Define qué usuarios o equipos pueden acceder a un recurso y con qué permisos.
+
+:::callout[Para recordar]{type="tip"}
+- El **XSS** inyecta código que se ejecuta en el navegador del cliente.
+- Una **cabecera** es un par **clave-valor** que envía el servidor para mitigar ataques del lado del cliente.
+- **HSTS** obliga a usar HTTPS (`max-age`); **CSP** limita los orígenes de los recursos; **Permissions-Policy** limita las funciones del navegador.
+- Existen **mínimo 6 cabeceras** de seguridad.
+- La ley de protección de datos obliga a **no vender las *cookies***.
+- **securityheaders.com** identifica cabeceras; el **OWASP Top 10** es el *framework* de referencia.
+- **NGINX** es estable, libre y funciona como **proxy inverso**.
+:::

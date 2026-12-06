@@ -186,8 +186,8 @@ const courseData = {
       date: 'Lun 23, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'WAF, certificados y firewalls',
+          href: 'clase11'
         }
       ]
     },
@@ -197,8 +197,8 @@ const courseData = {
       date: 'Mar 24, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Cabeceras de seguridad HTTP',
+          href: 'clase12'
         }
       ]
     },
@@ -208,8 +208,8 @@ const courseData = {
       date: 'Lun 30, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Por qué la nube cambia el problema',
+          href: 'clase13'
         }
       ]
     },

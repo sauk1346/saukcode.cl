@@ -1,0 +1,53 @@
+# Sistema de gestión de seguridad: por qué la nube cambia el problema
+
+Llevar los servicios a la **nube** cambia el problema de la seguridad: cambian el apetito de riesgo, el modelo de financiamiento, los conceptos de control de acceso y las exigencias legales.
+
+Temas: el apetito de riesgo, el financiamiento con OPEX y CAPEX, IAM y *zero trust*, la LPDP, los *buckets* S3 y los servicios de seguridad de AWS, la ANCI y los OIV, la defensa en profundidad, el SSO, el WAF y las cabeceras como higiene informática, y el NIST.
+
+## 1. Por qué la nube cambia el problema
+
+- **Apetito de riesgo:** cuánto riesgo está dispuesta a aceptar la organización.
+- **Financiamiento:** la inversión se clasifica en **CAPEX** u **OPEX**, y la **nube** es **OPEX**.
+
+:::table{#tabla01 caption="CAPEX y OPEX" layout="mixed" widths="160px,auto"}
+| Tipo | Qué es |
+| --- | --- |
+| **CAPEX** (*capital expenditure*) | Gasto de capital: compra de infraestructura propia |
+| **OPEX** (*operational expenditure*) | Gasto operacional: pago periódico por uso, como la nube |
+:::
+
+- **Conceptos:** **IAM** (*Identity and Access Management*, gestión de identidades y accesos) + **ZT** (***zero trust***, confianza cero).
+- **LPDP:** Ley de Protección de Datos Personales.
+- ***Bucket* S3:** contenedor de almacenamiento de objetos en **AWS** (Amazon S3).
+- **AWS** ofrece servicios de seguridad como **XDR** y **firewall**.
+
+## 2. ANCI y OIV
+
+- **OIV:** operadores de importancia vital (ver [clase 04](/inacap/ti3v62/clase04)).
+- La **ANCI** exige una **postura segura**. Las **multas** llegan a **40.000 UTM**.
+
+## 3. Defensa en profundidad
+
+La **defensa en profundidad** protege por **capas**, como una **cebolla**: si una capa falla, la siguiente sigue protegiendo.
+
+## 4. SSO
+
+**SSO** (*Single Sign-On*, inicio de sesión único): una sola cuenta da acceso a varios servicios. Ejemplo en **INACAP**: la misma cuenta entra a **Microsoft 365** y al **aula virtual**.
+
+## 5. WAF y cabeceras
+
+- El **WAF** **es necesario** (ver [clase 11](/inacap/ti3v62/clase11)).
+- Las **cabeceras de seguridad** son **higiene informática** (ver [clase 12](/inacap/ti3v62/clase12)).
+
+## 6. Tesis y NIST
+
+- **Tesis:** la pregunta central es **¿cómo lo protege?**
+- **NIST:** marco que define **procedimientos**. Para las consultas se usa **KQL** (*Kusto Query Language*, el lenguaje de consultas de Microsoft para registros).
+
+:::callout[Para recordar]{type="tip"}
+- La nube cambia el problema: **apetito de riesgo**, financiamiento **OPEX** (no CAPEX), **IAM** y ***zero trust***.
+- La **ANCI** exige una **postura segura**, con multas de hasta **40.000 UTM**.
+- La **defensa en profundidad** protege por **capas**, como una cebolla.
+- El **SSO** da acceso a varios servicios con una sola cuenta.
+- El **WAF** es necesario y las **cabeceras de seguridad** son higiene informática.
+:::

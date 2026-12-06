@@ -1,0 +1,150 @@
+# Defensa en la nube: WAF, certificados y firewalls
+
+¿Cómo se defiende un servicio en la nube? Con herramientas por modelo de servicio, un **WAF** frente a los servidores web, **certificados** para cifrar el tráfico, un mínimo de controles para las conexiones **B2B** y **firewalls** que separan la red en zonas y segmentos.
+
+Temas: los modelos de servicio y las herramientas de defensa (EDR, XDR, CASB), el *tenant*, el WAF, los certificados SSL/TLS y el *wildcard*, el mínimo de seguridad B2B, el DBFW, el NGFW y la segmentación, las zonas de un firewall, sus acciones y reglas, y sus límites.
+
+## 1. Modelos de servicio y herramientas de defensa
+
+**IaaS**, **PaaS** y **SaaS** son los modelos de **servicio** de la nube:
+
+:::table{#tabla01 caption="Modelos de servicio de la nube" layout="mixed" widths="160px,auto"}
+| Modelo | Qué entrega el proveedor |
+| --- | --- |
+| **IaaS** (*Infrastructure as a Service*) | La infraestructura: servidores, almacenamiento y red |
+| **PaaS** (*Platform as a Service*) | La plataforma para desarrollar y ejecutar aplicaciones |
+| **SaaS** (*Software as a Service*) | El software listo para usar |
+:::
+
+Herramientas de defensa asociadas:
+
+- **EDR / XDR**, ofrecidos como **SaaS**:
+  - **EDR** (*Endpoint Detection and Response*): detecta y responde a amenazas en los equipos (*endpoints*).
+  - **XDR** (*Extended Detection and Response*): extiende la detección a la red, la nube y el correo.
+- **CASB** (*Cloud Access Security Broker*, agente de seguridad de acceso a la nube): intermediario entre los usuarios y los servicios en la nube. Da visibilidad sobre qué servicios se usan y aplica las políticas de seguridad de la organización.
+
+### *Tenant*
+
+El ***tenant*** (inquilino) es la instancia de un cliente dentro de un servicio en la nube compartido: sus datos y su configuración quedan aislados de los de otros clientes.
+
+## 2. WAF
+
+El **WAF** (*Web Application Firewall*, firewall de aplicaciones web) protege a los servidores web y de aplicaciones, como:
+
+- **IIS**
+- **Apache**
+- **NGINX**
+- **JBoss**
+
+## 3. Certificados SSL/TLS
+
+El **certificado** estandariza el cifrado **SSL/TLS** y permite servir el sitio por **HTTPS**.
+
+- Los certificados **se compran**; un precio de referencia es **US$100**.
+- Tamaños de clave: **512**, **1024** y **2048** bits. Hoy el mínimo aceptado es **2048**; 512 y 1024 se consideran inseguros.
+
+### Certificado *wildcard*
+
+Un **certificado con *wildcard*** (comodín, por ejemplo `*.empresa.cl`) cubre todos los subdominios con un solo certificado. Su riesgo: **si cae un sitio, caen todos**.
+
+## 4. Mínimo de seguridad para B2B
+
+Para las conexiones **B2B** (*business to business*, entre empresas), el **mínimo según la ANCI** es:
+
+:::table{#tabla02 caption="Mínimo de seguridad para conexiones B2B" layout="mixed" widths="60px,200px,auto"}
+| # | Control | Función |
+| ---: | --- | --- |
+| 1 | **TLS 1.3** | Cifra la comunicación |
+| 2 | **OAuth 2.0** | Valida el acceso de las aplicaciones (autorización) |
+| 3 | **MFA** | Autenticación multifactor |
+| 4 | ***Tokens*** | Credenciales temporales de acceso |
+| 5 | **Cabeceras de seguridad** | Por ejemplo, **HSTS**, que obliga a usar HTTPS (puerto **443**) |
+:::
+
+- Existen **mínimo 6 cabeceras** de seguridad (detalle en la [clase 12](/inacap/ti3v62/clase12)).
+- La ***cookie*** puede contener **datos**: de ahí la **importancia de las cabeceras**.
+
+## 5. Firewalls
+
+### DBFW
+
+El **DBFW** (*Database Firewall*, firewall de base de datos) sirve:
+
+- Para **segmentar los datos**.
+- Para **proteger** la base de datos **de consultas**, por ejemplo:
+
+```sql
+USE base_datos;
+SELECT * FROM tabla WHERE rut = '1-9';
+```
+
+### NGFW y segmentación
+
+El **NGFW** (*Next-Generation Firewall*, firewall de nueva generación) permite **segmentar** la red por ambiente:
+
+```
+┌──────────────┬──────────────┬──────────────┐
+│  Desarrollo  │      QA      │  Producción  │
+└──────────────┴──────────────┴──────────────┘
+      segmentación y microsegmentación
+```
+
+- **Firewalls internos:** bloquean el tráfico entre esos segmentos.
+- **Firewalls norte-sur:** ubicados en los **perímetros**, controlan el tráfico que entra y sale de la red.
+
+### Zonas de un firewall de capa 3
+
+El firewall trabaja en la **capa 3** (red) y separa **3 zonas**: **LAN**, **DMZ** y **WAN**.
+
+```
+              norte-sur
+                  │
+  WAN ─────── [ F/W ] ─────── LAN
+                  │
+                 DMZ
+```
+
+- **DMZ** (zona desmilitarizada): aloja los servicios expuestos a internet: **FTP**, **correo** y **web**.
+- **DNS:** traduce **IP ↔ nombre**. Es blanco de ataques de ***spoofing*** (suplantación).
+- ***Honeypot***: una **trampa**, un sistema señuelo para atraer a los atacantes.
+
+### Acciones de un firewall
+
+:::table{#tabla03 caption="Acciones de un firewall" layout="mixed" widths="160px,auto"}
+| Acción | Qué hace con el paquete |
+| --- | --- |
+| **Accept** | Lo deja pasar |
+| **Deny** | Lo bloquea |
+| **Reject** | Lo bloquea y avisa al origen que fue rechazado |
+| **Drop** | Lo descarta en silencio, sin responder |
+:::
+
+### Reglas
+
+Cada regla indica **origen (puerto)**, **destino (puerto)** y **acción**:
+
+:::table{#tabla04 caption="Ejemplo de reglas de un firewall" layout="mixed"}
+| Regla | Origen | Puerto | Destino | Puerto | Acción |
+| --- | --- | ---: | --- | ---: | --- |
+| **0** (*default*) | All | All | All | All | Deny |
+| **1** | `<ip1>` | 80 | `<ip2>` | 80 | Accept |
+:::
+
+La **regla por defecto** (regla 0) niega todo; las demás reglas abren solo el tráfico permitido.
+
+### Límites del firewall
+
+- El firewall **no detecta virus**.
+- Con un ***appliance*** (equipo dedicado) se agregan capas a la inspección, desde la de **transporte** en adelante: **de la capa 3 a la 7**.
+- El **NGFW** llega así a la **capa 7** (aplicación).
+- ¿Un firewall de capa 3 sirve para proteger una web? **No**: para eso se necesita inspección en la capa 7 (WAF o NGFW).
+
+:::callout[Para recordar]{type="tip"}
+- **EDR/XDR** se ofrecen como SaaS; el **CASB** media entre los usuarios y la nube; el ***tenant*** es la instancia aislada de cada cliente.
+- El **WAF** protege servidores web como IIS, Apache, NGINX y JBoss.
+- El **certificado** permite HTTPS; un ***wildcard*** cubre todos los subdominios, pero si cae un sitio, caen todos.
+- Mínimo B2B según la ANCI: **TLS 1.3**, **OAuth 2.0**, **MFA**, ***tokens*** y **cabeceras de seguridad**.
+- **DBFW** protege la base de datos; **NGFW** segmenta Desarrollo, QA y Producción.
+- Un firewall de capa 3 separa **LAN**, **DMZ** y **WAN**; sus acciones son **accept**, **deny**, **reject** y **drop**; la regla por defecto niega todo.
+- Un firewall de capa 3 **no protege una web**: hace falta llegar a la **capa 7**.
+:::
