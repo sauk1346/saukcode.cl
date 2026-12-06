@@ -40,10 +40,16 @@ const courseData = {
       evaluationNumber: 2,
       date: '',
       weighting: '35%',
-      description: {
-        text: '',
-        href: '',
-      }
+      description: [
+        {
+          text: 'Informe 02',
+          href: 'docs/informe02.pdf',
+        },
+        {
+          text: 'Presentación',
+          href: 'docs/presentacion02.pdf',
+        }
+      ]
     },
     {
       evaluationNumber: 3,
