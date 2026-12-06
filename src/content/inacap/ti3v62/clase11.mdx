@@ -71,12 +71,16 @@ Para las conexiones **B2B** (*business to business*, entre empresas), el **míni
 El **DBFW** (*Database Firewall*, firewall de base de datos) sirve:
 
 - Para **segmentar los datos**.
-- Para **proteger** la base de datos **de consultas**, por ejemplo:
+- Para **proteger** la base de datos **de consultas** maliciosas, como una **inyección SQL**. El DBFW reemplaza los valores de la sentencia por `?` (la normaliza) y la compara con la lista de sentencias permitidas:
 
 ```sql
-USE base_datos;
-SELECT * FROM tabla WHERE rut = '1-9';
+-- Sentencia recibida
+SELECT * FROM clientes WHERE rut = '1-9' OR '1'='1';
+-- Forma normalizada
+SELECT * FROM clientes WHERE rut = ? OR ? = ?;
 ```
+
+La condición `'1'='1'` siempre es verdadera, así que la consulta devolvería todos los clientes. Como esa forma no está en la lista permitida, el DBFW la **bloquea y alerta**.
 
 ### NGFW y segmentación
 
@@ -144,7 +148,7 @@ La **regla por defecto** (regla 0) niega todo; las demás reglas abren solo el t
 - El **WAF** protege servidores web como IIS, Apache, NGINX y JBoss.
 - El **certificado** permite HTTPS; un ***wildcard*** cubre todos los subdominios, pero si cae un sitio, caen todos.
 - Mínimo B2B según la ANCI: **TLS 1.3**, **OAuth 2.0**, **MFA**, ***tokens*** y **cabeceras de seguridad**.
-- **DBFW** protege la base de datos; **NGFW** segmenta Desarrollo, QA y Producción.
+- **DBFW** bloquea consultas maliciosas, como la inyección SQL; **NGFW** segmenta Desarrollo, QA y Producción.
 - Un firewall de capa 3 separa **LAN**, **DMZ** y **WAN**; sus acciones son **accept**, **deny**, **reject** y **drop**; la regla por defecto niega todo.
 - Un firewall de capa 3 **no protege una web**: hace falta llegar a la **capa 7**.
 :::

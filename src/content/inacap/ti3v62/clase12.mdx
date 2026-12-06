@@ -7,6 +7,13 @@ Temas: el ataque XSS, qué es una cabecera, las cabeceras principales (HSTS, CSP
 ## 1. Ataques y cabeceras
 
 - **XSS** (*Cross-Site Scripting*): **inyección de código** en una página. El código inyectado se ejecuta en el navegador del cliente y puede enviar información, como las *cookies*, al atacante.
+- La cabecera **CSP** frena el XSS: el navegador se niega a ejecutar el script inyectado y **reporta la violación** a un *endpoint* de reporte del sitio. El fallo en el código sigue existiendo, pero ya no es explotable.
+
+```
+Cliente (navegador) ◄──── página + cabeceras ──── Servidor
+        │
+        └── script inyectado bloqueado ──► endpoint de reporte
+```
 - **Content-Type:** otra cabecera; indica el **tipo de contenido** que se envía: PDF, Word, etc.
 
 ## 2. Qué es una cabecera
@@ -17,7 +24,7 @@ Temas: el ataque XSS, qué es una cabecera, las cabeceras principales (HSTS, CSP
 Strict-Transport-Security: max-age=31536000
 ```
 
-- Es **texto que envía el servidor** junto con la respuesta.
+- Es **texto que se agrega a la respuesta**: lo agrega el **servidor** o el **WAF**. Quien la hace cumplir es el **navegador**.
 - Sirve para **mitigar ataques del lado del cliente**.
 - Las cabeceras también transportan la **sesión**, mediante las ***cookies***.
 
@@ -111,7 +118,7 @@ location /admin {
 
 :::callout[Para recordar]{type="tip"}
 - El **XSS** inyecta código que se ejecuta en el navegador del cliente.
-- Una **cabecera** es un par **clave-valor** que envía el servidor para mitigar ataques del lado del cliente.
+- Una **cabecera** es un par **clave-valor** que agrega el servidor o el WAF para mitigar ataques del lado del cliente.
 - **HSTS** obliga a usar HTTPS (`max-age`); **CSP** limita los orígenes de los recursos; **Permissions-Policy** limita las funciones del navegador.
 - Existen **mínimo 6 cabeceras** de seguridad.
 - La ley de protección de datos obliga a **no vender las *cookies***.
