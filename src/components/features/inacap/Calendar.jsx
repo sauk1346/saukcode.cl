@@ -10,10 +10,32 @@ const categoryByCode = Object.fromEntries(subjects.map((s) => [s.code, s.categor
 
 const Calendar = ({ eventos = [] }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
+  // «Hoy» se fija tras montar: en el render del build estático new Date() es la
+  // fecha del deploy, y la hidratación de React no corrige las clases del HTML
+  const [today, setToday] = useState(null);
   const [selectedDay, setSelectedDay] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [selectedDayEvents, setSelectedDayEvents] = useState([]);
+
+  // Fecha del visitante: al montar se salta al mes en curso, y al volver a la
+  // pestaña (o pasada la medianoche) se refresca el día marcado
+  useEffect(() => {
+    const now = new Date();
+    setToday(now);
+    setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
+
+    const refresh = () => setToday((prev) => {
+      const ahora = new Date();
+      return prev && prev.toDateString() === ahora.toDateString() ? prev : ahora;
+    });
+    const timer = setInterval(refresh, 60 * 1000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   // Efecto para detectar dispositivos móviles
   useEffect(() => {
@@ -128,7 +150,7 @@ const Calendar = ({ eventos = [] }) => {
   };
 
   const isToday = (date) => {
-    const today = new Date();
+    if (!today) return false;
     return date.getDate() === today.getDate() &&
            date.getMonth() === today.getMonth() &&
            date.getFullYear() === today.getFullYear();
