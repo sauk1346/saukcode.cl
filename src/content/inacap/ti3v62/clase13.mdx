@@ -1,8 +1,8 @@
 # Sistema de gestión de seguridad: por qué la nube cambia el problema
 
-Cuando los servicios pasan a la **nube**, cambia la forma de pagar la infraestructura, desaparece el perímetro de la red propia y aparecen obligaciones legales. Por eso la seguridad se organiza por **capas** y tiene que poder **demostrarse**.
+Cuando los servicios pasan a la **nube**, cambia la forma de pagar la infraestructura, desaparece el perímetro de la red propia y aparecen obligaciones legales. Por eso la seguridad se organiza por **capas**.
 
-Temas: el apetito de riesgo y el financiamiento (CAPEX y OPEX), el control de acceso con IAM y *zero trust*, los datos en la nube (*buckets* S3), el marco legal (LPDP, ANCI y OIV), la defensa en profundidad con SSO, WAF y cabeceras, y cómo demostrar la protección (NIST y KQL).
+Temas: el apetito de riesgo y el financiamiento (CAPEX y OPEX), el control de acceso con IAM y *zero trust*, los datos en la nube (*buckets* S3), el marco legal (LPDP, ANCI y OIV), la defensa en profundidad con SSO, WAF y cabeceras, y el NIST y KQL.
 
 ## 1. Por qué la nube cambia el problema
 
@@ -59,13 +59,7 @@ El **SSO** (*Single Sign-On*, inicio de sesión único) es un control de identid
 - El **WAF** **es necesario**: un firewall de capa 3 no protege una aplicación web, porque no inspecciona la capa 7.
 - Las **cabeceras de seguridad** son **higiene informática**: un mínimo básico y barato que siempre debe estar configurado.
 
-## 4. Demostrar la protección
-
-### La pregunta de la tesis
-
-En las defensas de tesis, a los estudiantes se les pregunta **«¿cómo protege su proyecto?»**. Responderla exige nombrar los controles concretos de cada capa: quién accede y cómo se verifica, qué filtra el tráfico, qué protege la aplicación y dónde quedan los datos.
-
-### NIST y KQL
+## 4. NIST y KQL
 
 - El **NIST** entrega **procedimientos** para gestionar la seguridad de forma ordenada.
 - Para revisar los registros (*logs*) y detectar incidentes se hacen consultas en **KQL** (*Kusto Query Language*, el lenguaje de consultas de Microsoft para registros).
@@ -75,5 +69,5 @@ En las defensas de tesis, a los estudiantes se les pregunta **«¿cómo protege 
 - Sin perímetro, el control pasa a la identidad: **IAM** y ***zero trust***.
 - La **LPDP** y la **ANCI** (multas de hasta **40.000 UTM**) hacen obligatoria la protección.
 - La **defensa en profundidad** protege por **capas**, como una cebolla: identidad (SSO), red (firewall), aplicación (WAF y cabeceras) y datos.
-- Un proyecto debe poder responder **«¿cómo lo protege?»**, con procedimientos (**NIST**) y evidencia de los registros (**KQL**).
+- El **NIST** entrega procedimientos; **KQL** consulta los registros para detectar incidentes.
 :::
