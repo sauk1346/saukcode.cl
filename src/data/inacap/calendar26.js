@@ -903,13 +903,13 @@ export const calendar26 = [
   },
   {
     id: 152,
-    fecha: "2026-11-30",
+    fecha: "2026-12-1",
     titulo: "[TI3V62] Evaluación 02",
     description: "Gestión de Seguridad de la Información"
   },
   {
     id: 153,
-    fecha: "2026-12-7",
+    fecha: "2026-12-14",
     titulo: "[TI3V62] Evaluación 03",
     description: "Gestión de Seguridad de la Información"
   },
