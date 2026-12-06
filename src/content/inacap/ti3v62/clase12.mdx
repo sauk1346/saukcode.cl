@@ -77,6 +77,38 @@ Además de entregar páginas, se usa como **proxy inverso** y es uno de los punt
 
 **ACL** (*Access Control List*): **lista de control de acceso**. Define qué usuarios o equipos pueden acceder a un recurso y con qué permisos.
 
+Cada entrada de la lista indica tres cosas:
+
+- **Quién:** un usuario, un grupo o una dirección IP.
+- **Qué recurso:** un archivo, una carpeta, una ruta del sitio o un segmento de red.
+- **Qué permiso:** permitir o denegar, o bien leer, escribir o ejecutar.
+
+### Tipos de ACL
+
+:::table{#tabla03 caption="Tipos de ACL" layout="mixed" widths="200px,auto,auto"}
+| Tipo | Dónde se aplica | Ejemplo |
+| --- | --- | --- |
+| **ACL de red** | Routers y firewalls | Permitir el tráfico de una IP hacia el puerto 80 y denegar el resto |
+| **ACL de archivos** | Sistema operativo | Un grupo puede leer una carpeta, pero no modificarla |
+| **ACL en la nube** | Servicios cloud (por ejemplo, AWS) | Quién puede leer o escribir en un *bucket* S3; qué tráfico entra a una red virtual |
+| **ACL en el servidor web** | NGINX, Apache, IIS | Solo la red interna puede entrar a la ruta `/admin` |
+:::
+
+### Cómo se evalúa
+
+- Las entradas se revisan **en orden, de arriba hacia abajo**.
+- Se aplica la **primera entrada que coincide**; las siguientes ya no se revisan.
+- Si ninguna coincide, se aplica la **denegación por defecto**, igual que la regla *default* de un firewall (ver [clase 11](/inacap/ti3v62/clase11)).
+
+Ejemplo de ACL en NGINX: solo la red interna `192.168.1.0/24` accede a `/admin`; todos los demás quedan bloqueados.
+
+```nginx
+location /admin {
+    allow 192.168.1.0/24;
+    deny  all;
+}
+```
+
 :::callout[Para recordar]{type="tip"}
 - El **XSS** inyecta código que se ejecuta en el navegador del cliente.
 - Una **cabecera** es un par **clave-valor** que envía el servidor para mitigar ataques del lado del cliente.
@@ -85,4 +117,5 @@ Además de entregar páginas, se usa como **proxy inverso** y es uno de los punt
 - La ley de protección de datos obliga a **no vender las *cookies***.
 - **securityheaders.com** identifica cabeceras; el **OWASP Top 10** es el *framework* de referencia.
 - **NGINX** es estable, libre y funciona como **proxy inverso**.
+- Una **ACL** dice quién accede a qué recurso y con qué permiso; se evalúa en orden y, si nada coincide, deniega.
 :::
