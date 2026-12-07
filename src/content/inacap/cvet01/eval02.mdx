@@ -48,7 +48,19 @@ Es importante tener en cuenta lo siguiente:
 **d) ¿Cuántos encuestados NO son considerados fuerza de trabajo y se encuentran en el rango etario [25-54]?** (5 puntos)
 
 ::::solution
-Se arma la tabla de doble entrada con los datos de la hoja `Empleabilidad FORMA 3` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **Fuerza Laboral** en **Filas**, **Rango Etareo** en **Columnas** y cualquier campo (por ejemplo, ID) en **Valores** como **Recuento**.
+Se arma la tabla de doble entrada con los datos de la hoja `Empleabilidad FORMA 3` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **Fuerza Laboral** en **Filas**, **Rango Etareo** en **Columnas** y **Fuerza Laboral** también en **Valores**. Como es un texto, Excel lo cuenta: **Cuenta de Fuerza Laboral**. Con un campo numérico, como ID, habría que cambiar **Suma** por **Recuento**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p1-campos.jpg"
+	alt="Panel Campos de tabla dinámica: Fuerza Laboral en Filas, Rango Etareo en Columnas y Cuenta de Fuerza Laboral en Valores"
+	caption="Configuración de la tabla dinámica (FORMA 3)"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p1-tabla.jpg"
+	alt="Tabla dinámica: NO 55, 53, 45, 65 y 58, total 276; SI 154, 149, 144, 146 y 131, total 724; total general 1000"
+	caption="Fuerza de trabajo según rango etario en Excel"
+/>
 
 :::table{#tabla02 caption="Fuerza de trabajo según rango etario (FORMA 3)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
 | Fuerza de trabajo | 15-24 | 25-34 | 35-44 | 45-54 | 55-64 | Total |
@@ -133,7 +145,19 @@ Es importante tener en cuenta lo siguiente:
 **d) ¿Qué porcentaje del sexo Masculino no tienen trabajo (No corresponde o sin trabajo)? Trabaje con 1 decimal.** (3 puntos)
 
 ::::solution
-Con los datos de la hoja `Empleabilidad FORMA 16`, la tabla dinámica lleva **Género** en **Filas**, **Estado Laboral** en **Columnas** y cualquier campo en **Valores** como **Recuento** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)).
+Con los datos de la hoja `Empleabilidad FORMA 16`, la tabla dinámica lleva **Género** en **Filas**, **Estado Laboral** en **Columnas** y **Género** también en **Valores**, que Excel cuenta como **Cuenta de Género** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)).
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p2-campos.jpg"
+	alt="Panel Campos de tabla dinámica: Género en Filas, Estado Laboral en Columnas y Cuenta de Género en Valores"
+	caption="Configuración de la tabla dinámica (FORMA 16)"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p2-tabla.jpg"
+	alt="Tabla dinámica: Femenino 147, 64, 146 y 56, total 413; Masculino 101, 81, 311 y 94, total 587; totales 248, 145, 457, 150 y 1000"
+	caption="Estado laboral según sexo en Excel"
+/>
 
 :::table{#tabla04 caption="Estado laboral según sexo (FORMA 16)" layout="mixed" widths="110px,auto,auto,auto,auto,auto"}
 | Sexo | No corresponde | Sin trabajo | Trabajo formal | Trabajo informal | Total |
@@ -168,13 +192,36 @@ El coeficiente de variación para el sexo Masculino es ___ %
 ::::solution
 En una tabla dinámica nueva con los datos de la hoja `Empleabilidad FORMA 16` ([Promedio y desviación estándar por grupo](/inacap/cvet01/laboratorio#m7-2)):
 
-1. Arrastrar **Género** a **Filas** e **Ingreso** dos veces a **Valores**.
-2. En el primer campo, **Configuración del campo → Resumir por → Promedio**; en el segundo, **Desvest** (la desviación estándar muestral).
-3. En `D4`, a la derecha de la tabla, calcular el coeficiente de variación y copiarlo a `D5`; dar formato de porcentaje con un decimal ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
+1. Arrastrar **Género** a **Filas** e **Ingreso** dos veces a **Valores**. Como Ingreso tiene texto, los dos aparecen como **Cuenta de Ingreso**.
+2. En el primero, su flecha → **Configuración de campo de valor → Resumir valor por → Promedio**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p2-promedio.jpg"
+	alt="Cuadro Configuración de campo de valor de Cuenta de Ingreso con Promedio elegido en Resumir valor por"
+	caption="Primer campo: Promedio"
+/>
+
+3. En el segundo, igual, pero con **StdDev**, la desviación estándar muestral (en la tabla aparece como **Desvest**; en Excel de escritorio se llama así en la lista).
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p2-stddev.jpg"
+	alt="Cuadro Configuración de campo de valor de Cuenta de Ingreso2 con StdDev elegido en Resumir valor por"
+	caption="Segundo campo: StdDev"
+/>
+
+4. Dar formato de **Número** con 1 decimal a `B3:C5`. En `D2` escribir `CV` y en `D3`, a la derecha de la tabla, calcular el coeficiente de variación; copiarlo a `D4` y darle formato de **Porcentaje** con un decimal ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
 
 ```
-=C4/B4
+=C3/B3
 ```
+
+En Excel para la web la tabla dinámica parte en `A2`, así que Femenino queda en la fila 3. En Excel de escritorio parte en `A3` y la fórmula va en `D4`: `=C4/B4`.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p2-cv.jpg"
+	alt="Tabla dinámica con D3 seleccionada y la fórmula =C3/B3: Femenino 539588,6, 122864,1 y 22,8 %; Masculino 643353,2, 113524,4 y 17,6 %"
+	caption="Media, desviación estándar y CV por sexo en Excel"
+/>
 
 :::table{#tabla06 caption="Ingresos según sexo (FORMA 16)" layout="mixed" widths="120px,auto,auto,auto"}
 | Sexo (`A`) | Media (`B`) | Desviación estándar muestral (`C`) | Coeficiente de variación (`D`) |
@@ -231,7 +278,19 @@ En base a esta información, usando la **FORMA 9** de la base de datos, realice 
 :::
 
 ::::solution
-Con los datos de la hoja `Ornitología FORMA 9`, la tabla dinámica lleva **ESPECIE** en **Filas**, **SECTOR** en **Columnas** y cualquier campo en **Valores** como **Recuento** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)).
+Con los datos de la hoja `Ornitología FORMA 9`, la tabla dinámica lleva **ESPECIE** en **Filas**, **SECTOR** en **Columnas** y **ESPECIE** también en **Valores**, que Excel cuenta como **Cuenta de ESPECIE** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)). Las celdas vacías son 0.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p3-campos.jpg"
+	alt="Panel Campos de tabla dinámica: ESPECIE en Filas, SECTOR en Columnas y Cuenta de ESPECIE en Valores"
+	caption="Configuración de la tabla dinámica (FORMA 9)"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p3-tabla.jpg"
+	alt="Tabla dinámica: Cometocino 8, vacío, 7 y 10, total 25; Fío fío 31, vacío, 10 y 22, total 63; Rayadito 25, 8, 12 y 7, total 52; totales 64, 8, 29, 39 y 140"
+	caption="Especie según sector en Excel"
+/>
 
 :::table{#tabla08 caption="Especie según sector (FORMA 9)" layout="mixed" widths="120px,auto,auto,auto,auto,auto"}
 | Especie | Isla Navarino | Islas Diego Ramirez | Reserva Nacional Magallanes | Torres del paine | Total |
@@ -292,13 +351,29 @@ El coeficiente de variación para el rayadito de las Islas Diego Ramírez es ___
 ::::solution
 En una tabla dinámica nueva con los datos de la hoja `Ornitología FORMA 9` ([Promedio y desviación estándar por grupo](/inacap/cvet01/laboratorio#m7-2)):
 
-1. Arrastrar **ESPECIE** a **Filtros** y elegir **RAYADITO** en el filtro, para trabajar solo con esa especie.
-2. Arrastrar **SECTOR** a **Filas** y **PESO [gr]** dos veces a **Valores**: el primero resumido por **Promedio** y el segundo por **Desvest**.
-3. En `D4` calcular el coeficiente de variación, copiarlo hasta `D7` y darle formato de porcentaje con dos decimales ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
+1. Arrastrar **ESPECIE** a **Filtros**, **SECTOR** a **Filas** y **PESO [gr]** dos veces a **Valores**.
+2. En el filtro de `B1`, desmarcar **Seleccionar todo**, marcar **RAYADITO** y pulsar **Aplicar**, para trabajar solo con esa especie.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p3-filtro.jpg"
+	alt="Filtro de ESPECIE abierto en B1 con solo RAYADITO marcado"
+	caption="Filtro en RAYADITO"
+/>
+
+3. Con **Configuración de campo de valor**, resumir el primer PESO por **Promedio** y el segundo por **StdDev** (aparece como **Desvest**). Darles formato de **Número** con 2 decimales.
+4. En `D3` escribir `CV` y en `D4` calcular el coeficiente de variación; copiarlo hasta `D7` y darle formato de **Porcentaje** con dos decimales ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
 
 ```
 =C4/B4
 ```
+
+Con un filtro, la tabla parte en `A3` también en Excel para la web, porque el filtro ocupa la fila 1.
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-p3-cv.jpg"
+	alt="Tabla dinámica filtrada en RAYADITO con D4 seleccionada y la fórmula =C4/B4: Isla Navarino 11,61, 0,94 y 8,12 %; Islas Diego Ramirez 13,48, 1,05 y 7,81 %; Reserva Nacional Magallanes 11,55, 0,89 y 7,74 %; Torres del Paine 11,51, 0,85 y 7,38 %"
+	caption="Peso del rayadito por sector en Excel"
+/>
 
 :::table{#tabla10 caption="Peso del rayadito según sector (FORMA 9)" layout="mixed" widths="200px,auto,auto,auto"}
 | Sector (`A`) | Media (`B`) | Desviación estándar muestral (`C`) | Coeficiente de variación (`D`) |
