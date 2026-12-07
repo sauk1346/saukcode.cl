@@ -61,7 +61,7 @@ Debe ingresar a la **FORMA 9**, para realizar las actividades correspondientes y
 ::::solution
 Se calcula el porcentaje de alumnos en cada estado del curso. En la hoja `FORMA 9`:
 
-1. En `J2:J4` escribir `Terminado`, `Incompleto` y `Ninguno`.
+1. En `J1:L1` escribir los encabezados `Estado`, `Alumnos` y `Porcentaje`, y en `J2:J4`, `Terminado`, `Incompleto` y `Ninguno`.
 2. En `K2` contar los alumnos de cada estado y copiar hasta `K4`:
 
 ```
@@ -73,6 +73,14 @@ Se calcula el porcentaje de alumnos en cada estado del curso. En la hoja `FORMA 
 ```
 =K2/SUMA($K$2:$K$4)*100
 ```
+
+Luego se dejan con 2 decimales con **Disminuir decimales**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-curso-excel.jpg"
+	alt="Hoja FORMA 9 con K2 seleccionada y la fórmula =CONTAR.SI($E$2:$E$281;J2); en J1:L4 la tabla Estado, Alumnos y Porcentaje: Terminado 54 y 19,29, Incompleto 134 y 47,86, Ninguno 92 y 32,86"
+	caption="Conteo y porcentaje por estado del curso en Excel"
+/>
 
 :::table{#tabla01 caption="Estado del curso de preparación (FORMA 9)" layout="mixed" widths="140px,auto,auto"}
 | Estado | Alumnos (`K`) | Porcentaje (`L`) |
@@ -111,12 +119,18 @@ Los gráficos 1 y 3 tienen los porcentajes correctos (19,29 %, 47,86 % y 32,86 %
 ::::solution
 Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja `FORMA 9`:
 
-1. En `J7:J11` escribir los números 0 a 4 (el cuartil).
+1. En `J6` y `K6` escribir los encabezados `Cuartil` y `Valor`, y en `J7:J11`, los números 0 a 4 (el cuartil).
 2. En `K7` escribir la fórmula y copiarla hasta `K11`:
 
 ```
 =CUARTIL.INC($F$2:$F$281;J7)
 ```
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-cuartiles-excel.jpg"
+	alt="Hoja FORMA 9 con K7 seleccionada y la fórmula =CUARTIL.INC($F$2:$F$281;J7); arriba la tabla del estado del curso y en J6:K11 la tabla Cuartil y Valor: 0 16, 1 34, 2 41, 3 44,25 y 4 65"
+	caption="Cuartiles del puntaje de Matemática en Excel"
+/>
 
 :::table{#tabla02 caption="Cuartiles del puntaje de Matemática (FORMA 9)" layout="mixed" widths="80px,auto,auto"}
 | Cuartil (`J`) | Valor (`K`) | Significado |
@@ -156,12 +170,18 @@ Los histogramas usan seis intervalos de 15 puntos con la notación `[0-15[`, `[1
 
 En la hoja `FORMA 9`:
 
-1. En `J14:J19` escribir los límites inferiores 0, 15, 30, 45, 60 y 75; en `K14:K19`, los superiores 15, 30, 45, 60, 75 y 90.
+1. En `J13:L13` escribir los encabezados `Desde`, `Hasta` y `Alumnos`. En `J14:J19` van los límites inferiores 0, 15, 30, 45, 60 y 75, y en `K14:K19`, los superiores 15, 30, 45, 60, 75 y 90. Como cada intervalo empieza donde termina el anterior, en `J15` se puede escribir `=K14` y copiarla hasta `J19`.
 2. En `L14` escribir la fórmula y copiarla hasta `L19`:
 
 ```
 =CONTAR.SI.CONJUNTO($G$2:$G$281;">="&J14;$G$2:$G$281;"<"&K14)
 ```
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-lenguaje-excel.jpg"
+	alt="Hoja FORMA 9 con L14 seleccionada y la fórmula CONTAR.SI.CONJUNTO, que cuenta los puntajes de G mayores o iguales que J14 y menores que K14; en J13:L19 los intervalos Desde y Hasta con 0, 1, 61, 181, 36 y 1 alumnos"
+	caption="Alumnos por intervalo del puntaje de Lenguaje en Excel"
+/>
 
 :::table{#tabla03 caption="Frecuencias del puntaje de Lenguaje (FORMA 9)" layout="mixed" widths="140px,auto"}
 | Intervalo | Alumnos (`L`) |
@@ -209,7 +229,7 @@ h) ¿Cuál es la desviación estándar poblacional de la evaluación de Lenguaje
 i) ¿Cuál es el coeficiente de variación de la evaluación de Lenguaje del sexo masculino? Trabajar con 2 decimales. (4 puntos)
 
 ::::solution
-En la hoja `FORMA 10` se escriben estas fórmulas, con el nombre de cada medida en la columna `J` y la fórmula al lado, en la `K`. Para un solo grupo se usa `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)); el coeficiente de variación divide la desviación estándar por la media y se expresa en porcentaje ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)).
+En la hoja `FORMA 10` se escriben estas fórmulas, con el nombre de cada medida en la columna `J` y la fórmula al lado, en la `K`. Los títulos de cada grupo van en `J1` (`Matemática`), `J5` (`Inglés femenino`) y `J9` (`Lenguaje masculino`). Las medias y desviaciones se dejan con 1 decimal y los coeficientes de variación con 2, con **Disminuir decimales** o en **Formato de celdas → Número**. Para un solo grupo se usa `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)); el coeficiente de variación divide la desviación estándar por la media y se expresa en porcentaje ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)).
 
 **Matemática**
 
@@ -231,6 +251,12 @@ c) En `K4`: **9,60 %**
 =K3/K2*100
 ```
 
+<SmartFigure
+	src="/inacap/cvet01/images/control01-matematica-medidas-excel.jpg"
+	alt="Hoja FORMA 10 con K2 seleccionada y la fórmula =PROMEDIO(F2:F281); en J1:K4 Matemática: Media 43,7, Desviación estándar 4,2 y CV (%) 9,60"
+	caption="Medidas de Matemática en Excel"
+/>
+
 **Inglés del sexo femenino**
 
 d) En `K6`: **40,8**
@@ -251,6 +277,12 @@ f) En `K8`: **18,16 %**
 =K7/K6*100
 ```
 
+<SmartFigure
+	src="/inacap/cvet01/images/control01-ingles-femenino-excel.jpg"
+	alt="Hoja FORMA 10 con K6 seleccionada y la fórmula =PROMEDIO(SI(B2:B281=Femenino;H2:H281)), con Femenino entre comillas; en J5:K8 Inglés femenino: Media 40,8, Desviación estándar 7,4 y CV (%) 18,16"
+	caption="Medidas de Inglés del sexo femenino en Excel"
+/>
+
 **Lenguaje del sexo masculino**
 
 g) En `K10`: **41,3**
@@ -270,6 +302,12 @@ i) En `K12`: **15,60 %**
 ```
 =K11/K10*100
 ```
+
+<SmartFigure
+	src="/inacap/cvet01/images/control01-lenguaje-masculino-excel.jpg"
+	alt="Hoja FORMA 10 con K10 seleccionada y la fórmula =PROMEDIO(SI(B2:B281=Masculino;G2:G281)), con Masculino entre comillas; en J9:K12 Lenguaje masculino: Media 41,3, Desviación estándar 6,4 y CV (%) 15,60"
+	caption="Medidas de Lenguaje del sexo masculino en Excel"
+/>
 
 - Se usa `DESVEST.P` porque el enunciado pide la desviación estándar **poblacional**.
 - El coeficiente de variación se calcula con los valores **sin redondear** de las celdas, y recién el resultado se deja con 2 decimales. Si se dividen los valores ya redondeados, por ejemplo $4{,}2 / 43{,}7$, se obtiene 9,61 en lugar de 9,60.
