@@ -1,0 +1,338 @@
+# Evaluación 2 - Análisis descriptivo de datos bivariados
+
+**Indicaciones:**
+
+- No use punto separador de miles en las cifras enteras. Ejemplo: 345000.
+- En las cifras decimales, utilice COMA decimal y redondee los valores con las cifras decimales solicitadas.
+- En caso que utilice punto como separador de decimal, la prueba le indicará que está incompleta, pero en la corrección sí reconocerá como correcto ese separador de decimal.
+- Solo ingrese datos numéricos, no ingrese letras ni símbolos.
+
+:::callout[Sobre el archivo]{type="info"}
+La evaluación usa dos archivos, «Empleabilidad Huepil.xlsx» y «Ornitología.xlsx». El archivo de esta página, [empleabilidad y ornitología](/inacap/cvet01/docs/eval02-empleabilidad-y-ornitologia.xlsx), trae solo las formas que se piden, cada una en su propia hoja y sin protección:
+
+- `Empleabilidad FORMA 3` y `Empleabilidad FORMA 16`: 1000 encuestados en `A1:G1001`, con `B` Género, `C` Rango Etareo, `D` Fuerza Laboral, `E` Estado Laboral y `F` Ingreso.
+- `Ornitología FORMA 9`: 140 aves en `A1:F141`, con `B` ESPECIE, `C` SEXO, `D` SECTOR, `E` PESO [gr] y `F` LARGO [cm].
+
+Todas las tablas de las soluciones se arman con una tabla dinámica en una hoja nueva: seleccionar el rango de la hoja e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
+:::
+
+## Pregunta 1 - Análisis de la fuerza del trabajo según rango etareo (40 puntos)
+
+El centro de estudios de la Universidad Técnica Mayor realizó un estudio de empleabilidad en Huepil, comuna capital de Tucapel en la Región del Bío Bío. Se ubica a 125 km al sureste de Concepción, 55 kms al noreste de Los Ángeles y 90 kms al sur de Chillán.
+
+Para este objetivo tomó una muestra de 1000 personas mayores de 15 años cuya información fue organizada en el archivo "Empleabilidad Huepil.xlsx".
+
+Las variables consideradas en el estudio son las siguientes:
+
+- Sexo: Correspondiente al sexo del encuestado.
+- Rango etario: Correspondiente al rango donde se ubica la edad del encuestado.
+- Fuerza de Trabajo: Indicador de si el encuestado es considerado como fuerza de trabajo o no.
+- Estado laboral: Indicador del estado laboral del encuestado que es considerado como fuerza de trabajo.
+- Ingreso: Ingresos de aquellos encuestados considerados trabajadores formales e informales.
+
+Es importante tener en cuenta lo siguiente:
+
+- Un encuestado mayor de 15 años es una persona considerada como "en edad de trabajar".
+- De las personas "en edad de trabajar", solo algunas son consideradas "Fuerza de Trabajo", en la columna Fuerza de trabajo se clasifican en "SI" y "NO" dependiendo si estas se consideran o no fuerza de trabajo.
+- De aquellas personas consideradas como "Fuerza de trabajo", pueden estar clasificadas como "ocupadas" (Con trabajo formal o informal) o "desocupadas" (Sin trabajo).
+- De aquellas personas que están "ocupadas", pueden ser clasificadas como "trabajadores formales" o "trabajadores informales".
+- Todos los trabajadores (ya sean formales o informales) tienen ingresos mensuales.
+
+**En base a esta información, usando la FORMA 3 en la base de datos, realice las siguientes actividades y responda.**
+
+**a) Complete la siguiente tabla de frecuencias bidimensional** (1 punto cada uno = 18 puntos)
+
+:::table{#tabla01 caption="Fuerza de trabajo según rango etario" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
+| Fuerza de trabajo | 15-24 | 25-34 | 35-44 | 45-54 | 55-64 | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| NO | | | | | | |
+| SI | | | | | | |
+| **Total** | | | | | | |
+:::
+
+**b) ¿Cuántos encuestados SI son considerados fuerza de trabajo?** (3 puntos)
+
+**c) ¿Cuántos encuestados tienen menos de 45 años?** (4 puntos)
+
+**d) ¿Cuántos encuestados NO son considerados fuerza de trabajo y se encuentran en el rango etario [25-54]?** (5 puntos)
+
+::::solution
+Se arma la tabla de doble entrada con los datos de la hoja `Empleabilidad FORMA 3` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **Fuerza Laboral** en **Filas**, **Rango Etareo** en **Columnas** y cualquier campo (por ejemplo, ID) en **Valores** como **Recuento**.
+
+:::table{#tabla02 caption="Fuerza de trabajo según rango etario (FORMA 3)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
+| Fuerza de trabajo | 15-24 | 25-34 | 35-44 | 45-54 | 55-64 | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| NO | 55 | 53 | 45 | 65 | 58 | 276 |
+| SI | 154 | 149 | 144 | 146 | 131 | 724 |
+| **Total** | **209** | **202** | **189** | **211** | **189** | **1000** |
+:::
+
+Las preguntas b, c y d se leen en la tabla:
+
+- **b)** Los que SI son fuerza de trabajo son el total de la fila SI: **724**.
+- **c)** Menos de 45 años son los rangos 15-24, 25-34 y 35-44, con todos los encuestados (fila Total): $209 + 202 + 189 =$ **600**. No basta con el primer rango (209).
+- **d)** En la fila NO, los rangos de 25 a 54 años son 25-34, 35-44 y 45-54: $53 + 45 + 65 =$ **163**.
+::::
+
+**e) ¿Cuál de los siguientes gráficos representa mejor la información de la tabla dimensional de la pregunta (a)?** (10 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-fuerza-graficos.jpg"
+	alt="Cuatro gráficos de columnas agrupadas de la fuerza de trabajo según rango etario, todos con las barras 55, 53, 45, 65 y 58 en el primer grupo y 154, 149, 144, 146 y 131 en el segundo. Gráficos 1 y 2 rotulan el primer grupo como NO; gráficos 3 y 4, como SI. Gráficos 1 y 3 tienen la leyenda de 15-24 a 55-64; gráficos 2 y 4, de 55-64 a 15-24"
+	caption="Gráficos 1 a 4: fuerza de trabajo según rango etario"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la tabla de la pregunta a?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+:::solution
+Los cuatro gráficos tienen las mismas barras; cambian los rótulos ([Gráfico de columnas agrupadas](/inacap/cvet01/laboratorio#m6-3)).
+
+- **Fuerza de trabajo:** las barras bajas (55, 53, 45, 65 y 58) son de los que **NO** son fuerza de trabajo. Los gráficos 3 y 4 las rotulan SI.
+- **Leyenda:** la barra de 55 es del rango **15-24** y la de 58, del **55-64**. El gráfico 1 tiene la leyenda de 15-24 a 55-64; el gráfico 2 la tiene invertida.
+
+**Respuesta: Gráfico 1.**
+:::
+
+## Pregunta 2 - Análisis del trabajo según sexo (50 puntos)
+
+El centro de estudios de la Universidad Técnica Mayor realizó un estudio de empleabilidad en Huepil, comuna capital de Tucapel en la Región del Bío Bío. Se ubica a 125 km al sureste de Concepción, 55 kms al noreste de Los Ángeles y 90 kms al sur de Chillán.
+
+Para este objetivo tomó una muestra de 1000 personas mayores de 15 años cuya información fue organizada en el archivo "Empleabilidad Huepil.xlsx".
+
+Las variables consideradas en el estudio son las siguientes:
+
+- Sexo: Correspondiente al sexo del encuestado.
+- Rango etario: Correspondiente al rango donde se ubica la edad del encuestado.
+- Fuerza de Trabajo: Indicador de si el encuestado es considerado como fuerza de trabajo o no.
+- Estado laboral: Indicador del estado laboral del encuestado que es considerado como fuerza de trabajo.
+- Ingreso: Ingresos de aquellos encuestados considerados trabajadores formales e informales.
+
+Es importante tener en cuenta lo siguiente:
+
+- Un encuestado mayor de 15 años es una persona considerada como "en edad de trabajar".
+- De las personas "en edad de trabajar", solo algunas son consideradas "Fuerza de Trabajo", en la columna Fuerza de trabajo se clasifican en "SI" y "NO" dependiendo si estas se consideran o no fuerza de trabajo.
+- De aquellas personas consideradas como "Fuerza de trabajo", pueden estar clasificadas como "ocupadas" (Con trabajo formal o informal) o "desocupadas" (Sin trabajo).
+- De aquellas personas que están "ocupadas", pueden ser clasificadas como "trabajadores formales" o "trabajadores informales".
+- Todos los trabajadores (ya sean formales o informales) tienen ingresos mensuales.
+
+**En base a esta información, y utilizando la FORMA 16 de la base de datos, realice las siguientes actividades y responda.**
+
+### Estado laboral según sexo
+
+**a) Complete la siguiente tabla de frecuencias bidimensional** (1 punto cada uno = 15 puntos)
+
+:::table{#tabla03 caption="Estado laboral según sexo" layout="mixed" widths="110px,auto,auto,auto,auto,auto"}
+| Sexo | No corresponde | Sin trabajo | Trabajo formal | Trabajo informal | Total |
+| --- | --- | --- | --- | --- | --- |
+| Femenino | | | | | |
+| Masculino | | | | | |
+| **Total** | | | | | |
+:::
+
+**b) ¿Qué porcentaje del total representa el sexo Femenino? Trabaje con 1 decimal.** (3 puntos)
+
+**c) ¿Cuántos encuestados tienen trabajo (Formal o Informal)?** (4 puntos)
+
+**d) ¿Qué porcentaje del sexo Masculino no tienen trabajo (No corresponde o sin trabajo)? Trabaje con 1 decimal.** (3 puntos)
+
+::::solution
+Con los datos de la hoja `Empleabilidad FORMA 16`, la tabla dinámica lleva **Género** en **Filas**, **Estado Laboral** en **Columnas** y cualquier campo en **Valores** como **Recuento** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)).
+
+:::table{#tabla04 caption="Estado laboral según sexo (FORMA 16)" layout="mixed" widths="110px,auto,auto,auto,auto,auto"}
+| Sexo | No corresponde | Sin trabajo | Trabajo formal | Trabajo informal | Total |
+| --- | --- | --- | --- | --- | --- |
+| Femenino | 147 | 64 | 146 | 56 | 413 |
+| Masculino | 101 | 81 | 311 | 94 | 587 |
+| **Total** | **248** | **145** | **457** | **150** | **1000** |
+:::
+
+- **b)** El sexo femenino es el total de su fila sobre el total general: $\dfrac{413}{1000} \cdot 100 =$ **41,3 %**. En la tabla dinámica se obtiene con **Mostrar datos como → % del total general**.
+- **c)** Tienen trabajo los de trabajo formal más los de trabajo informal: $457 + 150 =$ **607**.
+- **d)** El porcentaje es **del sexo masculino**, así que la base es el total de su fila (587), no el total general. Sin trabajo están los de «No corresponde» y «Sin trabajo»: $\dfrac{101 + 81}{587} \cdot 100 = \dfrac{182}{587} \cdot 100 =$ **31,0 %**. En la tabla dinámica se obtiene con **Mostrar datos como → % del total de filas**.
+::::
+
+### Ingresos según sexo
+
+**e) ¿Cuál es el valor de la media y la desviación estándar muestral de los ingresos dependiendo del sexo? Trabaje con 1 decimal.** (4 puntos cada uno = 16 puntos)
+
+:::table{#tabla05 caption="Ingresos según sexo" layout="mixed" widths="120px,auto,auto"}
+| Sexo | Media | Desviación estándar muestral |
+| --- | --- | --- |
+| Femenino | | |
+| Masculino | | |
+:::
+
+**f) ¿Cuál es el valor del coeficiente de variación según el sexo? Trabaje con 1 decimal.** (3 puntos cada uno)
+
+El coeficiente de variación para el sexo Femenino es ___ %
+
+El coeficiente de variación para el sexo Masculino es ___ %
+
+::::solution
+En una tabla dinámica nueva con los datos de la hoja `Empleabilidad FORMA 16` ([Promedio y desviación estándar por grupo](/inacap/cvet01/laboratorio#m7-2)):
+
+1. Arrastrar **Género** a **Filas** e **Ingreso** dos veces a **Valores**.
+2. En el primer campo, **Configuración del campo → Resumir por → Promedio**; en el segundo, **Desvest** (la desviación estándar muestral).
+3. En `D4`, a la derecha de la tabla, calcular el coeficiente de variación y copiarlo a `D5`; dar formato de porcentaje con un decimal ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
+
+```
+=C4/B4
+```
+
+:::table{#tabla06 caption="Ingresos según sexo (FORMA 16)" layout="mixed" widths="120px,auto,auto,auto"}
+| Sexo (`A`) | Media (`B`) | Desviación estándar muestral (`C`) | Coeficiente de variación (`D`) |
+| --- | --- | --- | --- |
+| Femenino | 539588,6 | 122864,1 | 22,8 % |
+| Masculino | 643353,2 | 113524,4 | 17,6 % |
+:::
+
+- La columna Ingreso tiene el texto «No corresponde» en quienes no trabajan. Al agregarla a **Valores**, Excel la resume como **Recuento** porque tiene texto; al cambiar a **Promedio** o **Desvest**, la tabla dinámica ignora ese texto y calcula solo con los 607 ingresos.
+- La corrección del aula también aceptó 113524 en la desviación del sexo masculino y 17,7 % en su coeficiente de variación.
+::::
+
+**g) Considerando el coeficiente de variación, ¿para qué sexo los ingresos son más heterogéneos?** (3 puntos)
+
+<Quiz questions={[
+	{
+		question: "¿Para qué sexo los ingresos son más heterogéneos?",
+		options: ["Femenino", "Masculino", "Son iguales"],
+		correctIndex: 0
+	}
+]} />
+
+:::solution
+Más heterogéneo es el grupo con **mayor** coeficiente de variación: el femenino tiene 22,8 % y el masculino, 17,6 %.
+
+**Respuesta: Femenino.**
+:::
+
+## Pregunta 3 - Mediciones de aves chilenas (55 puntos)
+
+En un centro de investigación, se realizó un estudio sobre algunas aves chilenas, en el extremo sur del país. En este estudio se censó a 3 especies de aves en particular: Cometocino patagónico (*Phrygilus patagonicus*), Fío fío (*Elaenia albiceps*) y Rayadito (*Aphrastura spinicauda*).
+
+Los datos de la investigación antes señalada se registraron en el archivo **"Ornitología.xlsx"**. En la hoja **"MEDICIÓN"**, de dicho documento, aparecerán las siguientes variables observadas:
+
+- Especie: *Qué tipo de especie fue la registrada.*
+- Sexo: *Correspondiente al sexo de la ave.*
+- Sector: *Lugar en dónde se realizó el registro de la ave.*
+- Peso: *El peso de la ave censada medida en gramos*
+- Largo: *El largo de la ave censada medida en centímetros*
+
+En base a esta información, usando la **FORMA 9** de la base de datos, realice las siguientes actividades y responda.
+
+### Censo según especie
+
+**a) Complete la siguiente tabla de frecuencias bidimensional** (1 punto cada uno = 20 puntos)
+
+:::table{#tabla07 caption="Especie según sector" layout="mixed" widths="120px,auto,auto,auto,auto,auto"}
+| Especie | Isla Navarino | Islas Diego Ramirez | Reserva Nacional Magallanes | Torres del paine | Total |
+| --- | --- | --- | --- | --- | --- |
+| COMETOCINO | | | | | |
+| FÍO FÍO | | | | | |
+| RAYADITO | | | | | |
+| **Total** | | | | | |
+:::
+
+::::solution
+Con los datos de la hoja `Ornitología FORMA 9`, la tabla dinámica lleva **ESPECIE** en **Filas**, **SECTOR** en **Columnas** y cualquier campo en **Valores** como **Recuento** ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)).
+
+:::table{#tabla08 caption="Especie según sector (FORMA 9)" layout="mixed" widths="120px,auto,auto,auto,auto,auto"}
+| Especie | Isla Navarino | Islas Diego Ramirez | Reserva Nacional Magallanes | Torres del paine | Total |
+| --- | --- | --- | --- | --- | --- |
+| COMETOCINO | 8 | 0 | 7 | 10 | 25 |
+| FÍO FÍO | 31 | 0 | 10 | 22 | 63 |
+| RAYADITO | 25 | 8 | 12 | 7 | 52 |
+| **Total** | **64** | **8** | **29** | **39** | **140** |
+:::
+
+En la FORMA 9 no hay cometocinos ni fío fío en las Islas Diego Ramírez. La tabla dinámica deja esas celdas **vacías**; en la tabla del enunciado se escribe 0.
+::::
+
+**b) ¿Cuál de los siguientes gráficos representa mejor la información de la tabla bidimensional de la pregunta (a)?** (10 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval02-especie-graficos.jpg"
+	alt="Cuatro gráficos de columnas agrupadas de especie según sector. Gráficos 1 y 3 con las especies Cometocino, Fío fío y Rayadito; gráficos 2 y 4 con Rayadito, Fío fío y Cometocino. En el gráfico 1, Rayadito tiene 25 en Isla Navarino, 8 en Islas Diego Ramírez, 12 en Reserva Nacional Magallanes y 7 en Torres del Paine. En el gráfico 3, Rayadito tiene 12 en Islas Diego Ramírez y 8 en Reserva Nacional Magallanes"
+	caption="Gráficos 1 a 4: especie según sector"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la tabla de la pregunta a?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+:::solution
+Hay que revisar las especies del eje y los colores de los sectores ([Gráfico de columnas agrupadas](/inacap/cvet01/laboratorio#m6-3)).
+
+- **Especies:** el primer grupo tiene 8, 7 y 10 aves, que son los **cometocinos**. Los gráficos 2 y 4 lo rotulan Rayadito.
+- **Sectores:** los rayaditos son 8 en las Islas Diego Ramírez (verde) y 12 en la Reserva Nacional Magallanes (celeste). El gráfico 1 los muestra así; el gráfico 3 intercambia esos dos colores.
+
+**Respuesta: Gráfico 1.**
+:::
+
+### Nueva especie de Rayadito
+
+Tras años de investigación, el Centro Internacional Cabo de Hornos para Estudios de Cambio Global y Conservación Biocultural (CHIC) descubrió una nueva especie de Rayadito, en las Islas Diego Ramírez, el cual se encuentra un poco más de 100 kilometros de distancia, al sur de Cabo de Hornos. Según indican los científicos, esta especie de rayadito es más robusto que el que rayadito normal, con un tarso más grande y cola más corta.
+
+**c) Al comparar al nuevo rayadito, ¿cuál es el valor de la media y la desviación estándar muestral de los pesos del rayadito que habita en Islas Diego Ramírez y la que habita en Isla Navarino? Trabaje con 2 decimales.** (4 puntos cada uno = 16 puntos)
+
+:::table{#tabla09 caption="Peso del rayadito según sector" layout="mixed" widths="160px,auto,auto"}
+| Sector | Media | Desviación estándar muestral |
+| --- | --- | --- |
+| Islas Navarino | | |
+| Islas Diego Ramirez | | |
+:::
+
+**d) Según los resultados anteriores, ¿cuál es el valor del coeficiente de variación de ambos sectores? Trabaje con 2 decimales.** (3 puntos cada uno)
+
+El coeficiente de variación para el rayadito de la Isla Navarino es ___ %
+
+El coeficiente de variación para el rayadito de las Islas Diego Ramírez es ___ %
+
+::::solution
+En una tabla dinámica nueva con los datos de la hoja `Ornitología FORMA 9` ([Promedio y desviación estándar por grupo](/inacap/cvet01/laboratorio#m7-2)):
+
+1. Arrastrar **ESPECIE** a **Filtros** y elegir **RAYADITO** en el filtro, para trabajar solo con esa especie.
+2. Arrastrar **SECTOR** a **Filas** y **PESO [gr]** dos veces a **Valores**: el primero resumido por **Promedio** y el segundo por **Desvest**.
+3. En `D4` calcular el coeficiente de variación, copiarlo hasta `D7` y darle formato de porcentaje con dos decimales ([Coeficiente de variación por grupo](/inacap/cvet01/laboratorio#m7-3)):
+
+```
+=C4/B4
+```
+
+:::table{#tabla10 caption="Peso del rayadito según sector (FORMA 9)" layout="mixed" widths="200px,auto,auto,auto"}
+| Sector (`A`) | Media (`B`) | Desviación estándar muestral (`C`) | Coeficiente de variación (`D`) |
+| --- | --- | --- | --- |
+| **Isla Navarino** | **11,61** | **0,94** | **8,12 %** |
+| **Islas Diego Ramirez** | **13,48** | **1,05** | **7,81 %** |
+| Reserva Nacional Magallanes | 11,55 | 0,89 | 7,74 % |
+| Torres del Paine | 11,51 | 0,85 | 7,38 % |
+:::
+
+La pregunta pide solo las dos filas destacadas. En las Islas Diego Ramírez hay 8 rayaditos y en la Isla Navarino, 25.
+::::
+
+**e) Considerando los coeficientes de variación anteriores, ¿para qué sector los pesos son más homogéneos?** (3 puntos)
+
+<Quiz questions={[
+	{
+		question: "¿Para qué sector los pesos del rayadito son más homogéneos?",
+		options: ["Isla Navarino", "Islas Diego Ramirez", "Son iguales"],
+		correctIndex: 1
+	}
+]} />
+
+:::solution
+Más homogéneo es el grupo con **menor** coeficiente de variación: las Islas Diego Ramírez tienen 7,81 % y la Isla Navarino, 8,12 %.
+
+**Respuesta: Islas Diego Ramirez.**
+:::

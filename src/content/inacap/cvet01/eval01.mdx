@@ -1,0 +1,317 @@
+# Evaluación 1 - Análisis descriptivo de datos univariados
+
+**Indicaciones:**
+
+- No use punto separador de miles en las cifras enteras. Ejemplo: 345000.
+- En las cifras decimales, utilice COMA decimal y redondee los valores con las cifras decimales solicitadas.
+- En caso que utilice punto como separador de decimal, la prueba le indicará que está incompleta, pero en la corrección sí reconocerá como correcto ese separador de decimal.
+- Solo ingrese datos numéricos, no ingrese letras ni símbolos.
+
+:::callout[Sobre el archivo]{type="info"}
+La evaluación usa dos archivos, «Puntajes pruebas.xlsx» y «Registro socioeconómico.xlsx», con 20 formas cada uno. El archivo de esta página, [puntajes y registro socioeconómico](/inacap/cvet01/docs/eval01-puntajes-y-registro-socioeconomico.xlsx), trae solo las dos formas que se piden, cada una en su propia hoja y sin protección:
+
+- `Puntajes FORMA 20`: 400 alumnos en `A1:D401`, con `B` GÉNERO, `C` ESTABLECIMIENTO y `D` PUNTAJE.
+- `Socioeconómico FORMA 3`: 400 alumnos en `A1:C401`, con `B` BECADO y `C` INGRESO PER CÁPITA.
+
+Los cálculos se escriben en la misma hoja, a la derecha de los datos.
+:::
+
+## Pregunta 1 - Puntajes Escuela Rodriguista y Liceo Carrascal (40 puntos)
+
+Los alumnos de dos establecimientos educacionales de una comuna han rendido una prueba de admisión a la Universidad Técnica Mayor. La prueba tiene un puntaje que varía desde los 0 hasta los 1000 puntos. Los establecimientos informados son los siguientes: Colegio Rodriguista y Liceo Carrascal.
+
+La Superintendencia de Educación publicó los resultados de los dos establecimientos (Colegio Rodriguista, Liceo Carrascal) en un archivo Excel, cuyo acceso está habilitado en el ambiente de aprendizaje. El archivo tiene por nombre **"Puntajes pruebas.xlsx"** y la información se encuentra en la hoja "RESULTADOS" o en "RESULTADOS.EDIT". Debe ingresar a la **FORMA 20**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) ¿Cuál es el puntaje promedio de cada establecimiento? Trabaje con 1 decimal.** (3 puntos cada uno)
+
+**b) ¿Cuál es el puntaje de corte que deja por debajo o en al 50% de los datos? Trabaje con 1 decimal.** (2 puntos cada uno)
+
+**c) Existe un sistema de admisión a la Universidad Técnica Mayor consistente en admitir al 25% de los puntajes más altos (desde el 75% hacia arriba), ¿cuál es el puntaje de corte de cada establecimiento educacional? Trabaje con 1 decimal.** (2 puntos cada uno)
+
+**d) ¿Cuál es el valor de la desviación estándar poblacional para los puntajes de cada establecimiento? Trabaje con 1 decimal.** (3 puntos cada uno)
+
+**e) ¿Cuál es el Coeficiente de variación para los puntajes de cada establecimiento? Trabaje con 1 decimal.** (3 puntos cada uno)
+
+::::solution
+Cada medida se calcula para un solo establecimiento, con `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)). En la hoja `Puntajes FORMA 20`:
+
+1. En `G1` escribir `COLEGIO RODRIGUISTA` y en `H1`, `LICEO CARRASCAL`, igual que en la columna `C`. Las fórmulas leen el nombre desde la fila 1.
+2. En `F2:F6` escribir los nombres de las medidas.
+3. Escribir las fórmulas de la columna `G` y copiarlas a la `H`.
+
+**a) Promedio**, en `G2`:
+
+```
+=PROMEDIO(SI($C$2:$C$401=G$1;$D$2:$D$401))
+```
+
+**b) Mediana**, el valor que deja el 50 % de los datos por debajo o en él, en `G3`:
+
+```
+=MEDIANA(SI($C$2:$C$401=G$1;$D$2:$D$401))
+```
+
+**c) Tercer cuartil**, el valor que deja el 75 % de los datos por debajo y el 25 % más alto por encima ([Cuartil](/inacap/cvet01/laboratorio#m5-3)), en `G4`:
+
+```
+=CUARTIL.INC(SI($C$2:$C$401=G$1;$D$2:$D$401);3)
+```
+
+**d) Desviación estándar poblacional** ([Desviación estándar](/inacap/cvet01/laboratorio#m4-3)), en `G5`:
+
+```
+=DESVEST.P(SI($C$2:$C$401=G$1;$D$2:$D$401))
+```
+
+**e) Coeficiente de variación** ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)), en `G6`:
+
+```
+=G5/G2*100
+```
+
+:::table{#tabla01 caption="Puntajes por establecimiento (FORMA 20)" layout="mixed" widths="auto,auto,auto"}
+| Medida | Colegio Rodriguista (`G`) | Liceo Carrascal (`H`) |
+| --- | --- | --- |
+| a) Promedio | 411,8 | 394,8 |
+| b) Mediana | 419,0 | 394,0 |
+| c) Tercer cuartil | 483,0 | 465,0 |
+| d) Desviación estándar poblacional | 104,2 | 111,5 |
+| e) Coeficiente de variación | 25,3 % | 28,2 % |
+:::
+
+- Hay 215 alumnos del Colegio Rodriguista y 185 del Liceo Carrascal.
+- La desviación del Colegio Rodriguista es 104,237, que con un decimal queda en 104,2. La corrección del aula también aceptó 104,3.
+::::
+
+**f) Comparando los coeficientes de variación de los puntajes en los dos establecimientos, ¿Cuál de los dos establecimientos presenta una mayor heterogeneidad en los datos?** (4 puntos)
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los dos establecimientos presenta una mayor heterogeneidad en los datos?",
+		options: ["Colegio Rodriguista", "Liceo Carrascal", "Son iguales"],
+		correctIndex: 1
+	}
+]} />
+
+:::solution
+Mayor heterogeneidad es mayor dispersión respecto de la media, es decir, el **mayor** coeficiente de variación. El Liceo Carrascal tiene 28,2 % y el Colegio Rodriguista, 25,3 %.
+
+**Respuesta: Liceo Carrascal.**
+:::
+
+**g) ¿Cuál de los siguientes gráficos representa mejor la información del Colegio Rodriguista?** (10 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-puntaje-graficos.jpg"
+	alt="Cuatro histogramas del puntaje con intervalos de 200 puntos. Gráfico 1: 4, 91, 114, 6 y 0. Gráfico 2: 5, 91, 83, 6 y 0. Gráfico 3: 4, 91, 116, 4 y 0. Gráfico 4: 5, 91, 85, 4 y 0"
+	caption="Gráficos 1 a 4: histograma del puntaje"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la información del Colegio Rodriguista?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+::::solution
+Los histogramas usan intervalos de 200 puntos con la notación `[0-200[`: cada intervalo incluye el límite inferior y excluye el superior. Se cuentan los alumnos de cada intervalo con una tabla dinámica ([Intervalos con Agrupar](/inacap/cvet01/laboratorio#m1-6)):
+
+1. En la hoja `Puntajes FORMA 20`, seleccionar `A1:D401` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
+2. Arrastrar **PUNTAJE** a **Filas**, **ESTABLECIMIENTO** a **Columnas** y **PUNTAJE** otra vez a **Valores**, como **Recuento**.
+3. Clic derecho sobre un puntaje → **Agrupar**, con **Comenzar en** 0, **Terminar en** 1000 y **Por** 200.
+
+Como los puntajes son enteros, los grupos 0-199, 200-399, … son los mismos intervalos `[0-200[`, `[200-400[`, … del gráfico.
+
+:::table{#tabla02 caption="Frecuencias del puntaje por establecimiento (FORMA 20)" layout="mixed" widths="140px,auto,auto"}
+| Intervalo | Colegio Rodriguista | Liceo Carrascal |
+| --- | --- | --- |
+| [0-200[ | 4 | 5 |
+| [200-400[ | 91 | 91 |
+| [400-600[ | 114 | 83 |
+| [600-800[ | 6 | 6 |
+| [800-1000] | 0 | 0 |
+| **Total** | **215** | **185** |
+:::
+
+Las frecuencias del Colegio Rodriguista (4, 91, 114, 6 y 0) son las del **gráfico 1**. El gráfico 2 muestra las del Liceo Carrascal, y los gráficos 3 y 4 no corresponden a ningún establecimiento.
+
+**Respuesta: Gráfico 1.**
+::::
+
+## Pregunta 2 - Registro Socioeconómico (40 puntos)
+
+Los alumnos de dos establecimientos educacionales de una comuna han rendido una prueba de admisión a la Universidad Técnica Mayor. Dicho establecimiento de educación superior publicó los resultados del registro socioeconómico, correspondiente a la entrega de becas en la de admisión de sus estudiantes. El archivo tiene por nombre **"Registro socioeconómico.xlsx"** y la información se encuentra en la hoja "Información" o en "Información.EDIT". En la cual se registran las siguientes variables:
+
+- BECADO: Si el alumno posee la beca (SÍ o NO).
+- INGRESO PER CÁPITA: El ingreso familiar per cápita, en unidades de pesos chilenos.
+
+Debe ingresar a la **FORMA 3**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) ¿Cuál es la clasificación de las siguientes variables según su naturaleza?** (1 punto cada una)
+
+<GridQuiz
+    columns={["Nominal", "Ordinal", "Discreta", "Continua"]}
+    rows={[
+        { label: "Cantidad de estudiantes", correct: 2 },
+        { label: "Grado académico del docente", correct: 1 },
+        { label: "Nombre de la beca educacional", correct: 0 },
+        { label: "N° de integrantes del grupo familiar", correct: 2 },
+        { label: "Remuneración familiar", correct: 3 },
+    ]}
+/>
+
+:::solution
+- **Cantidad de estudiantes:** cuantitativa **discreta**. Se cuenta: 0, 1, 2, …
+- **Grado académico del docente:** cualitativa **ordinal**. Los grados (licenciado, magíster, doctor) tienen un orden.
+- **Nombre de la beca educacional:** cualitativa **nominal**. Son nombres sin orden entre ellos.
+- **N° de integrantes del grupo familiar:** cuantitativa **discreta**. Se cuenta.
+- **Remuneración familiar:** cuantitativa **continua**. Es un monto de dinero, que se trata como una medición y no como un conteo.
+:::
+
+**b) ¿Cuántos estudiantes NO están becados en la admisión?** (2 puntos)
+
+Son ___ estudiantes que NO están becados en la admisión.
+
+**c) ¿Cuál de los siguientes gráficos representa mejor la información de la situación de los becados de los estudiantes de admisión?** (10 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-becados-graficos.jpg"
+	alt="Cuatro gráficos de torta de la proporción de becados. Gráficos 1 y 3 con 73,25 % y 26,75 %; gráficos 2 y 4 con 92,5 % y 7,5 %. Gráficos 1 y 2 rotulan el sector grande como NO; gráficos 3 y 4, como SÍ"
+	caption="Gráficos 1 a 4: proporción de becados"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la situación de los becados?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+::::solution
+Las preguntas b y c salen de la misma tabla dinámica ([Frecuencia absoluta con tabla dinámica](/inacap/cvet01/laboratorio#m1-1)):
+
+1. En la hoja `Socioeconómico FORMA 3`, seleccionar `A1:C401` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
+2. Arrastrar **BECADO** a **Filas** y a **Valores**, como **Recuento**.
+3. Arrastrar **BECADO** otra vez a **Valores** y elegir **Mostrar datos como → % del total general** ([Frecuencia porcentual](/inacap/cvet01/laboratorio#m1-2)).
+
+:::table{#tabla03 caption="Becados (FORMA 3)" layout="mixed" widths="120px,auto,auto"}
+| Becado | Estudiantes | Porcentaje |
+| --- | --- | --- |
+| NO | 293 | 73,25 % |
+| SÍ | 107 | 26,75 % |
+| **Total** | **400** | **100 %** |
+:::
+
+**b)** Son **293** estudiantes que NO están becados.
+
+**c)** Los gráficos 1 y 3 tienen los porcentajes correctos. El sector grande (73,25 %) son los **NO** becados: el **gráfico 1** lo rotula bien y el gráfico 3 tiene los rótulos intercambiados.
+
+**Respuesta: Gráfico 1.**
+::::
+
+**c) ¿Cuánto es la media del ingreso per-cápita de los estudiantes de la admisión? Trabaje con 1 decimal.** (4 puntos)
+
+La media del ingreso per-cápita es: $ ___
+
+**d) ¿Hasta cuánto obtiene el 40% de los ingresos per-cápitas inferiores observados de los estudiantes de la admisión? Trabaje con 1 decimal.** (4 puntos)
+
+El ingreso per-cápita del 40% inferior es hasta: $ ___
+
+::::solution
+En la hoja `Socioeconómico FORMA 3`, a la derecha de los datos:
+
+**c) Media**, en `F2`:
+
+```
+=PROMEDIO(C2:C401)
+```
+
+**d) Percentil 40**, el valor que deja el 40 % de los ingresos por debajo ([Percentil](/inacap/cvet01/laboratorio#m5-1)), en `F3`:
+
+```
+=PERCENTIL.INC(C2:C401;0,4)
+```
+
+:::table{#tabla04 caption="Ingreso per cápita (FORMA 3)" layout="mixed" widths="auto,auto"}
+| Medida | Valor |
+| --- | --- |
+| c) Media | $ 562632,8 |
+| d) Percentil 40 | $ 509999,6 |
+:::
+
+La media exacta es 562632,8075, que con un decimal queda en 562632,8. La corrección del aula también aceptó 562632,9.
+::::
+
+**e) ¿Cuál de los siguientes gráficos representa mejor la información de los ingresos per-cápitas de los estudiantes de admisión?** (10 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-ingreso-graficos.jpg"
+	alt="Cuatro boxplots del ingreso per cápita. Gráfico 1: 419271, 529173,75, 639143,5, 756066,25 y 867290. Gráfico 2: 256822, 364608,5, 482287, 584138,75 y 704783. Gráfico 3: 339191, 445603, 555933, 688108,75 y 787151. Gráfico 4: 421367, 540515,75, 647085,5, 762910,5 y 870642"
+	caption="Gráficos 1 a 4: boxplot del ingreso per cápita"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor los ingresos per cápita?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 2
+	}
+]} />
+
+::::solution
+Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja `Socioeconómico FORMA 3`:
+
+1. En `E6:E10` escribir los números 0 a 4 (el cuartil).
+2. En `F6` escribir la fórmula y copiarla hasta `F10`:
+
+```
+=CUARTIL.INC($C$2:$C$401;E6)
+```
+
+:::table{#tabla05 caption="Cuartiles del ingreso per cápita (FORMA 3)" layout="mixed" widths="80px,auto,auto"}
+| Cuartil (`E`) | Valor (`F`) | Significado |
+| --- | --- | --- |
+| 0 | 339191 | Mínimo |
+| 1 | 445603 | Primer cuartil |
+| 2 | 555933 | Mediana |
+| 3 | 688108,75 | Tercer cuartil |
+| 4 | 787151 | Máximo |
+:::
+
+Solo el **gráfico 3** muestra 339191, 445603, 555933, 688108,75 y 787151.
+
+**Respuesta: Gráfico 3.**
+::::
+
+### Situación de la asignación de becas
+
+La jefa encargada del departamento de asunto estudiantiles, desea analizar los estudiantes SÍ becados, por lo que pide el reporte de dicha información. Para lo cual se le envía la siguiente gráfica Boxplot:
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-becados-boxplot.jpg"
+	alt="Boxplot del ingreso per cápita de los estudiantes SÍ becados: mínimo 339191, primer cuartil 369068, mediana 396466, tercer cuartil 424376 y máximo 448655"
+	caption="Boxplot del ingreso per cápita, estudiantes SÍ becados"
+/>
+
+**f) Al observar la gráfica anterior boxplot de los estudiantes SÍ becados, ¿cuánto es el rango intercuartil de este conjunto de datos?** (3 puntos)
+
+El rango intercuartil es: $ ___
+
+**g) Al observar la gráfica anterior boxplot de los estudiantes SÍ becados, ¿hasta cuánto gana el 25% menor de los íngresos per cápita de este conjunto de datos?** (2 puntos)
+
+Gana hasta: $ ___
+
+:::solution
+Los valores se leen en el gráfico: de abajo hacia arriba, el mínimo (339191), el primer cuartil (369068, borde inferior de la caja), la mediana (396466), el tercer cuartil (424376, borde superior de la caja) y el máximo (448655).
+
+**f)** El rango intercuartil es la distancia entre el tercer y el primer cuartil ([Rango intercuartílico](/inacap/cvet01/laboratorio#m4-5)):
+
+$$
+RIC = Q_3 - Q_1 = 424376 - 369068 = 55308
+$$
+
+**g)** El 25 % de los ingresos más bajos llega hasta el **primer cuartil**: **$ 369068**. El tercer cuartil (424376) es el límite del 75 % inferior, no del 25 %.
+:::

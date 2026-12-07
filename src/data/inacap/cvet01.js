@@ -26,8 +26,8 @@ const courseData = {
       date: 'Jue 05, Nov 2026',
       weighting: '20%',
       description: {
-        text: '',
-        href: '',
+        text: 'Prueba N°1: Análisis descriptivo de datos univariados',
+        href: 'eval01',
       }
     },
     {
@@ -35,8 +35,8 @@ const courseData = {
       date: 'Jue 19, Nov 2026',
       weighting: '30%',
       description: {
-        text: '',
-        href: '',
+        text: 'Prueba N°2: Análisis descriptivo de datos bivariados',
+        href: 'eval02',
       }
     },
     {
