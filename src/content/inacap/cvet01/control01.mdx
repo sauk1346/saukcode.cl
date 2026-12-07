@@ -7,7 +7,7 @@
 - En caso que utilice punto como separador de decimal, la prueba le indicará que está incompleta, pero en la corrección sí reconocerá como correcto ese separador de decimal.
 - Solo ingrese datos numéricos, no ingrese letras ni símbolos.
 
-En un estudio realizado por un instituto de educación superior de arte y diseño, se aplicaron evaluaciones diagnósticas de Lenguaje, Matemáticas e Inglés a los nuevos alumnos ingresados antes del comienzo de clases. Previamente, se les invitó a participar en cursos en línea durante el verano para nivelar ciertos contenidos básicos. Los resultados de estas evaluaciones se encuentran en el archivo [StudentPerformance.xlsx](/inacap/cvet01/docs/control01-StudentPerformance.xlsx), el cual contiene las siguientes variables:
+En un estudio realizado por un instituto de educación superior de arte y diseño, se aplicaron evaluaciones diagnósticas de Lenguaje, Matemáticas e Inglés a los nuevos alumnos ingresados antes del comienzo de clases. Previamente, se les invitó a participar en cursos en línea durante el verano para nivelar ciertos contenidos básicos. Los resultados de estas evaluaciones se encuentran en el archivo [StudentPerformance.xlsx](/inacap/cvet01/docs/control01-student-performance.xlsx), el cual contiene las siguientes variables:
 
 - SEXO: Femenino o masculino.
 - Comuna: Comuna en donde viven.
@@ -17,8 +17,8 @@ En un estudio realizado por un instituto de educación superior de arte y diseñ
 - Puntaje Lenguaje: Puntaje obtenido en la evaluación de Lenguaje (escala de 0 a 90).
 - Puntaje Inglés: Puntaje obtenido en la evaluación de Inglés (escala de 0 a 90).
 
-:::callout[Cómo elegir la forma]{type="info"}
-En la hoja `FORMAS`, elegir la forma en la lista de la celda `B4`. La hoja `INFORMACIÓN` se llena con los 280 alumnos de esa forma: `B` SEXO, `C` Comuna, `D` Nivel Socioeconómico, `E` Curso de Preparación, `F` Puntaje Matemática, `G` Puntaje lenguaje y `H` Puntaje Inglés, en las filas 2 a 281. La hoja está protegida, así que los cálculos se hacen en una **hoja nueva** (por ejemplo, «Cálculos») que lee los datos de `INFORMACIÓN`.
+:::callout[Sobre el archivo]{type="info"}
+El archivo original trae las 20 formas en una hoja protegida. El archivo de esta página trae solo las formas que usa el control, cada una en su propia hoja (`FORMA 9` y `FORMA 10`) y sin protección. En ambas hojas los 280 alumnos están en las filas 2 a 281: `B` SEXO, `C` Comuna, `D` Nivel Socioeconómico, `E` Curso de Preparación, `F` Puntaje Matemática, `G` Puntaje lenguaje y `H` Puntaje Inglés. Los cálculos se escriben en la misma hoja, a partir de la columna `J`.
 :::
 
 ### Pregunta 1 - Estadística descriptiva (Variables y gráficas) (20 puntos)
@@ -63,23 +63,23 @@ Debe ingresar a la **FORMA 9**, para realizar las actividades correspondientes y
 ]} />
 
 ::::solution
-Se calcula el porcentaje de alumnos en cada estado del curso. En la hoja «Cálculos»:
+Se calcula el porcentaje de alumnos en cada estado del curso. En la hoja `FORMA 9`:
 
-1. En `A2:A4` escribir `Terminado`, `Incompleto` y `Ninguno`.
-2. En `B2` contar los alumnos de cada estado y copiar hasta `B4`:
-
-```
-=CONTAR.SI(INFORMACIÓN!$E$2:$E$281;A2)
-```
-
-3. En `C2` calcular el porcentaje y copiar hasta `C4`:
+1. En `J2:J4` escribir `Terminado`, `Incompleto` y `Ninguno`.
+2. En `K2` contar los alumnos de cada estado y copiar hasta `K4`:
 
 ```
-=B2/SUMA($B$2:$B$4)*100
+=CONTAR.SI($E$2:$E$281;J2)
+```
+
+3. En `L2` calcular el porcentaje y copiar hasta `L4`:
+
+```
+=K2/SUMA($K$2:$K$4)*100
 ```
 
 :::table{#tabla01 caption="Estado del curso de preparación (FORMA 9)" layout="mixed" widths="140px,auto,auto"}
-| Estado | Alumnos (`B`) | Porcentaje (`C`) |
+| Estado | Alumnos (`K`) | Porcentaje (`L`) |
 | --- | --- | --- |
 | Terminado | 54 | 19,29 % |
 | Incompleto | 134 | 47,86 % |
@@ -113,17 +113,17 @@ Los gráficos 1 y 3 tienen los porcentajes correctos (19,29 %, 47,86 % y 32,86 %
 ]} />
 
 ::::solution
-Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja «Cálculos»:
+Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja `FORMA 9`:
 
-1. En `A7:A11` escribir los números 0 a 4 (el cuartil).
-2. En `B7` escribir la fórmula y copiarla hasta `B11`:
+1. En `J7:J11` escribir los números 0 a 4 (el cuartil).
+2. En `K7` escribir la fórmula y copiarla hasta `K11`:
 
 ```
-=CUARTIL.INC(INFORMACIÓN!$F$2:$F$281;A7)
+=CUARTIL.INC($F$2:$F$281;J7)
 ```
 
 :::table{#tabla02 caption="Cuartiles del puntaje de Matemática (FORMA 9)" layout="mixed" widths="80px,auto,auto"}
-| Cuartil (`A`) | Valor (`B`) | Significado |
+| Cuartil (`J`) | Valor (`K`) | Significado |
 | --- | --- | --- |
 | 0 | 16 | Mínimo |
 | 1 | 34 | Primer cuartil |
@@ -158,17 +158,17 @@ Los puntos sueltos del gráfico 1 son valores atípicos. Con el rango intercuart
 ::::solution
 Los histogramas usan seis intervalos de 15 puntos con la notación `[0-15[`, `[15-30[`, …, `[75-90]`: cada intervalo **incluye el límite inferior y excluye el superior**. Se cuenta cuántos alumnos caen en cada uno.
 
-En la hoja «Cálculos»:
+En la hoja `FORMA 9`:
 
-1. En `A14:A19` escribir los límites inferiores 0, 15, 30, 45, 60 y 75; en `B14:B19`, los superiores 15, 30, 45, 60, 75 y 90.
-2. En `C14` escribir la fórmula y copiarla hasta `C19`:
+1. En `J14:J19` escribir los límites inferiores 0, 15, 30, 45, 60 y 75; en `K14:K19`, los superiores 15, 30, 45, 60, 75 y 90.
+2. En `L14` escribir la fórmula y copiarla hasta `L19`:
 
 ```
-=CONTAR.SI.CONJUNTO(INFORMACIÓN!$G$2:$G$281;">="&A14;INFORMACIÓN!$G$2:$G$281;"<"&B14)
+=CONTAR.SI.CONJUNTO($G$2:$G$281;">="&J14;$G$2:$G$281;"<"&K14)
 ```
 
 :::table{#tabla03 caption="Frecuencias del puntaje de Lenguaje (FORMA 9)" layout="mixed" widths="140px,auto"}
-| Intervalo | Alumnos (`C`) |
+| Intervalo | Alumnos (`L`) |
 | --- | --- |
 | [0-15[ | 0 |
 | [15-30[ | 1 |
@@ -213,66 +213,66 @@ h) ¿Cuál es la desviación estándar poblacional de la evaluación de Lenguaje
 i) ¿Cuál es el coeficiente de variación de la evaluación de Lenguaje del sexo masculino? Trabajar con 2 decimales. (4 puntos)
 
 ::::solution
-Con la FORMA 10 elegida, en la hoja «Cálculos» se escriben estas fórmulas. Para un solo grupo se usa `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)); el coeficiente de variación divide la desviación estándar por la media y se expresa en porcentaje ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)).
+En la hoja `FORMA 10` se escriben estas fórmulas, con el nombre de cada medida en la columna `J` y la fórmula al lado, en la `K`. Para un solo grupo se usa `SI` dentro de la función ([Media, mediana y moda de un solo grupo](/inacap/cvet01/laboratorio#m3-4)); el coeficiente de variación divide la desviación estándar por la media y se expresa en porcentaje ([Coeficiente de variación](/inacap/cvet01/laboratorio#m4-4)).
 
 **Matemática**
 
-a) En `B2`: **43,7**
+a) En `K2`: **43,7**
 
 ```
-=PROMEDIO(INFORMACIÓN!F2:F281)
+=PROMEDIO(F2:F281)
 ```
 
-b) En `B3`: **4,2**
+b) En `K3`: **4,2**
 
 ```
-=DESVEST.P(INFORMACIÓN!F2:F281)
+=DESVEST.P(F2:F281)
 ```
 
-c) En `B4`: **9,60 %**
+c) En `K4`: **9,60 %**
 
 ```
-=B3/B2*100
+=K3/K2*100
 ```
 
 **Inglés del sexo femenino**
 
-d) En `B6`: **40,8**
+d) En `K6`: **40,8**
 
 ```
-=PROMEDIO(SI(INFORMACIÓN!B2:B281="Femenino";INFORMACIÓN!H2:H281))
+=PROMEDIO(SI(B2:B281="Femenino";H2:H281))
 ```
 
-e) En `B7`: **7,4**
+e) En `K7`: **7,4**
 
 ```
-=DESVEST.P(SI(INFORMACIÓN!B2:B281="Femenino";INFORMACIÓN!H2:H281))
+=DESVEST.P(SI(B2:B281="Femenino";H2:H281))
 ```
 
-f) En `B8`: **18,16 %**
+f) En `K8`: **18,16 %**
 
 ```
-=B7/B6*100
+=K7/K6*100
 ```
 
 **Lenguaje del sexo masculino**
 
-g) En `B10`: **41,3**
+g) En `K10`: **41,3**
 
 ```
-=PROMEDIO(SI(INFORMACIÓN!B2:B281="Masculino";INFORMACIÓN!G2:G281))
+=PROMEDIO(SI(B2:B281="Masculino";G2:G281))
 ```
 
-h) En `B11`: **6,4**
+h) En `K11`: **6,4**
 
 ```
-=DESVEST.P(SI(INFORMACIÓN!B2:B281="Masculino";INFORMACIÓN!G2:G281))
+=DESVEST.P(SI(B2:B281="Masculino";G2:G281))
 ```
 
-i) En `B12`: **15,60 %**
+i) En `K12`: **15,60 %**
 
 ```
-=B11/B10*100
+=K11/K10*100
 ```
 
 - Se usa `DESVEST.P` porque el enunciado pide la desviación estándar **poblacional**.
