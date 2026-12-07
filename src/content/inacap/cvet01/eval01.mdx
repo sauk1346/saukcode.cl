@@ -60,6 +60,14 @@ Cada medida se calcula para un solo establecimiento, con `SI` dentro de la funci
 =G5/G2*100
 ```
 
+Las medidas se dejan con un decimal (**Formato de celdas → Número**, 1 posición decimal).
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p1-medidas-excel.jpg"
+	alt="Hoja Puntajes FORMA 20 con G2 seleccionada y la fórmula =PROMEDIO(SI($C$2:$C$401=G$1;$D$2:$D$401)); en F1:H6 las medidas: Colegio Rodriguista 411,8, 419,0, 483,0, 104,2 y 25,3; Liceo Carrascal 394,8, 394,0, 465,0, 111,5 y 28,2"
+	caption="Medidas por establecimiento en Excel"
+/>
+
 :::table{#tabla01 caption="Puntajes por establecimiento (FORMA 20)" layout="mixed" widths="auto,auto,auto"}
 | Medida | Colegio Rodriguista (`G`) | Liceo Carrascal (`H`) |
 | --- | --- | --- |
@@ -185,8 +193,26 @@ Son ___ estudiantes que NO están becados en la admisión.
 Las preguntas b y c salen de la misma tabla dinámica ([Frecuencia absoluta con tabla dinámica](/inacap/cvet01/laboratorio#m1-1)):
 
 1. En la hoja `Socioeconómico FORMA 3`, seleccionar `A1:C401` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
-2. Arrastrar **BECADO** a **Filas** y a **Valores**, como **Recuento**.
-3. Arrastrar **BECADO** otra vez a **Valores** y elegir **Mostrar datos como → % del total general** ([Frecuencia porcentual](/inacap/cvet01/laboratorio#m1-2)).
+2. Arrastrar **BECADO** a **Filas** y también a **Valores**. Como es un texto, Excel lo cuenta: **Cuenta de BECADO**.
+3. Arrastrar **BECADO** otra vez a **Valores**. En su flecha → **Configuración de campo de valor → Mostrar valor como**, elegir **% del total general** ([Frecuencia porcentual](/inacap/cvet01/laboratorio#m1-2)).
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-porcentaje.jpg"
+	alt="Cuadro Configuración de campo de valor de Cuenta de BECADO2, pestaña Mostrar valor como, con % del total general elegido"
+	caption="Segundo campo: % del total general"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-becado-campos.jpg"
+	alt="Panel Campos de tabla dinámica: BECADO en Filas y en Valores Cuenta de BECADO y Cuenta de BECADO2"
+	caption="Configuración de la tabla dinámica (FORMA 3)"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-becado-tabla.jpg"
+	alt="Tabla dinámica: NO 293 y 73,25 %, SÍ 107 y 26,75 %, Total general 400 y 100,00 %"
+	caption="Becados en Excel"
+/>
 
 :::table{#tabla03 caption="Becados (FORMA 3)" layout="mixed" widths="120px,auto,auto"}
 | Becado | Estudiantes | Porcentaje |
@@ -214,17 +240,31 @@ El ingreso per-cápita del 40% inferior es hasta: $ ___
 ::::solution
 En la hoja `Socioeconómico FORMA 3`, a la derecha de los datos:
 
+En `E2` y `E3` van los nombres `Media` y `Percentil 40`.
+
 **c) Media**, en `F2`:
 
 ```
 =PROMEDIO(C2:C401)
 ```
 
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-media-excel.jpg"
+	alt="Hoja Socioeconómico FORMA 3 con F2 seleccionada y la fórmula =PROMEDIO(C2:C401); resultado 562632,8075"
+	caption="Media del ingreso per cápita en Excel"
+/>
+
 **d) Percentil 40**, el valor que deja el 40 % de los ingresos por debajo ([Percentil](/inacap/cvet01/laboratorio#m5-1)), en `F3`:
 
 ```
 =PERCENTIL.INC(C2:C401;0,4)
 ```
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-percentil-excel.jpg"
+	alt="Hoja Socioeconómico FORMA 3 con F3 seleccionada y la fórmula =PERCENTIL.INC(C2:C401;0,4); resultado 509999,6"
+	caption="Percentil 40 del ingreso per cápita en Excel"
+/>
 
 :::table{#tabla04 caption="Ingreso per cápita (FORMA 3)" layout="mixed" widths="auto,auto"}
 | Medida | Valor |
@@ -255,12 +295,18 @@ La media exacta es 562632,8075, que con un decimal queda en 562632,8. La correcc
 ::::solution
 Se calculan los cinco valores del boxplot con `CUARTIL.INC` ([Cuartil](/inacap/cvet01/laboratorio#m5-3)). En la hoja `Socioeconómico FORMA 3`:
 
-1. En `E6:E10` escribir los números 0 a 4 (el cuartil).
+1. En `E5` y `F5` escribir los encabezados `Cuartil` y `Valor`, y en `E6:E10`, los números 0 a 4 (el cuartil).
 2. En `F6` escribir la fórmula y copiarla hasta `F10`:
 
 ```
 =CUARTIL.INC($C$2:$C$401;E6)
 ```
+
+<SmartFigure
+	src="/inacap/cvet01/images/eval01-p2-cuartiles-excel.jpg"
+	alt="Hoja Socioeconómico FORMA 3 con F6 seleccionada y la fórmula =CUARTIL.INC($C$2:$C$401;E6); en E5:F10 Cuartil y Valor: 0 339191, 1 445603, 2 555933, 3 688108,75 y 4 787151"
+	caption="Cuartiles del ingreso per cápita en Excel"
+/>
 
 :::table{#tabla05 caption="Cuartiles del ingreso per cápita (FORMA 3)" layout="mixed" widths="80px,auto,auto"}
 | Cuartil (`E`) | Valor (`F`) | Significado |
