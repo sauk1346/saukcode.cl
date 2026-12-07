@@ -166,7 +166,7 @@ const courseData = {
       date: 'Mié 11, Sep 2024', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]
@@ -348,7 +348,7 @@ const courseData = {
       date: 'Mié 30, Oct 2024', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]
@@ -359,7 +359,7 @@ const courseData = {
       date: 'Lun 04, Nov 2024', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]
@@ -370,7 +370,7 @@ const courseData = {
       date: 'Mié 06, Nov 2024', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]
@@ -381,7 +381,7 @@ const courseData = {
       date: 'Lun 11, Nov 2024', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]

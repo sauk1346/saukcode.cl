@@ -217,7 +217,7 @@ const courseData = {
       date: 'Jue 18, Sep 2025', 
       description: [
         {
-          text: "Class suspended: National holidays",
+          text: "Holiday: Independence Day",
           strikethrough: true
         }
       ]

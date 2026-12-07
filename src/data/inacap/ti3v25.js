@@ -136,7 +136,7 @@ const courseData = {
       date: 'Mié 11, Sep 2024', 
       description: [
         {
-          text: 'Suspensión Actividades',
+          text: 'Suspensión actividades',
           strikethrough: true
         }
       ]

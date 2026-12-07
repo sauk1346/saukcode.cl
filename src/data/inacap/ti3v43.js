@@ -213,7 +213,7 @@ const courseData = {
       date: 'Jue 18, Sep 2025', 
       description: [
         {
-          text: 'Suspensión clases: Fiesta patrias',
+          text: 'Feriado: Independencia Nacional',
           strikethrough: true 
         }
       ]
@@ -224,7 +224,7 @@ const courseData = {
       date: 'Lun 22, Sep 2025', 
       description: [
         {
-          text: 'Suspensión clases: Comunicado',
+          text: 'Suspensión clases: comunicado',
           strikethrough: true 
         }
       ]

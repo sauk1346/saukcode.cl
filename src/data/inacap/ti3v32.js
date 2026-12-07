@@ -150,7 +150,7 @@ const courseData = {
       date: 'Mar 11, Mar 2025', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]
@@ -396,7 +396,7 @@ const courseData = {
       date: 'Mié 30, Abr 2025', 
       description: [
         {
-          text: 'Suspensión Clases',
+          text: 'Suspensión clases',
           strikethrough: true
         }
       ]

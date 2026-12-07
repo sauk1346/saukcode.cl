@@ -217,7 +217,7 @@ const courseData = {
       date: 'Mar 15, Jul 2025', 
       description: [
         {
-          text: 'Suspensión Clases: pre-feriado',
+          text: 'Suspensión clases: vísperas feriado',
           strikethrough: true
         }
       ]

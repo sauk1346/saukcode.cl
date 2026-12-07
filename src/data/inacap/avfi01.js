@@ -264,7 +264,7 @@ const courseData = {
       date: 'Jue 17, Sep 2026', 
       description: [
         {
-          text: 'Suspensión clases: Vísperas 18 Sep',
+          text: 'Suspensión clases: vísperas feriado',
           strikethrough: true
         },
       ]

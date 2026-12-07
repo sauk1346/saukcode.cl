@@ -74,7 +74,7 @@ const courseData = {
       date: 'Mié 20, May 2026', 
       description: [
         {
-          text: 'Suspensión clases: Vísperas feriado',
+          text: 'Suspensión clases: vísperas feriado',
           strikethrough: true
         }
       ]
@@ -85,7 +85,7 @@ const courseData = {
       date: 'Jue 21, May 2026', 
       description: [
         {
-          text: 'Feriado: Glorias Navales',
+          text: 'Feriado: Día de las Glorias Navales',
           strikethrough: true
         }
       ]
@@ -190,7 +190,7 @@ const courseData = {
       date: 'Mié 17, Jun 2026', 
       description: [
         {
-          text: 'Suspensión clases: Comunicado profesora',
+          text: 'Suspensión clases: comunicado profesora',
           strikethrough: true
         }, 
       ]
@@ -242,7 +242,7 @@ const courseData = {
       date: 'Mié 01, Jul 2026', 
       description: [
         {
-          text: 'Suspensión clases: Evacuación sede (fuga de gas)',
+          text: 'Suspensión clases: evacuación sede (fuga de gas)',
           strikethrough: true
         }, 
       ]

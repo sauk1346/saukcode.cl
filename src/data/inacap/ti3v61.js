@@ -318,8 +318,8 @@ const courseData = {
       date: 'Lun 07, Dic 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Suspensión clases: inter-feriado',
+          strikethrough: true
         }
       ]
     },

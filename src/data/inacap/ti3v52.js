@@ -92,7 +92,7 @@ const courseData = {
       date: 'Jue 21, May 2026', 
       description: [
         {
-          text: 'Feriado: Glorias Navales',
+          text: 'Feriado: Día de las Glorias Navales',
           strikethrough: true
         }
       ]
@@ -234,7 +234,7 @@ const courseData = {
       date: 'Lun 29, Jun 2026', 
       description: [
         {
-          text: 'Feriado: Día San Pedro y San Pablo',
+          text: 'Feriado: San Pedro y San Pablo',
           strikethrough: true
         }
       ]

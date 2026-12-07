@@ -237,7 +237,7 @@ const courseData = {
       date: 'Jue 16, Abr 2026', 
       description: [
         {
-          text: 'Suspensión Clases: Comunicado profesor',
+          text: 'Suspensión clases: comunicado profesor',
           strikethrough: true
         }
       ]

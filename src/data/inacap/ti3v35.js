@@ -269,7 +269,7 @@ const courseData = {
       date: 'Mié 16, Jul 2025', 
       description: [
         {
-          text: 'Suspensión Clases: Feriado',
+          text: 'Feriado: Día de la Virgen del Carmen',
           strikethrough: true
         }
       ]

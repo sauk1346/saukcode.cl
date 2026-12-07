@@ -201,7 +201,7 @@ const courseData = {
       date: 'Lun 29, Jun 2026', 
       description: [
         {
-          text: 'Feriado: Día San Pedro y San Pablo',
+          text: 'Feriado: San Pedro y San Pablo',
           strikethrough: true
         }
       ]
@@ -212,7 +212,7 @@ const courseData = {
       date: 'Mié 01, Jul 2026', 
       description: [
         {
-          text: 'Suspensión clases: Evacuación sede (fuga de gas)',
+          text: 'Suspensión clases: evacuación sede (fuga de gas)',
           strikethrough: true
         }
       ]

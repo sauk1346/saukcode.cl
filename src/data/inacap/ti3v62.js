@@ -93,7 +93,7 @@ const courseData = {
       date: 'Mar 20, Oct 2026', 
       description: [
         {
-          text: 'Suspensión Clases: Comunicado Sede',
+          text: 'Suspensión clases: comunicado sede',
           strikethrough: true
         }
       ]
@@ -247,7 +247,7 @@ const courseData = {
       date: 'Mar 08, Dic 2026', 
       description: [
         {
-          text: 'Feriado: Día de la Inmaculada Concepción',
+          text: 'Feriado: Inmaculada Concepción',
           strikethrough: true
         }
       ]

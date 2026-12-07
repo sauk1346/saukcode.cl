@@ -198,7 +198,7 @@ const courseData = {
       date: 'Lun 22, Sep 2025', 
       description: [
         {
-          text: 'Suspensión clases: post-18',
+          text: 'Suspensión clases: post-feriado',
           strikethrough: true
         }
       ]
