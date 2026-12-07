@@ -96,8 +96,19 @@ const courseData = {
       ]
     },
     { 
-      week: '02', 
+      week: '01', 
       class: '02', 
+      date: 'Mié 21, May 2025', 
+      description: [
+        {
+          text: 'Feriado: Día de las Glorias Navales',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '02', 
+      class: '03', 
       date: 'Lun 26, May 2025', 
       description: [
         {
@@ -107,7 +118,7 @@ const courseData = {
     },
     { 
       week: '02', 
-      class: '03', 
+      class: '04', 
       date: 'Mié 28, May 2025', 
       description: [
         {
@@ -119,7 +130,7 @@ const courseData = {
     },
     { 
       week: '03', 
-      class: '04', 
+      class: '05', 
       date: 'Lun 02, Jun 2025', 
       description: [
         {
@@ -134,7 +145,7 @@ const courseData = {
     },
     { 
       week: '03', 
-      class: '05', 
+      class: '06', 
       date: 'Mié 04, Jun 2025', 
       description: [
         {
@@ -145,7 +156,7 @@ const courseData = {
     },
     { 
       week: '04', 
-      class: '06', 
+      class: '07', 
       date: 'Lun 09, Jun 2025', 
       description: [
         {
@@ -156,7 +167,7 @@ const courseData = {
     },
     { 
       week: '04', 
-      class: '07', 
+      class: '08', 
       date: 'Mié 11, Jun 2025', 
       description: [
         {
@@ -168,7 +179,7 @@ const courseData = {
     },
     { 
       week: '05', 
-      class: '08', 
+      class: '09', 
       date: 'Lun 16, Jun 2025', 
       description: [
         {
@@ -178,7 +189,7 @@ const courseData = {
     },
     { 
       week: '05', 
-      class: '09', 
+      class: '10', 
       date: 'Mié 18, Jun 2025', 
       description: [
         {
@@ -188,7 +199,7 @@ const courseData = {
     },
     { 
       week: '06', 
-      class: '10', 
+      class: '11', 
       date: 'Lun 23, Jun 2025', 
       description: [
         {
@@ -198,7 +209,7 @@ const courseData = {
     },
     { 
       week: '06', 
-      class: '11', 
+      class: '12', 
       date: 'Mié 25, Jun 2025', 
       description: [
         {
@@ -208,7 +219,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '12', 
+      class: '13', 
       date: 'Lun 30, Jun 2025', 
       description: [
         {
@@ -219,7 +230,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '13', 
+      class: '14', 
       date: 'Mié 02, Jul 2025', 
       description: [
         {
@@ -229,7 +240,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '14', 
+      class: '15', 
       date: 'Lun 07, Jul 2025', 
       description: [
         {
@@ -241,7 +252,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '15', 
+      class: '16', 
       date: 'Mié 09, Jul 2025', 
       description: [
         {
@@ -253,7 +264,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '16', 
+      class: '17', 
       date: 'Lun 14, Jul 2025', 
       description: [
         {
@@ -265,7 +276,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '17', 
+      class: '18', 
       date: 'Mié 16, Jul 2025', 
       description: [
         {

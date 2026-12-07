@@ -207,6 +207,17 @@ const courseData = {
     { 
       week: '09', 
       class: '15', 
+      date: 'Mar 16, Jul 2024', 
+      description: [
+        {
+          text: 'Feriado: Día de la Virgen del Carmen',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '09', 
+      class: '16', 
       date: 'Mié 17, Jul 2024', 
       description: [
         {
@@ -217,7 +228,7 @@ const courseData = {
     },
     { 
       week: '10', 
-      class: '16', 
+      class: '17', 
       date: 'Mar 23, Jul 2024', 
       description: [
         {
@@ -228,7 +239,7 @@ const courseData = {
     },
     { 
       week: '10', 
-      class: '17', 
+      class: '18', 
       date: 'Mié 24, Jul 2024', 
       description: [
         {

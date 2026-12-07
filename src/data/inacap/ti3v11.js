@@ -207,8 +207,19 @@ const courseData = {
       ]
     },
     { 
-      week: '06', 
+      week: '05', 
       class: '13', 
+      date: 'Jue 20, Jun 2024', 
+      description: [
+        {
+          text: 'Feriado: Día Nacional de los Pueblos Indígenas',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '06', 
+      class: '14', 
       date: 'Mar 25, Jun 2024', 
       description: [
         {
@@ -219,7 +230,7 @@ const courseData = {
     },
     { 
       week: '06', 
-      class: '14', 
+      class: '15', 
       date: 'Mié 26, Jun 2024', 
       description: [
         {
@@ -230,7 +241,7 @@ const courseData = {
     },
     { 
       week: '06', 
-      class: '15', 
+      class: '16', 
       date: 'Jue 27, Jun 2024', 
       description: [
         {
@@ -241,7 +252,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '16', 
+      class: '17', 
       date: 'Mar 02, Jul 2024', 
       description: [
         {
@@ -252,7 +263,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '17', 
+      class: '18', 
       date: 'Mié 03, Jul 2024', 
       description: [
         {
@@ -263,7 +274,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '18', 
+      class: '19', 
       date: 'Jue 04, Jul 2024', 
       description: [
         {
@@ -274,7 +285,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '19', 
+      class: '20', 
       date: 'Mar 09, Jul 2024', 
       description: [
         {
@@ -285,7 +296,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '20', 
+      class: '21', 
       date: 'Mié 10, Jul 2024', 
       description: [
         {
@@ -296,7 +307,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '21', 
+      class: '22', 
       date: 'Jue 11, Jul 2024', 
       description: [
         {
@@ -307,7 +318,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '22', 
+      class: '23', 
       date: 'Vie 12, Jul 2024', 
       description: [
         {
@@ -318,7 +329,18 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '23', 
+      class: '24', 
+      date: 'Mar 16, Jul 2024', 
+      description: [
+        {
+          text: 'Feriado: Día de la Virgen del Carmen',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '09', 
+      class: '25', 
       date: 'Mié 17, Jul 2024', 
       description: [
         {
@@ -329,7 +351,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '24', 
+      class: '26', 
       date: 'Jue 18, Jul 2024', 
       description: [
         {
@@ -340,7 +362,7 @@ const courseData = {
     },
     { 
       week: '10', 
-      class: '25', 
+      class: '27', 
       date: 'Mar 23, Jul 2024', 
       description: [
         {

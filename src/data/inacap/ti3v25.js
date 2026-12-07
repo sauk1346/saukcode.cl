@@ -142,8 +142,18 @@ const courseData = {
       ]
     },
     { 
-      week: '06', 
       class: '06', 
+      date: 'Mié 18, Sep 2024', 
+      description: [
+        {
+          text: 'Feriado: Independencia Nacional',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '06', 
+      class: '07', 
       date: 'Mié 25, Sep 2024', 
       description: [
         {
@@ -160,7 +170,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '07', 
+      class: '08', 
       date: 'Mié 02, Oct 2024', 
       description: [
         {
@@ -177,7 +187,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '08', 
+      class: '09', 
       date: 'Mié 09, Oct 2024', 
       description: [
         {
@@ -189,7 +199,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '09', 
+      class: '10', 
       date: 'Mié 16, Oct 2024', 
       description: [
         {

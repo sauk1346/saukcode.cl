@@ -190,8 +190,19 @@ const courseData = {
       ]
     },
     { 
-      week: '07', 
+      week: '06', 
       class: '11', 
+      date: 'Mié 18, Sep 2024', 
+      description: [
+        {
+          text: 'Feriado: Independencia Nacional',
+          strikethrough: true
+        }
+      ]
+    },
+    { 
+      week: '07', 
+      class: '12', 
       date: 'Lun 23, Sep 2024', 
       description: [
         {
@@ -202,7 +213,7 @@ const courseData = {
     },
     { 
       week: '07', 
-      class: '12', 
+      class: '13', 
       date: 'Mié 25, Sep 2024', 
       description: [
         {
@@ -213,7 +224,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '13', 
+      class: '14', 
       date: 'Lun 30, Sep 2024', 
       description: [
         {
@@ -225,7 +236,7 @@ const courseData = {
     },
     { 
       week: '08', 
-      class: '14', 
+      class: '15', 
       date: 'Mié 02, Oct 2024', 
       description: [
         {
@@ -240,7 +251,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '15', 
+      class: '16', 
       date: 'Lun 07, Oct 2024', 
       description: [
         {
@@ -251,7 +262,7 @@ const courseData = {
     },
     { 
       week: '09', 
-      class: '16', 
+      class: '17', 
       date: 'Mié 09, Oct 2024', 
       description: [
         {
@@ -270,7 +281,7 @@ const courseData = {
     },
     { 
       week: '10', 
-      class: '17', 
+      class: '18', 
       date: 'Lun 14, Oct 2024', 
       description: [
         {
@@ -297,7 +308,7 @@ const courseData = {
     },
     { 
       week: '10', 
-      class: '18', 
+      class: '19', 
       date: 'Mié 16, Oct 2024', 
       description: [
         {
@@ -307,7 +318,7 @@ const courseData = {
     },
     { 
       week: '11', 
-      class: '19', 
+      class: '20', 
       date: 'Lun 21, Oct 2024', 
       description: [
         {
@@ -318,7 +329,7 @@ const courseData = {
     },
     { 
       week: '11', 
-      class: '20', 
+      class: '21', 
       date: 'Mié 23, Oct 2024', 
       description: [
         {
@@ -329,7 +340,7 @@ const courseData = {
     },
     { 
       week: '12', 
-      class: '21', 
+      class: '22', 
       date: 'Lun 28, Oct 2024', 
       description: [
         {
@@ -344,7 +355,7 @@ const courseData = {
     },
     { 
       week: '12', 
-      class: '22', 
+      class: '23', 
       date: 'Mié 30, Oct 2024', 
       description: [
         {
@@ -355,7 +366,7 @@ const courseData = {
     },
     { 
       week: '13', 
-      class: '23', 
+      class: '24', 
       date: 'Lun 04, Nov 2024', 
       description: [
         {
@@ -366,7 +377,7 @@ const courseData = {
     },
     { 
       week: '13', 
-      class: '24', 
+      class: '25', 
       date: 'Mié 06, Nov 2024', 
       description: [
         {
@@ -377,7 +388,7 @@ const courseData = {
     },
     { 
       week: '14', 
-      class: '25', 
+      class: '26', 
       date: 'Lun 11, Nov 2024', 
       description: [
         {
@@ -388,7 +399,7 @@ const courseData = {
     },
     { 
       week: '14', 
-      class: '26', 
+      class: '27', 
       date: 'Mié 13, Nov 2024', 
       description: [
         {
@@ -398,7 +409,7 @@ const courseData = {
     },
     { 
       week: '15', 
-      class: '27', 
+      class: '28', 
       date: 'Lun 18, Nov 2024', 
       description: [
         {
@@ -411,7 +422,7 @@ const courseData = {
     },
     { 
       week: '15', 
-      class: '28', 
+      class: '29', 
       date: 'Mié 20, Nov 2024', 
       description: [
         {
@@ -424,7 +435,7 @@ const courseData = {
     },
     { 
       week: '16', 
-      class: '29', 
+      class: '30', 
       date: 'Lun 25, Nov 2024', 
       description: [
         {
@@ -434,7 +445,7 @@ const courseData = {
     },
     { 
       week: '16', 
-      class: '30', 
+      class: '31', 
       date: 'Mié 27, Nov 2024', 
       description: [
         {
@@ -444,7 +455,7 @@ const courseData = {
     },
     { 
       week: '17', 
-      class: '31', 
+      class: '32', 
       date: 'Lun 02, Dic 2024', 
       description: [
         {
@@ -454,7 +465,7 @@ const courseData = {
     },
     { 
       week: '17', 
-      class: '32', 
+      class: '33', 
       date: 'Mié 04, Dic 2024', 
       description: [
         {
@@ -464,7 +475,7 @@ const courseData = {
     },
     { 
       week: '18', 
-      class: '33', 
+      class: '34', 
       date: 'Lun 09, Dic 2024', 
       description: [
         {
@@ -475,7 +486,7 @@ const courseData = {
     },
     { 
       week: '18', 
-      class: '34', 
+      class: '35', 
       date: 'Mié 11, Dic 2024', 
       description: [
         {
