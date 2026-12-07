@@ -236,8 +236,8 @@ const courseData = {
       date: 'Lun 07, Dic 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Suspensión clases: inter-feriado',
+          strikethrough: true
         }
       ]
     },
@@ -247,8 +247,8 @@ const courseData = {
       date: 'Mar 08, Dic 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Feriado: Día de la Inmaculada Concepción',
+          strikethrough: true
         }
       ]
     },
