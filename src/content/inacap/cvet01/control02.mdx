@@ -32,8 +32,29 @@ Se cruza la comuna con el estado del curso en una tabla de doble entrada ([Tabla
 
 1. En la hoja `FORMA 4`, seleccionar `A1:H281` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
 2. Arrastrar **Comuna** a **Filas** y **Curso de Preparación** a **Columnas**.
-3. Arrastrar cualquier campo (por ejemplo, ID) a **Valores** y configurarlo como **Recuento**.
+3. Arrastrar **Comuna** también a **Valores**. Como es un texto, Excel la cuenta: aparece **Cuenta de Comuna**, que es el número de alumnos de cada cruce. Con un campo numérico, como ID, habría que cambiarlo a **Recuento** en **Configuración de campo de valor**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p1-campos.jpg"
+	alt="Panel Campos de tabla dinámica: Comuna en Filas, Curso de Preparación en Columnas y Cuenta de Comuna en Valores"
+	caption="Configuración de la tabla dinámica (FORMA 4)"
+/>
+
 4. Excel deja las columnas en orden alfabético (Incompleto, Ninguno, Terminado). Para dejarlas como en el enunciado, clic derecho sobre «Terminado» → **Mover** → **Mover «Terminado» al principio**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p1-mover.jpg"
+	alt="Menú contextual sobre la celda Terminado con el submenú Mover abierto y la opción Mover Terminado al principio"
+	caption="Mover «Terminado» al principio"
+/>
+
+En Excel para la web la tabla dinámica queda desde `A2`: los encabezados en la fila 3 y las comunas de la fila 4 a la 8.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p1-tabla.jpg"
+	alt="Tabla dinámica con Cuenta de Comuna: Independencia 7, 23, 16 y 46; Macul 6, 26, 21 y 53; Ñuñoa 13, 43, 17 y 73; Providencia 8, 34, 16 y 58; Santiago 13, 26, 11 y 50; Total general 47, 152, 81 y 280"
+	caption="Curso de preparación según comuna en Excel"
+/>
 
 :::table{#tabla02 caption="Preparación según comuna (FORMA 4)" layout="mixed" widths="140px,auto,auto,auto,auto"}
 | Comuna | Terminado | Incompleto | Ninguno | Total |
@@ -87,7 +108,19 @@ Debe ingresar a la **FORMA 2**, para realizar las actividades correspondientes y
 :::
 
 ::::solution
-Igual que en la pregunta 1, con una tabla dinámica en la hoja `FORMA 2` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **SEXO** en **Filas**, **Nivel Socioeconómico** en **Columnas** y cualquier campo en **Valores** como **Recuento**. Aquí el orden alfabético ya coincide con el del enunciado.
+Igual que en la pregunta 1, con una tabla dinámica en la hoja `FORMA 2` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **SEXO** en **Filas**, **Nivel Socioeconómico** en **Columnas** y otra vez **SEXO** en **Valores**, donde aparece como **Cuenta de SEXO**. Aquí el orden alfabético ya coincide con el del enunciado.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p2-campos.jpg"
+	alt="Panel Campos de tabla dinámica: SEXO en Filas, Nivel Socioeconómico en Columnas y Cuenta de SEXO en Valores"
+	caption="Configuración de la tabla dinámica (FORMA 2)"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p2-tabla.jpg"
+	alt="Tabla dinámica con Cuenta de SEXO: Femenino 5, 21, 15, 13, 78 y 132; Masculino 7, 26, 15, 19, 81 y 148; Total general 12, 47, 30, 32, 159 y 280"
+	caption="Nivel socioeconómico según sexo en Excel"
+/>
 
 :::table{#tabla04 caption="NSE según sexo (FORMA 2)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
 | Sexo | AB | C1a | C1b | C2 | C3 | Total |
@@ -145,9 +178,37 @@ Las tres preguntas se resuelven con una sola tabla dinámica ([Promedio y desvia
 
 1. En la hoja `FORMA 10`, seleccionar `A1:H281` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
 2. Arrastrar **SEXO** a **Filas**.
-3. Arrastrar **Puntaje Matemática** dos veces a **Valores**. En el primero, **Configuración del campo → Resumir por → Promedio**; en el segundo, **Desvest** (la desviación estándar muestral).
-4. Repetir el paso 3 con **Puntaje lenguaje** y **Puntaje Inglés**.
-5. Dejar los valores con un decimal (**Inicio → Disminuir decimales**).
+3. Arrastrar **Puntaje Matemática** dos veces a **Valores**. Excel los pone como **Suma**; se cambian en la flecha de cada uno → **Configuración de campo de valor → Resumir valor por**. En el primero, **Promedio**:
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p3-promedio.jpg"
+	alt="Cuadro Configuración de campo de valor de Puntaje Matemática con Promedio seleccionado en Resumir valor por"
+	caption="Primer campo: Promedio"
+/>
+
+En el segundo, **StdDev**, la desviación estándar muestral (hay que bajar en la lista). En la tabla aparece como **Desvest**:
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p3-stddev.jpg"
+	alt="Cuadro Configuración de campo de valor con la lista desplazada y StdDev seleccionado; debajo aparecen StdDevp, Var. y Varp"
+	caption="Segundo campo: StdDev"
+/>
+
+4. Repetir el paso 3 con **Puntaje lenguaje** y **Puntaje Inglés**. Si un campo nuevo queda entre los anteriores, se ordena con su flecha → **Mover al final**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p3-campos.jpg"
+	alt="Panel Campos de tabla dinámica: SEXO en Filas, Valores en Columnas y en Valores Promedio y Desvest de Puntaje Matemática, Puntaje lenguaje y Puntaje Inglés"
+	caption="Configuración de la tabla dinámica (FORMA 10)"
+/>
+
+5. Dejar los valores con un decimal: seleccionar `B3:G5` y en **Inicio → Formato de número** elegir **Número** (2 decimales); luego **Disminuir decimales** una vez. Para que los encabezados no ocupen tanto, se puede activar **Ajustar** en la fila 2.
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-p3-tabla.jpg"
+	alt="Tabla dinámica por sexo: Femenino 43,6, 4,1, 39,2, 7,0, 40,8 y 7,4; Masculino 43,8, 4,3, 41,3, 6,5, 41,2 y 8,1"
+	caption="Media y desviación estándar muestral por sexo en Excel"
+/>
 
 :::table{#tabla06 caption="Puntajes según sexo (FORMA 10)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
 | Sexo | Media Mat. | Desv. Mat. | Media Leng. | Desv. Leng. | Media Ing. | Desv. Ing. |
@@ -156,7 +217,7 @@ Las tres preguntas se resuelven con una sola tabla dinámica ([Promedio y desvia
 | Masculino | 43,8 | 4,3 | 41,3 | 6,5 | 41,2 | 8,1 |
 :::
 
-- En **Resumir por**, **Desvest** es la desviación estándar muestral y **Desvestp**, la poblacional. Esta pregunta pide la muestral.
+- En **Resumir valor por**, **StdDev** es la desviación estándar muestral y **StdDevp**, la poblacional (en Excel de escritorio se llaman **Desvest** y **Desvestp**). Esta pregunta pide la muestral.
 - Para un solo grupo también sirven las fórmulas con `SI` de la unidad 1, escritas en la misma hoja `FORMA 10`. Por ejemplo, la desviación de Matemática del sexo femenino:
 
 ```
