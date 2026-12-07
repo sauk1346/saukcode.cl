@@ -1,0 +1,169 @@
+## Control 02 - Actividad Formativa N°2
+
+En un estudio realizado por un instituto de educación superior de arte y diseño, se aplicaron evaluaciones diagnósticas de Lenguaje, Matemáticas e Inglés a los nuevos alumnos ingresados antes del comienzo de clases. Previamente, se les invitó a participar en cursos en línea durante el verano para nivelar ciertos contenidos básicos. Los resultados de estas evaluaciones se encuentran en el archivo [StudentPerformance.xlsx](/inacap/cvet01/docs/control02-student-performance.xlsx), el cual contiene las siguientes variables:
+
+- SEXO: Femenino o masculino.
+- Comuna: Comuna en donde viven.
+- Nivel Socioeconómico: Si pertenecen, según la información de la familia, a grupo AB, C1a, C1b, C2 o C3.
+- Curso de Preparación: El estado de los cursos de verano. (Terminado, incompleto o ninguno).
+- Puntaje Matemática: Puntaje obtenido en la evaluación de Matemática (escala de 0 a 90).
+- Puntaje Lenguaje: Puntaje obtenido en la evaluación de Lenguaje (escala de 0 a 90).
+- Puntaje Inglés: Puntaje obtenido en la evaluación de Inglés (escala de 0 a 90).
+
+:::callout[Sobre el archivo]{type="info"}
+El archivo de esta página trae solo las formas que usa el control, cada una en su propia hoja (`FORMA 4`, `FORMA 2` y `FORMA 10`) y sin protección. En las tres hojas los 280 alumnos están en `A1:H281`: `B` SEXO, `C` Comuna, `D` Nivel Socioeconómico, `E` Curso de Preparación, `F` Puntaje Matemática, `G` Puntaje lenguaje y `H` Puntaje Inglés.
+:::
+
+### Pregunta 1 - Curso de preparación según comuna (32 puntos)
+
+Debe ingresar a la **FORMA 4**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) Complete la tabla de frecuencias bidimensional sobre el Curso de preparación según comuna** (1 punto cada uno)
+
+:::table{#tabla01 caption="Preparación según comuna" layout="mixed" widths="140px,auto,auto,auto,auto"}
+| Comuna | Terminado | Incompleto | Ninguno | Total |
+| --- | --- | --- | --- | --- |
+| Independencia | | | | |
+| Macul | | | | |
+| Ñuñoa | | | | |
+| Providencia | | | | |
+| Santiago | | | | |
+| **Total** | | | | |
+:::
+
+::::solution
+Se cruza la comuna con el estado del curso en una tabla de doble entrada ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)):
+
+1. En la hoja `FORMA 4`, seleccionar `A1:H281` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
+2. Arrastrar **Comuna** a **Filas** y **Curso de Preparación** a **Columnas**.
+3. Arrastrar cualquier campo (por ejemplo, ID) a **Valores** y configurarlo como **Recuento**.
+4. Excel deja las columnas en orden alfabético (Incompleto, Ninguno, Terminado). Para dejarlas como en el enunciado, clic derecho sobre «Terminado» → **Mover** → **Mover «Terminado» al principio**.
+
+:::table{#tabla02 caption="Preparación según comuna (FORMA 4)" layout="mixed" widths="140px,auto,auto,auto,auto"}
+| Comuna | Terminado | Incompleto | Ninguno | Total |
+| --- | --- | --- | --- | --- |
+| Independencia | 7 | 23 | 16 | 46 |
+| Macul | 6 | 26 | 21 | 53 |
+| Ñuñoa | 13 | 43 | 17 | 73 |
+| Providencia | 8 | 34 | 16 | 58 |
+| Santiago | 13 | 26 | 11 | 50 |
+| **Total** | **47** | **152** | **81** | **280** |
+:::
+::::
+
+**b) ¿Cuál de los siguientes gráficos representa mejor la información de la tabla de contingencia anterior?** (8 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-comuna-graficos.jpg"
+	alt="Cuatro gráficos de columnas agrupadas del curso de preparación según comuna, todos con las mismas alturas (7, 23, 16; 6, 26, 21; 13, 43, 17; 8, 34, 16; 13, 26, 11). Gráficos 1 y 2 con las comunas Independencia, Macul, Ñuñoa, Providencia y Santiago; gráficos 3 y 4 con Santiago, Providencia, Ñuñoa, Macul e Independencia. Gráficos 1 y 3 rotulan el rojo como Terminado y el azul como Ninguno; gráficos 2 y 4, al revés"
+	caption="Gráficos 1 a 4: curso de preparación según comuna"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la tabla de contingencia de la pregunta a?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 0
+	}
+]} />
+
+:::solution
+Los cuatro gráficos tienen las mismas alturas, así que hay que revisar los rótulos. El gráfico se arma desde la tabla dinámica con **Insertar → columnas agrupadas** ([Gráfico de columnas agrupadas](/inacap/cvet01/laboratorio#m6-3)).
+
+- **Comunas:** en la tabla, Independencia tiene 7, 23 y 16. Los gráficos 1 y 2 ponen esas barras sobre Independencia; los gráficos 3 y 4 las ponen sobre Santiago, que en realidad tiene 13, 26 y 11.
+- **Leyenda:** la barra más baja de cada comuna (7 en Independencia) es **Terminado**. El gráfico 1 la rotula Terminado; el gráfico 2 la rotula Ninguno.
+
+**Respuesta: Gráfico 1.**
+:::
+
+### Pregunta 2 - Distribución nivel socioeconómico según sexo (26 puntos)
+
+Debe ingresar a la **FORMA 2**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) Complete la tabla de frecuencias bidimensional sobre el Nivel socioeconómico según sexo** (1 punto cada uno)
+
+:::table{#tabla03 caption="NSE según sexo" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
+| Sexo | AB | C1a | C1b | C2 | C3 | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Femenino | | | | | | |
+| Masculino | | | | | | |
+| **Total** | | | | | | |
+:::
+
+::::solution
+Igual que en la pregunta 1, con una tabla dinámica en la hoja `FORMA 2` ([Tabla de doble entrada](/inacap/cvet01/laboratorio#m6-1)): **SEXO** en **Filas**, **Nivel Socioeconómico** en **Columnas** y cualquier campo en **Valores** como **Recuento**. Aquí el orden alfabético ya coincide con el del enunciado.
+
+:::table{#tabla04 caption="NSE según sexo (FORMA 2)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
+| Sexo | AB | C1a | C1b | C2 | C3 | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Femenino | 5 | 21 | 15 | 13 | 78 | 132 |
+| Masculino | 7 | 26 | 15 | 19 | 81 | 148 |
+| **Total** | **12** | **47** | **30** | **32** | **159** | **280** |
+:::
+::::
+
+**b) ¿Cuál de los siguientes gráficos representa mejor la información de la tabla de contingencia anterior?** (8 puntos)
+
+<SmartFigure
+	src="/inacap/cvet01/images/control02-nse-graficos.jpg"
+	alt="Cuatro gráficos de columnas agrupadas del NSE según sexo, todos con las barras 5, 21, 15, 13 y 78 en el primer grupo y 7, 26, 15, 19 y 81 en el segundo. Gráficos 1 y 2 rotulan el primer grupo como Masculino; gráficos 3 y 4, como Femenino. Gráficos 1 y 3 tienen la leyenda de AB a C3; gráficos 2 y 4, de C3 a AB"
+	caption="Gráficos 1 a 4: NSE según sexo"
+/>
+
+<Quiz questions={[
+	{
+		question: "¿Cuál de los gráficos representa mejor la tabla de contingencia de la pregunta a?",
+		options: ["Gráfico 1", "Gráfico 2", "Gráfico 3", "Gráfico 4"],
+		correctIndex: 2
+	}
+]} />
+
+:::solution
+Los cuatro gráficos tienen las mismas barras; cambian los rótulos.
+
+- **Sexo:** las barras 5, 21, 15, 13 y 78 son del sexo **Femenino**. Los gráficos 1 y 2 las rotulan Masculino.
+- **Leyenda:** la barra de 5 alumnas es del nivel **AB** y la de 78, del **C3**. El gráfico 3 tiene la leyenda de AB a C3; el gráfico 4 la tiene invertida, y diría que hay 78 alumnas del nivel AB.
+
+**Respuesta: Gráfico 3.**
+:::
+
+### Pregunta 3 - Puntajes según sexo (48 puntos)
+
+Debe ingresar a la **FORMA 10**, para realizar las actividades correspondientes y responder a las siguientes preguntas:
+
+**a) ¿Cuánto es la media y la desviación estándar muestral del puntaje de Matemática por sexo? (Con un decimal)** (4 puntos cada uno)
+
+**b) ¿Cuánto es la media y la desviación estándar muestral del puntaje de Lenguaje por sexo? (Con un decimal)** (4 puntos cada uno)
+
+**c) ¿Cuánto es la media y la desviación estándar muestral del puntaje de Inglés por sexo? (Con un decimal)** (4 puntos cada uno)
+
+:::table{#tabla05 caption="Media y desviación estándar muestral por sexo" layout="mixed" widths="120px,auto,auto"}
+| Sexo | Media | Desviación estándar muestral |
+| --- | --- | --- |
+| Femenino | | |
+| Masculino | | |
+:::
+
+::::solution
+Las tres preguntas se resuelven con una sola tabla dinámica ([Promedio y desviación estándar por grupo](/inacap/cvet01/laboratorio#m7-2)):
+
+1. En la hoja `FORMA 10`, seleccionar `A1:H281` e ir a **Insertar → Tabla dinámica**, en **Hoja de cálculo nueva**.
+2. Arrastrar **SEXO** a **Filas**.
+3. Arrastrar **Puntaje Matemática** dos veces a **Valores**. En el primero, **Configuración del campo → Resumir por → Promedio**; en el segundo, **Desvest** (la desviación estándar muestral).
+4. Repetir el paso 3 con **Puntaje lenguaje** y **Puntaje Inglés**.
+5. Dejar los valores con un decimal (**Inicio → Disminuir decimales**).
+
+:::table{#tabla06 caption="Puntajes según sexo (FORMA 10)" layout="mixed" widths="120px,auto,auto,auto,auto,auto,auto"}
+| Sexo | Media Mat. | Desv. Mat. | Media Leng. | Desv. Leng. | Media Ing. | Desv. Ing. |
+| --- | --- | --- | --- | --- | --- | --- |
+| Femenino | 43,6 | 4,1 | 39,2 | 7,0 | 40,8 | 7,4 |
+| Masculino | 43,8 | 4,3 | 41,3 | 6,5 | 41,2 | 8,1 |
+:::
+
+- En **Resumir por**, **Desvest** es la desviación estándar muestral y **Desvestp**, la poblacional. Esta pregunta pide la muestral.
+- Para un solo grupo también sirven las fórmulas con `SI` de la unidad 1, escritas en la misma hoja `FORMA 10`. Por ejemplo, la desviación de Matemática del sexo femenino:
+
+```
+=DESVEST.M(SI(B2:B281="Femenino";F2:F281))
+```
+::::
