@@ -189,7 +189,7 @@ const courseData = {
       description: [
         {
           text: 'Evaluación 01',
-          href: ''
+          href: 'eval01'
         }
       ]
     },
@@ -261,7 +261,7 @@ const courseData = {
       description: [
         {
           text: 'Evaluación 02',
-          href: ''
+          href: 'eval02'
         },
       ]
     },
