@@ -271,8 +271,12 @@ const courseData = {
       date: 'Mar 24, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Presentación: Regresión lineal simple',
+          href: 'docs/unit03-clase.pdf'
+        },
+        {
+          text: 'AT01: Regresión lineal en Excel',
+          href: 'at31'
         }
       ]
     },
@@ -282,8 +286,8 @@ const courseData = {
       date: 'Jue 26, Nov 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'SM01: ¿Qué influye en tus notas?',
+          href: 'sm31'
         }
       ]
     },
@@ -293,8 +297,7 @@ const courseData = {
       date: 'Mar 01, Dic 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Avance Proyecto'
         }
       ]
     },
@@ -304,8 +307,7 @@ const courseData = {
       date: 'Jue 03, Dic 2026', 
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Avance Proyecto'
         }
       ]
     },
