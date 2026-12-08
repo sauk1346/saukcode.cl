@@ -288,6 +288,10 @@ const courseData = {
         {
           text: 'SM01: ¿Qué influye en tus notas?',
           href: 'sm31'
+        },
+        {
+          text: 'Evaluación Sumativa 03',
+          href: 'docs/eval03.pdf'
         }
       ]
     },
@@ -297,7 +301,7 @@ const courseData = {
       date: 'Mar 01, Dic 2026', 
       description: [
         {
-          text: 'Avance Proyecto'
+          text: 'Avance Proyecto (1)'
         }
       ]
     },
@@ -307,7 +311,7 @@ const courseData = {
       date: 'Jue 03, Dic 2026', 
       description: [
         {
-          text: 'Avance Proyecto'
+          text: 'Avance Proyecto (2)'
         }
       ]
     },
