@@ -1,0 +1,284 @@
+# Actividad Tecnológica 1: Regresión lineal en Excel
+
+**Material:**
+- [AT1.pdf](/inacap/cvet01/docs/unit03-at01.pdf)
+- [Turismo de América en Chile en el trimestre 4 de 2022.xlsx](/inacap/cvet01/docs/unit03-turismo-america-chile-t4-2022(AT1).xlsx)
+
+Esta actividad tiene por objetivo familiarizar a los estudiantes, mediante la incorporación de Excel, con herramientas estadísticas básicas para el análisis de regresión lineal, incluyendo la construcción de gráficos de dispersión, el cálculo de la covarianza, la correlación, la recta de regresión lineal y la predicción de valores.
+
+Las capturas de esta página son de Excel para la web; las funciones son las mismas en Excel de escritorio, y los menús, salvo donde se indica.
+
+:::callout[Error en el PDF]{type="warning"}
+La actividad 3 dice que la covarianza poblacional se calcula con la función `COVARIANCE.P`, que es su nombre en Excel en inglés. En Excel en español se llama `COVARIANZA.P`.
+:::
+
+## Actividad 1: Iniciar el trabajo con Excel
+
+Abrir el archivo llamado «Turismo de América en Chile en el trimestre 4 de 2022.xlsx» entregado por la docente. Este archivo contiene un conjunto de datos que se utiliza para analizar la relación entre la cantidad de visitantes y el ingreso de divisas, mediante herramientas de regresión lineal en Excel.
+
+:::solution
+El archivo tiene una hoja, «Turismo en trimestre 4-2022», con **8 filas de datos** en `A2:F9`: una por país de residencia de los turistas.
+
+| Columna | Variable |
+| --- | --- |
+| `A` | País de residencia |
+| `B` | Visitantes |
+| `C` | Permanencia promedio (noches) |
+| `D` | Gasto promedio diario individual (US\$) |
+| `E` | Gasto total individual (US\$) |
+| `F` | Ingreso de divisas (US\$) |
+
+La actividad usa dos variables cuantitativas: **Visitantes** (`B2:B9`), la variable explicativa $x$, e **Ingreso de divisas** (`F2:F9`), la variable respuesta $y$. Cada país es un **dato pareado**: un par (visitantes, ingreso) que se dibuja como un punto en el gráfico de dispersión.
+
+Todos los cálculos de las actividades 3 a 8 quedan en la misma hoja: los nombres en `H2:H7` y las fórmulas en `I2:I7`.
+:::
+
+## Actividad 2: Construir un gráfico de dispersión
+
+Para construir un gráfico de dispersión entre las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», seguir estos pasos:
+
+1. Seleccionar las columnas «Visitantes» (celdas `B2` a `B9`) e «Ingreso de divisas (US\$)» (celdas `F2` a `F9`).
+2. Insertar un gráfico de dispersión: **Insertar → Dispersión → Sólo marcadores**.
+3. Ajustar los elementos del gráfico:
+   - Título del eje $x$: Cantidad de visitantes
+   - Título del eje $y$: Ingreso de divisas (US\$)
+   - Título del gráfico: Ingreso de divisas (US\$) según cantidad de visitantes
+4. Agregar etiquetas de datos (opcional). Para que aparezca el país de residencia en cada punto se puede hacer lo siguiente:
+   - Hacer clic derecho sobre un punto del gráfico **→ Agregar etiquetas de datos**.
+   - Luego, clic derecho sobre una etiqueta **→ Formato de etiquetas de datos**.
+   - Marcar **Valor de celda** y seleccionar el rango que contiene los nombres de los países.
+
+::::solution
+**Paso 1. Seleccionar los datos.** Clic en `B1` y Mayús + clic en `B9`; luego, con Ctrl apretado, clic en `F1` y Ctrl + Mayús + clic en `F9`. Incluir los encabezados (fila 1) le da a Excel el nombre de la serie. La primera columna seleccionada (`B`) queda en el eje horizontal, y la segunda (`F`), en el vertical.
+
+**Paso 2. Insertar el gráfico.** **Insertar →** flecha de la galería de gráficos **→ Dispersión → Dispersión solo con marcadores**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-dispersion-menu.jpg"
+	alt="Columnas B y F seleccionadas y el menú de gráficos abierto, con el puntero sobre Dispersión solo con marcadores"
+	caption="Insertar → Dispersión → Dispersión solo con marcadores"
+/>
+
+**Paso 3. Títulos.** En la pestaña **Gráfico**:
+
+- **Títulos del eje → Título de eje horizontal primario → Editar título de eje horizontal**: «Cantidad de visitantes».
+- **Títulos del eje → Título de eje vertical primario → Editar título de eje vertical**: «Ingreso de divisas (US\$)».
+- **Título del gráfico → Editar título de gráfico**: «Ingreso de divisas (US\$) según cantidad de visitantes».
+
+La leyenda no aporta nada con una sola serie: se quita en **Gráfico → Formato → Leyenda** (desactivar).
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-dispersion.jpg"
+	alt="Gráfico de dispersión con ocho puntos: siete entre 13 723 y 103 013 visitantes y uno aislado a la derecha, cerca de 361 004 visitantes y 81 880 146 US$"
+	caption="Ingreso de divisas (US$) según cantidad de visitantes"
+/>
+
+**Paso 4. Etiquetas con el país (opcional).** Excel para la web permite agregar etiquetas de datos (**Gráfico → Etiquetas de datos**), pero solo con el valor, el nombre de la serie o la categoría: no tiene la opción **Valor de celda**, así que los nombres de los países se agregan solo en Excel de escritorio, con los pasos del enunciado y el rango `A2:A9`.
+
+**Lectura.** En general, los países con más visitantes dejan más divisas: la nube sube de izquierda a derecha. Pero no todos los puntos siguen esa tendencia. El punto aislado a la derecha es Argentina (`B2`, 361 004 visitantes), que aporta menos divisas que EE.UU. (`F5`, 107 221 269,69 US\$) con casi cinco veces sus visitantes: el gasto total por persona de un turista argentino (`E2`, 226,81 US\$) es el más bajo de la tabla.
+::::
+
+## Actividad 3: Calcular la covarianza muestral
+
+Para calcular la covarianza muestral entre las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», escribir en la barra de fórmulas lo siguiente:
+
+```
+=COVARIANZA.M(B2:B9;F2:F9)
+```
+
+Si se quisiera calcular la covarianza poblacional, se utiliza la función `COVARIANZA.P` con los mismos argumentos.
+
+::::solution
+En `H2` va el nombre «Covarianza muestral» y en `I2`, la fórmula:
+
+```
+=COVARIANZA.M(B2:B9;F2:F9)
+```
+
+Excel colorea cada rango de la fórmula y lo enmarca con el mismo color en la hoja: `B2:B9` en azul y `F2:F9` en rojo.
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-covarianza.jpg"
+	alt="Celda I2 con la fórmula =COVARIANZA.M(B2:B9;F2:F9) en edición; los rangos B2:B9 y F2:F9 enmarcados en azul y rojo"
+	caption="Covarianza muestral en I2"
+/>
+
+**Resultado.** La covarianza es **1843282338874** (Excel la muestra al principio como `1,84328E+12`, en notación científica; con **Inicio → Formato de número → Número** se ve completa).
+
+El **signo positivo** indica que las dos variables tienden a crecer juntas: los países con más visitantes tienden a dejar más divisas. El **tamaño** del número no dice qué tan fuerte es la relación, porque depende de las unidades (visitantes × dólares). Para medir la fuerza se usa el coeficiente de correlación, de la actividad 4.
+::::
+
+## Actividad 4: Calcular el coeficiente de correlación lineal de Pearson
+
+Para calcular el coeficiente de correlación lineal de Pearson $r$ entre las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», escribir en la barra de fórmulas lo siguiente:
+
+```
+=COEF.DE.CORREL(B2:B9;F2:F9)
+```
+
+::::solution
+En `I3`:
+
+```
+=COEF.DE.CORREL(B2:B9;F2:F9)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-correlacion.jpg"
+	alt="Celda I3 con la fórmula =COEF.DE.CORREL(B2:B9;F2:F9) en edición; I2 ya muestra 1,84328E+12"
+	caption="Coeficiente de correlación en I3"
+/>
+
+**Resultado.** $r$ = **0,540124585**.
+
+El coeficiente de correlación está siempre entre −1 y 1: el **signo** da la dirección de la asociación lineal y el **valor absoluto** $|r|$, su fuerza. Con los rangos vistos en clases:
+
+| $\lvert r \rvert$ | Fuerza de la asociación lineal |
+| --- | --- |
+| 0 a menos de 0,30 | Débil o prácticamente nula |
+| 0,30 a menos de 0,70 | Moderada |
+| 0,70 a menos de 1 | Fuerte |
+| 1 | Perfecta |
+
+Con $r$ = 0,54, la asociación lineal entre visitantes e ingreso de divisas es **positiva y moderada**. Coincide con el gráfico: la nube sube, pero los puntos están bastante dispersos alrededor de una recta.
+::::
+
+## Actividad 5: Determinar la ecuación de la recta de regresión lineal
+
+Para determinar la ecuación de la recta de regresión lineal $\hat{y} = ax + b$ del modelo que involucra las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», mediante el cálculo de los coeficientes $a$ y $b$, escribir en la barra de fórmulas lo siguiente:
+
+```
+=PENDIENTE(F2:F9;B2:B9)
+```
+
+Luego, escribir en la barra de fórmulas lo siguiente:
+
+```
+=INTERSECCION.EJE(F2:F9;B2:B9)
+```
+
+::::solution
+En las funciones de la recta se escribe **primero el rango de $y$** (`F2:F9`, ingreso de divisas) y **después el de $x$** (`B2:B9`, visitantes). Al revés, Excel calcula la recta que predice los visitantes a partir del ingreso.
+
+**Pendiente $a$**, en `I4`:
+
+```
+=PENDIENTE(F2:F9;B2:B9)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-pendiente.jpg"
+	alt="Celda I4 con la fórmula =PENDIENTE(F2:F9;B2:B9) en edición; el rango F2:F9 en azul y B2:B9 en rojo"
+	caption="Pendiente en I4"
+/>
+
+**Intercepto $b$**, en `I5`:
+
+```
+=INTERSECCION.EJE(F2:F9;B2:B9)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-interseccion.jpg"
+	alt="Celda I5 con la fórmula =INTERSECCION.EJE(F2:F9;B2:B9) en edición; I4 muestra 147,5622965"
+	caption="Intercepto en I5"
+/>
+
+**Resultado.** $a$ = 147,5622965 y $b$ = 38331539,92, así que la recta de regresión es:
+
+$$
+\hat{y} = 147{,}56x + 38\,331\,539{,}92
+$$
+
+- **Pendiente:** por cada visitante adicional, el ingreso de divisas estimado aumenta en 147,56 US\$.
+- **Intercepto:** es el ingreso estimado con 0 visitantes. No tiene una interpretación real aquí: ningún país tiene 0 visitantes, y el menor valor observado es 13 723 (Canadá, `B7`).
+::::
+
+## Actividad 6: Calcular el coeficiente de determinación
+
+Para calcular el coeficiente de determinación $R^2$, que indica el porcentaje de variabilidad explicada por el modelo que involucra las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», escribir en la barra de fórmulas lo siguiente:
+
+```
+=COEFICIENTE.R2(F2:F9;B2:B9)
+```
+
+::::solution
+En `I6`, también con el rango de $y$ primero:
+
+```
+=COEFICIENTE.R2(F2:F9;B2:B9)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-r2.jpg"
+	alt="Celda I6 con la fórmula =COEFICIENTE.R2(F2:F9;B2:B9) en edición; I5 muestra 38331539,92"
+	caption="Coeficiente de determinación en I6"
+/>
+
+**Resultado.** $R^2$ = **0,291734567**, es decir, alrededor de **29,17%**.
+
+La recta explica el 29,17% de la variación del ingreso de divisas entre países; el 70,83% restante depende de otros factores, como cuánto gasta cada turista y cuántas noches se queda. En regresión lineal simple, $R^2 = r^2$: 0,5401² = 0,2917.
+::::
+
+## Actividad 7: Visualizar la ecuación de la recta de regresión lineal y el coeficiente de determinación en el gráfico de dispersión
+
+Para visualizar la ecuación de la recta de regresión lineal y el coeficiente de determinación en el gráfico de dispersión que involucra las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», seguir estos pasos:
+
+1. Hacer clic en **Agregar elemento de gráfico → Línea de tendencia → Más opciones de línea de tendencia**.
+2. Marcar las casillas **Presentar ecuación en el gráfico** y **Presentar el valor R cuadrado en el gráfico**.
+
+::::solution
+**Paso 1. Agregar la línea de tendencia.** En Excel para la web no está el botón **Agregar elemento de gráfico**. Con el gráfico seleccionado: **Gráfico → Formato →** se abre el panel **Gráfico → Aplicar formato → Serie "Ingreso de divisas (US\$)" →** activar **Línea de tendencia 1**. Por defecto es **Lineal**.
+
+**Paso 2. Ecuación y $R^2$.** Dentro de la línea de tendencia, activar **Ecuación y valores** y marcar **Presentar ecuación en el gráfico** y **Presentar el valor R cuadrado en el gráfico**.
+
+Con el formato General, Excel muestra el intercepto redondeado como `4E+07`. Para leerlo completo, en **Formato de número → Código de formato** se escribe `0,0000` (cuatro decimales).
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-tendencia-panel.jpg"
+	alt="Gráfico de dispersión con la línea de tendencia punteada y la etiqueta y = 147,5623x + 38331539,9234, R² = 0,2917; a la derecha, el panel con Presentar ecuación y Presentar el valor R cuadrado marcados y el código de formato 0,0000"
+	caption="Panel de la línea de tendencia con la ecuación y R²"
+/>
+
+**Resultado.** El gráfico muestra $y$ = 147,5623$x$ + 38331539,9234 y $R^2$ = 0,2917: son los mismos valores de `I4`, `I5` e `I6`. Sirve como comprobación: si no coinciden, probablemente los rangos de $x$ y $y$ quedaron invertidos en las fórmulas.
+::::
+
+## Actividad 8: Realizar una predicción a partir del modelo lineal
+
+Para predecir el ingreso de divisas (US\$) que se obtendría con la llegada de 200000 visitantes, a partir del modelo lineal $\hat{y} = ax + b$ que involucra las variables cuantitativas «Visitantes» e «Ingreso de divisas (US\$)», escribir en la barra de fórmulas lo siguiente:
+
+```
+=PRONOSTICO(200000;F2:F9;B2:B9)
+```
+
+::::solution
+En `I7`. El primer argumento es el valor de $x$ y después van, igual que antes, el rango de $y$ y el de $x$:
+
+```
+=PRONOSTICO(200000;F2:F9;B2:B9)
+```
+
+En las láminas de la clase se usa `PRONOSTICO.LINEAL`, el nombre nuevo de la misma función: `=PRONOSTICO.LINEAL(200000;F2:F9;B2:B9)` da el mismo resultado.
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-pronostico.jpg"
+	alt="Celda I7 con la fórmula =PRONOSTICO(200000;F2:F9;B2:B9) en edición; I6 muestra 0,291734567"
+	caption="Predicción en I7"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-resultados.jpg"
+	alt="Tabla de resultados en H2:I7: covarianza 1843282338874, r 0,540124585, pendiente 147,5622965, intersección 38331539,92, R² 0,291734567 y predicción 67843999,22"
+	caption="Todos los resultados de la actividad"
+/>
+
+**Resultado.** Con 200 000 visitantes, el ingreso de divisas estimado es **67 843 999,22 US\$**. Es lo mismo que reemplazar en la recta: 147,5623 · 200 000 + 38 331 539,92.
+
+200 000 está dentro del intervalo observado de visitantes, de 13 723 (Canadá) a 361 004 (Argentina), así que es una **interpolación**. Aun así, con $R^2$ = 0,29 la estimación es poco precisa: entre los países con alrededor de 75 000 visitantes, el ingreso va de 38 871 653,91 US\$ (Perú) a 107 221 269,69 US\$ (EE.UU.).
+
+<SmartFigure
+	src="/inacap/cvet01/images/at31-final.jpg"
+	alt="Hoja final: datos en A1:F9, resultados en H2:I7 y, debajo de los datos, el gráfico de dispersión con la línea de tendencia, la ecuación y R²"
+	caption="La hoja terminada"
+/>
+::::

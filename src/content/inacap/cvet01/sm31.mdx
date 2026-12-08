@@ -1,0 +1,333 @@
+# Situación de Modelación 1: ¿Qué influye en tus notas?
+
+**Material:**
+- [SM1.pdf](/inacap/cvet01/docs/unit03-sm01.pdf)
+- [Datos académicos de estudiantes.xlsx](/inacap/cvet01/docs/unit03-datos-academicos-estudiantes(SM1).xlsx)
+
+Analizar datos permite tomar decisiones informadas en lugar de basarse solo en suposiciones. En educación, entender qué factores influyen en las notas puede ayudar a mejorar el rendimiento. Un buen estudio estadístico revela patrones y relaciones que no siempre son evidentes.
+
+Muchas veces escuchamos que estudiar más, ir siempre a clases o participar en actividades fuera del aula puede ayudar a tener mejores notas. Pero, ¿realmente es así? En esta situación de modelación se trabaja con datos reales de estudiantes para descubrir qué factores se relacionan con el rendimiento académico. Usando gráficos y herramientas estadísticas, se pueden analizar las relaciones entre las variables, hacer predicciones y sacar conclusiones propias basadas en datos, no en suposiciones.
+
+En todas las actividades de esta situación de modelación se trabaja con la base de datos disponible en el archivo «Datos académicos de estudiantes.xlsx».
+
+Las capturas de esta página son de Excel para la web; las funciones son las mismas en Excel de escritorio.
+
+:::callout[Error en el PDF]{type="warning"}
+La tabla de la actividad 2 escribe los decimales con punto (0.1, 0.3…). En español y en Excel configurado en español se usa coma: 0,1, 0,3…
+:::
+
+## Actividad 1 (actividad generadora)
+
+**a.** Construir un gráfico de dispersión entre las horas semanales de estudio y la nota en Matemática.
+
+::::solution
+**Datos en el archivo.** La base está en la hoja «Datos», en `A1:G101`: 100 estudiantes, uno por fila, en una tabla de Excel (por eso los encabezados tienen flechas de filtro).
+
+| Columna | Variable |
+| --- | --- |
+| `A` | Estudiante |
+| `B` | Horas semanales de estudio |
+| `C` | Porcentaje de asistencia |
+| `D` | Participación en actividades extracurriculares |
+| `E` | Nota en Matemática |
+| `F` | Nota en Lenguaje |
+| `G` | Promedio general |
+
+Las horas de estudio son la variable explicativa $x$ (`B2:B101`) y la nota en Matemática, la variable respuesta $y$ (`E2:E101`). Los cálculos de las actividades 2 a 5 quedan a la derecha de los datos: los nombres en la columna `I` y los valores en la columna `J`.
+
+**Paso 1. Seleccionar las dos columnas.** Las columnas no están juntas y tienen 101 filas, así que conviene seleccionarlas con el teclado:
+
+1. En el **cuadro de nombres** (a la izquierda de la barra de fórmulas), escribir `B1:B101` y presionar Enter.
+2. Con Ctrl apretado, hacer clic en `E1`.
+3. Presionar Ctrl + Mayús + flecha abajo: la selección de `E` baja hasta `E101`.
+
+La barra de estado debe decir **Cuenta: 202** (2 encabezados y 200 datos).
+
+**Paso 2. Insertar el gráfico.** **Insertar →** flecha de la galería de gráficos **→ Dispersión → Dispersión solo con marcadores**, igual que en la [AT1](/inacap/cvet01/at31).
+
+**Paso 3. Títulos.** En la pestaña **Gráfico**: **Títulos del eje** («Horas semanales de estudio» en el horizontal y «Nota en Matemática» en el vertical) y **Título del gráfico** («Nota en Matemática según horas semanales de estudio»). La leyenda se quita en **Gráfico → Formato → Leyenda**.
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-dispersion.jpg"
+	alt="Gráfico de dispersión de 100 puntos: con 3 horas de estudio o menos las notas están entre 2,9 y 4,4; con 8 horas o más, entre 4,3 y 7,0"
+	caption="Nota en Matemática según horas semanales de estudio"
+/>
+::::
+
+**b.** ¿Qué tendencia general se observa en la distribución de los puntos? ¿Crees que puede representarse mediante una relación lineal?
+
+:::solution
+La nube de puntos **sube de izquierda a derecha**: los estudiantes que estudian más horas a la semana tienden a tener mejor nota en Matemática. Los estudiantes con 3 horas o menos tienen notas entre 2,9 y 4,4, y los que estudian 8 horas o más tienen notas entre 4,3 y 7,0.
+
+Sí puede representarse con una relación lineal: los puntos forman una franja alargada y recta, sin curvas, que se puede resumir con una recta creciente. No caen exactamente sobre una recta, porque estudiantes con las mismas horas tienen notas distintas; la actividad 2 mide qué tan fuerte es esa relación.
+:::
+
+**c.** ¿Qué representa cada punto del gráfico y qué información concreta aporta sobre los estudiantes?
+
+:::solution
+Cada punto es **un estudiante**: su posición horizontal son sus horas semanales de estudio, y la vertical, su nota en Matemática. Por ejemplo, el Estudiante 1 (fila 2) es el punto (7,0; 5,4): estudia 7 horas a la semana y tiene un 5,4.
+
+El gráfico tiene 100 puntos, uno por estudiante, y muestra las dos variables a la vez: no solo cuánto estudia cada uno o qué nota tiene, sino si a más horas corresponden mejores notas.
+:::
+
+## Actividad 2
+
+**a.** Calcular la covarianza entre las horas semanales de estudio y la nota en Matemática. ¿Qué indica su signo? ¿Y su valor absoluto?
+
+::::solution
+En `I2` va el nombre «Covarianza muestral» y en `J2`, la fórmula ([AT1, actividad 3](/inacap/cvet01/at31)):
+
+```
+=COVARIANZA.M(B2:B101;E2:E101)
+```
+
+Se usa la covarianza **muestral**, porque los 100 estudiantes son una muestra.
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-covarianza.jpg"
+	alt="Celda J2 con la fórmula =COVARIANZA.M(B2:B101;E2:E101) en edición; los nombres de los cálculos en la columna I"
+	caption="Covarianza muestral en J2"
+/>
+
+**Respuesta.** La covarianza es **1,11218**.
+
+- **Signo:** es positivo, así que las dos variables tienden a crecer juntas: a más horas de estudio, mejor nota en Matemática.
+- **Valor absoluto:** no indica qué tan fuerte es la relación, porque depende de las unidades (horas × puntos de nota). Si las horas se midieran en minutos, la covarianza sería 60 veces mayor sin que la relación cambiara. Para medir la fuerza se usa el coeficiente de correlación.
+::::
+
+**b.** Calcular el coeficiente de correlación lineal de Pearson entre las mismas variables.
+
+::::solution
+En `J3` ([AT1, actividad 4](/inacap/cvet01/at31)):
+
+```
+=COEF.DE.CORREL(B2:B101;E2:E101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-correlacion.jpg"
+	alt="Celda J3 con la fórmula =COEF.DE.CORREL(B2:B101;E2:E101) en edición; J2 muestra 1,11218"
+	caption="Coeficiente de correlación en J3"
+/>
+
+**Respuesta.** $r$ = **0,77012**.
+::::
+
+**c.** ¿Qué indica el signo del coeficiente obtenido? ¿Y su valor absoluto? Utilizar la siguiente tabla como referencia, adaptada de De Kuckartz et al. (2013):
+
+| Valor de $r$ | Interpretación |
+| --- | --- |
+| $0{,}0 \le r < 0{,}1$ | No hay correlación |
+| $0{,}1 \le r < 0{,}3$ | Poca correlación |
+| $0{,}3 \le r < 0{,}5$ | Correlación media |
+| $0{,}5 \le r < 0{,}7$ | Correlación alta |
+| $0{,}7 \le r \le 1{,}0$ | Correlación muy alta |
+
+:::solution
+- **Signo:** positivo. La asociación lineal es directa: cuando aumentan las horas semanales de estudio, la nota en Matemática tiende a aumentar.
+- **Valor absoluto:** 0,77 está entre 0,7 y 1,0, así que es una **correlación muy alta**. Los puntos se agrupan bastante cerca de una recta, como se vio en el gráfico.
+
+La tabla solo trae valores positivos. Para un $r$ negativo se usa su valor absoluto $|r|$ para la fuerza, y el signo indica que la relación es inversa.
+:::
+
+## Actividad 3
+
+**a.** Determinar la ecuación de la recta de regresión lineal que predice la nota en Matemática a partir de las horas semanales de estudio.
+
+::::solution
+La recta es $\hat{y} = ax + b$, con $x$ las horas de estudio y $\hat{y}$ la nota estimada. En las dos funciones va **primero el rango de $y$** (`E2:E101`) y después el de $x$ (`B2:B101`) ([AT1, actividad 5](/inacap/cvet01/at31)).
+
+**Pendiente $a$**, en `J4`:
+
+```
+=PENDIENTE(E2:E101;B2:B101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-pendiente.jpg"
+	alt="Celda J4 con la fórmula =PENDIENTE(E2:E101;B2:B101) en edición; J2 y J3 muestran 1,11218 y 0,77012"
+	caption="Pendiente en J4"
+/>
+
+**Intercepto $b$**, en `J5`:
+
+```
+=INTERSECCION.EJE(E2:E101;B2:B101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-interseccion.jpg"
+	alt="Celda J5 con la fórmula =INTERSECCION.EJE(E2:E101;B2:B101) en edición; J4 muestra 0,34116"
+	caption="Intercepto en J5"
+/>
+
+**Línea de tendencia.** Para ver la recta sobre los puntos: con el gráfico seleccionado, **Gráfico → Formato → Serie "Nota en Matematica" →** activar **Línea de tendencia 1 → Ecuación y valores**, y marcar **Presentar ecuación en el gráfico** y **Presentar el valor R cuadrado en el gráfico** ([AT1, actividad 7](/inacap/cvet01/at31)). Con el código de formato `0,0000`, la etiqueta muestra cuatro decimales; se puede arrastrar a una zona sin puntos.
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-tendencia.jpg"
+	alt="Gráfico de dispersión con la línea de tendencia y la etiqueta y = 0,3412x + 2,7003, R² = 0,5931 arriba a la izquierda"
+	caption="La recta de regresión sobre la nube de puntos"
+/>
+
+**Respuesta.** $a$ = 0,34116 y $b$ = 2,70029 (los mismos valores de la etiqueta del gráfico), así que la recta es:
+
+$$
+\hat{y} = 0{,}3412x + 2{,}7003
+$$
+::::
+
+**b.** ¿Qué significa el coeficiente de la variable horas semanales de estudio dentro del contexto del problema? ¿Y qué representa la ordenada al origen?
+
+:::solution
+- **Pendiente** ($a$ = 0,3412): por cada hora semanal de estudio adicional, la nota estimada en Matemática **sube 0,34 puntos**. Por ejemplo, estudiar 3 horas más a la semana se asocia con aproximadamente 1 punto más de nota (3 · 0,34 = 1,02).
+- **Ordenada al origen** ($b$ = 2,7003): es la nota estimada para un estudiante que **no estudia ninguna hora** a la semana, alrededor de un 2,7. Hay que leerla con cuidado: ningún estudiante de la base estudia 0 horas (el mínimo es 1 hora, `J13`), así que es un valor fuera de los datos observados.
+:::
+
+**c.** ¿Qué nota se predice para un estudiante que estudia 6 horas semanales? ¿Y para uno que estudia 10 horas?
+
+::::solution
+Con `PRONOSTICO`, en `J6` y `J7` ([AT1, actividad 8](/inacap/cvet01/at31)):
+
+```
+=PRONOSTICO(6;E2:E101;B2:B101)
+=PRONOSTICO(10;E2:E101;B2:B101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-pronostico-6.jpg"
+	alt="Celda J6 con la fórmula =PRONOSTICO(6;E2:E101;B2:B101) en edición; J5 muestra 2,70029"
+	caption="Nota predicha para 6 horas en J6"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-pronostico-10.jpg"
+	alt="Celda J7 con la fórmula =PRONOSTICO(10;E2:E101;B2:B101) en edición; J6 muestra 4,74728"
+	caption="Nota predicha para 10 horas en J7"
+/>
+
+Para saber si la predicción está dentro de los datos, se buscan el mínimo y el máximo de horas, en `J13` y `K13`:
+
+```
+=MIN(B2:B101)
+=MAX(B2:B101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-min.jpg"
+	alt="Celda J13 con la fórmula =MIN(B2:B101) en edición; J12 muestra 0,85411"
+	caption="Mínimo de horas en J13"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-max.jpg"
+	alt="Celda K13 con la fórmula =MAX(B2:B101) en edición; J13 muestra 1,0"
+	caption="Máximo de horas en K13"
+/>
+
+Las horas observadas van de **1,0 a 9,7**.
+
+**Respuesta.**
+
+- **6 horas:** nota estimada **4,75** (4,74728). Como 6 está dentro del intervalo [1,0; 9,7], es una **interpolación**.
+- **10 horas:** nota estimada **6,11** (6,11194). Como 10 es mayor que 9,7, es una **extrapolación**: supone que la tendencia sigue igual más allá de los datos, así que es menos confiable.
+::::
+
+## Actividad 4
+
+**a.** Calcular el coeficiente de determinación $R^2$ del modelo obtenido.
+
+::::solution
+En `J8`, con el rango de $y$ primero ([AT1, actividad 6](/inacap/cvet01/at31)):
+
+```
+=COEFICIENTE.R2(E2:E101;B2:B101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-r2.jpg"
+	alt="Celda J8 con la fórmula =COEFICIENTE.R2(E2:E101;B2:B101) en edición; J7 muestra 6,11194"
+	caption="Coeficiente de determinación en J8"
+/>
+
+**Respuesta.** $R^2$ = **0,59309**. Coincide con la etiqueta del gráfico (0,5931) y con $r^2$: 0,77012² = 0,59309.
+::::
+
+**b.** Interpretar su significado: ¿qué proporción de la variabilidad en la nota en Matemática se explica por las horas semanales de estudio?
+
+:::solution
+$R^2$ = 0,5931 significa que las horas semanales de estudio explican alrededor del **59,31%** de la variabilidad de las notas en Matemática. El 40,69% restante se debe a otros factores que el modelo no incluye.
+:::
+
+**c.** ¿Consideras que un modelo basado únicamente en las horas semanales de estudio es suficiente para explicar el rendimiento en Matemática? ¿Qué tipo de mejora podrías proponer al modelo?
+
+:::solution
+**No es suficiente.** Las horas de estudio explican más de la mitad de la variación, pero cerca del 41% queda sin explicar: en los datos, estudiantes con las mismas horas tienen notas muy distintas; por ejemplo, entre los que estudian 8,1 horas hay un 4,3 y un 7,0. Además, con 10 horas o más el modelo ya extrapola.
+
+**Mejoras posibles:**
+
+- Probar otras variables explicativas y comparar su $r$ y su $R^2$ con los de las horas de estudio, como se hace en la actividad 5.
+- Considerar factores que no están en la base y que pueden influir en la nota, como la forma de estudiar, el sueño o los conocimientos previos.
+- Reunir más datos, en especial de estudiantes con más de 9,7 horas, para no tener que extrapolar.
+:::
+
+## Actividad 5 (actividad de cierre)
+
+**a.** Entre las siguientes variables: porcentaje de asistencia, promedio general y participación en actividades extracurriculares, ¿cuál presenta la correlación lineal más alta con la nota en Matemática?
+
+::::solution
+Se calcula el coeficiente de correlación de cada variable con la nota en Matemática (`E2:E101`), en `J10`, `J11` y `J12`:
+
+```
+=COEF.DE.CORREL(C2:C101;E2:E101)
+=COEF.DE.CORREL(D2:D101;E2:E101)
+=COEF.DE.CORREL(G2:G101;E2:E101)
+```
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-r-asistencia.jpg"
+	alt="Celda J10 con la fórmula =COEF.DE.CORREL(C2:C101;E2:E101) en edición; J8 muestra 0,59309"
+	caption="Porcentaje de asistencia y nota en Matemática, en J10"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-r-extracurriculares.jpg"
+	alt="Celda J11 con la fórmula =COEF.DE.CORREL(D2:D101;E2:E101) en edición; J10 muestra -0,0199"
+	caption="Actividades extracurriculares y nota en Matemática, en J11"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-r-promedio.jpg"
+	alt="Celda J12 con la fórmula =COEF.DE.CORREL(G2:G101;E2:E101) en edición; J11 muestra -0,0485"
+	caption="Promedio general y nota en Matemática, en J12"
+/>
+
+<SmartFigure
+	src="/inacap/cvet01/images/sm31-resultados.jpg"
+	alt="Resultados en I2:K13: covarianza 1,11218, r 0,77012, pendiente 0,34116, intersección 2,70029, notas predichas 4,74728 y 6,11194, R² 0,59309, correlaciones -0,0199, -0,0485 y 0,85411, horas mínima 1,0 y máxima 9,7"
+	caption="Todos los resultados de la situación de modelación"
+/>
+
+| Variable | Celda | $r$ | Interpretación (tabla de la actividad 2) |
+| --- | --- | --- | --- |
+| Porcentaje de asistencia | `J10` | −0,0199 | No hay correlación |
+| Participación en actividades extracurriculares | `J11` | −0,0485 | No hay correlación |
+| Promedio general | `J12` | 0,85411 | Correlación muy alta |
+
+**Respuesta.** El **promedio general** es la variable con la correlación lineal más alta con la nota en Matemática ($r$ = 0,854). Hay que tener en cuenta que el promedio general probablemente incluye la propia nota en Matemática, así que en parte se relacionan porque una forma parte de la otra. La asistencia y las actividades extracurriculares tienen $r$ muy cercanos a 0: no se relacionan linealmente con la nota.
+::::
+
+**b.** Si fueras parte del equipo de orientación académica, ¿qué variable priorizarías fomentar (horas semanales de estudio, porcentaje de asistencia o participación en actividades extracurriculares)? Justificar con base en los análisis realizados.
+
+:::solution
+Conviene priorizar las **horas semanales de estudio**:
+
+| Variable | $r$ con la nota en Matemática |
+| --- | --- |
+| Horas semanales de estudio | 0,77012 (correlación muy alta) |
+| Porcentaje de asistencia | −0,0199 (no hay correlación) |
+| Participación en actividades extracurriculares | −0,0485 (no hay correlación) |
+
+Las horas de estudio son la única de las tres con una relación lineal clara con la nota: explican el 59,31% de su variación ($R^2$), y según la recta cada hora semanal adicional se asocia con 0,34 puntos más. En estos datos, la asistencia y las actividades extracurriculares no muestran relación lineal con la nota en Matemática, así que fomentarlas no debería cambiarla.
+
+Una correlación alta no prueba que estudiar más **cause** la mejor nota, pero es la variable que los datos respaldan. El promedio general no se puede «fomentar» directamente: es un resultado, no un hábito.
+:::
