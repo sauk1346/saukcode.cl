@@ -290,8 +290,8 @@ const courseData = {
           href: 'sm31'
         },
         {
-          text: 'Evaluación Sumativa 03',
-          href: 'docs/eval03.pdf'
+          text: 'Instrucciones del proyecto',
+          href: 'docs/proyecto-instrucciones.pdf'
         }
       ]
     },
