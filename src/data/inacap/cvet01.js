@@ -329,11 +329,10 @@ const courseData = {
     { 
       week: '08', 
       class: '16', 
-      date: 'Jue 10, Dic 2026', 
+      date: 'Jue 10, Dic 2026',
       description: [
         {
-          text: '',
-          href: ''
+          text: 'Evaluación 03: Proyecto'
         }
       ]
     },
