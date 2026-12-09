@@ -19,8 +19,9 @@ export default defineConfig({
   integrations: [
     react(),
     mdx(),
-    // /andespay es un subsitio provisional: fuera del sitemap (lleva noindex)
-    sitemap({ filter: (page) => !page.includes('/andespay') }),
+    // /andespay y /cursos son subsitios (andespay. y cursos.saukcode.cl):
+    // fuera del sitemap (llevan noindex)
+    sitemap({ filter: (page) => !page.includes('/andespay') && !page.includes('/cursos') }),
   ],
   redirects: {
     // Como en Next: el índice de flashcards redirige al detalle del ramo

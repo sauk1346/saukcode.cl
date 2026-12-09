@@ -1,0 +1,14 @@
+---
+// Pie del subsitio cursos.saukcode.cl (versión reducida de Footer.astro)
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-12 border-t-2 border-(--border-color) bg-(--background-elevated)">
+  <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-(--secondary)">
+    Apuntes personales de bootcamps y cursos en línea, en avance.
+    <a href="https://saukcode.cl" class="underline hover:text-(--primary)">saukcode.cl</a>
+  </div>
+  <div class="border-t border-(--border-color) px-4 py-4 text-center text-xs text-(--secondary)">
+    <span class="font-pixel">© {year} SAUKCODE</span> · Contenido bajo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-(--primary)">CC BY-NC-SA 4.0</a> (compartir y adaptar con atribución, sin uso comercial)
+  </div>
+</footer>

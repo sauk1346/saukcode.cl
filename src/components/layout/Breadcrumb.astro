@@ -1,7 +1,11 @@
 ---
 // Breadcrumb server-rendered desde la URL — reemplaza el componente cliente
 // de Next (usePathname + lógica de compresión); el overflow se maneja con CSS.
-const parts = Astro.url.pathname.split('/').filter(Boolean);
+// En un subsitio (cursos.saukcode.cl) `raiz` es el tramo que se quita de la
+// ruta generada (/cursos/…) y `base` el prefijo de los enlaces.
+const { raiz = null, base = '' } = Astro.props;
+let parts = Astro.url.pathname.split('/').filter(Boolean);
+if (raiz && parts[0] === raiz) parts = parts.slice(1);
 ---
 
 {parts.length > 0 && (
@@ -9,10 +13,10 @@ const parts = Astro.url.pathname.split('/').filter(Boolean);
     <!-- La ruta se muestra como path de terminal: mono + separador ▸ -->
     <ol class="font-mono flex items-center gap-1.5 text-[13px] whitespace-nowrap">
       <li>
-        <a href="/" class="text-(--secondary) underline-offset-2 hover:text-(--primary) hover:underline">inicio</a>
+        <a href={`${base}/`} class="text-(--secondary) underline-offset-2 hover:text-(--primary) hover:underline">inicio</a>
       </li>
       {parts.map((part, index) => {
-        const path = `/${parts.slice(0, index + 1).join('/')}`;
+        const path = `${base}/${parts.slice(0, index + 1).join('/')}`;
         const isLast = index === parts.length - 1;
         return (
           <>

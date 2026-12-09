@@ -1,0 +1,56 @@
+---
+// Apunte de una clase (cursos.saukcode.cl/<plataforma>/<curso>/<slug>/).
+// Mismos componentes MDX que las lecciones de INACAP.
+import { getCollection, render } from 'astro:content';
+import LessonLayout from '../../../../layouts/LessonLayout.astro';
+import { reactMdxComponents } from '../../../../components/mdx/components.js';
+import { todosLosCursos, slugsDe, plataformas } from '../../../../lib/cursos.js';
+
+// Wrappers .astro (islas e interactivos) — importados aquí para conservar
+// el metadata de renderer de Astro
+import Tabs from '../../../../components/mdx/Tabs.astro';
+import Tab from '../../../../components/mdx/Tab.astro';
+import SmartFigureIsland from '../../../../components/mdx/SmartFigureIsland.astro';
+import ImgFigure from '../../../../components/mdx/ImgFigure.astro';
+import QuizIsland from '../../../../components/mdx/QuizIsland.astro';
+import GridQuizIsland from '../../../../components/mdx/GridQuizIsland.astro';
+import AudioPlayerIsland from '../../../../components/mdx/AudioPlayerIsland.astro';
+
+export async function getStaticPaths() {
+  // Solo se publican los slugs registrados en los datos del curso
+  const entries = await getCollection('cursos');
+  const byId = new Map(entries.map((e) => [e.id.replace(/\.mdx$/, ''), e]));
+  const paths = [];
+  for (const curso of todosLosCursos()) {
+    for (const slug of slugsDe(curso)) {
+      const entry = byId.get(`${curso.plataforma}/${curso.id}/${slug}`);
+      if (!entry) continue;
+      const clase = curso.modulos.flatMap((m) => m.clases).find((c) => c.slug === slug);
+      paths.push({ params: { plataforma: curso.plataforma, curso: curso.id, slug }, props: { entry, curso, clase } });
+    }
+  }
+  return paths;
+}
+
+const { entry, curso, clase } = Astro.props;
+const { Content } = await render(entry);
+
+const mdxComponents = {
+  ...reactMdxComponents,
+  img: ImgFigure,
+  Tabs,
+  Tab,
+  Quiz: QuizIsland,
+  GridQuiz: GridQuizIsland,
+  SmartFigure: SmartFigureIsland,
+  AudioPlayer: AudioPlayerIsland,
+};
+---
+
+<LessonLayout
+  title={`${clase.nombre} | ${curso.titulo}`}
+  description={`${curso.titulo} (${plataformas[curso.plataforma].nombre})`}
+  subsitio="cursos"
+>
+  <Content components={mdxComponents} />
+</LessonLayout>

@@ -1,0 +1,34 @@
+---
+// Cursos de una plataforma (cursos.saukcode.cl/<plataforma>/)
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SubjectsGrid from '../../../components/features/inacap/SubjectsGrid.jsx';
+import { SmartLink } from '../../../components/ui/SmartLink';
+import { categories, statusConfig } from '../../../data/inacap/inacapData.js';
+import { plataformasConCursos, ruta } from '../../../lib/cursos.js';
+import styles from '../../../components/features/inacap/Inacap.module.css';
+
+export function getStaticPaths() {
+  return plataformasConCursos().map((p) => ({ params: { plataforma: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const tarjetas = p.cursos.map((c) => ({
+  code: c.codigo ?? c.id.toUpperCase(),
+  name: c.titulo,
+  category: c.categoria,
+  status: c.estado,
+  href: ruta(c.plataforma, c.id),
+}));
+---
+
+<BaseLayout title={`${p.nombre} | Cursos`} description={`Apuntes de cursos de ${p.nombre}.`} subsitio="cursos">
+  <div class={styles.pageWrapper}>
+    <div class={styles.container}>
+      <h1 class={styles.title}>{p.nombre}</h1>
+      {p.url && <p><SmartLink href={p.url}>{p.url.replace(/^https?:\/\//, '')}</SmartLink></p>}
+      <section class={styles.section}>
+        <SubjectsGrid client:load subjects={tarjetas} categories={categories} statusConfig={statusConfig} />
+      </section>
+    </div>
+  </div>
+</BaseLayout>

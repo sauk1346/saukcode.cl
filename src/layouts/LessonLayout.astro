@@ -8,10 +8,10 @@ import TableOfContents from '../components/common/TableOfContents.jsx';
 import wrapperStyles from '../components/common/MDXWrapper.module.css';
 import containerStyles from '../components/mdx/Container.module.css';
 
-const { title, description } = Astro.props;
+const { title, description, subsitio = null } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} subsitio={subsitio}>
   <!-- Progreso de lectura: barra de energía de 20 celdas con niveles -->
   <div id="reading-progress" aria-hidden="true">
     {Array.from({ length: 20 }).map(() => <span></span>)}

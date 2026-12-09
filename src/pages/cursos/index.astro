@@ -1,0 +1,39 @@
+---
+// Inicio del subsitio cursos.saukcode.cl: cursos agrupados por plataforma,
+// con las mismas tarjetas que la malla de INACAP.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubjectsGrid from '../../components/features/inacap/SubjectsGrid.jsx';
+import { categories, statusConfig } from '../../data/inacap/inacapData.js';
+import { plataformasConCursos, ruta } from '../../lib/cursos.js';
+import styles from '../../components/features/inacap/Inacap.module.css';
+
+const grupos = plataformasConCursos().map((p) => ({
+  ...p,
+  tarjetas: p.cursos.map((c) => ({
+    code: c.codigo ?? c.id.toUpperCase(),
+    name: c.titulo,
+    category: c.categoria,
+    status: c.estado,
+    href: ruta(c.plataforma, c.id),
+  })),
+}));
+---
+
+<BaseLayout title="Cursos | SaukCode" description="Apuntes de bootcamps y cursos en línea." subsitio="cursos">
+  <div class={styles.pageWrapper}>
+    <div class={styles.container}>
+      <h1 class={styles.title}>Cursos y bootcamps</h1>
+      {grupos.length === 0 && <p>Todavía no hay cursos registrados.</p>}
+      {
+        grupos.map((p) => (
+          <section class={styles.section}>
+            <h2 class="font-pixel text-xl text-(--foreground)">
+              <a href={ruta(p.id)} class="hover:text-(--primary)">{p.nombre}</a>
+            </h2>
+            <SubjectsGrid client:load subjects={p.tarjetas} categories={categories} statusConfig={statusConfig} />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

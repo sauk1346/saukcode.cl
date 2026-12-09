@@ -1,0 +1,37 @@
+---
+// Página de un curso (cursos.saukcode.cl/<plataforma>/<curso>/)
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import CursoDetalle from '../../../../components/features/cursos/CursoDetalle.jsx';
+import { todosLosCursos, plataformas, ruta, enlace } from '../../../../lib/cursos.js';
+
+export function getStaticPaths() {
+  return todosLosCursos().map((curso) => ({
+    params: { plataforma: curso.plataforma, curso: curso.id },
+    props: { curso },
+  }));
+}
+
+const { curso } = Astro.props;
+const plataforma = plataformas[curso.plataforma];
+
+// Solo se enlazan los apuntes que existen (slug registrado + MDX)
+const apuntes = new Set((await getCollection('cursos')).map((e) => e.id.replace(/\.mdx$/, '')));
+const rutaClase = {};
+const recursos = {};
+for (const m of curso.modulos) {
+  for (const c of m.clases) {
+    if (c.slug && apuntes.has(`${curso.plataforma}/${curso.id}/${c.slug}`)) {
+      rutaClase[c.slug] = ruta(curso.plataforma, curso.id, c.slug);
+    }
+    for (const r of c.recursos ?? []) recursos[r.href] = enlace(curso, r.href);
+  }
+}
+const enlaces = { recursos, certificado: enlace(curso, curso.certificado) };
+---
+
+<BaseLayout title={`${curso.titulo} | ${plataforma.nombre}`} description={curso.descripcion ?? curso.titulo} subsitio="cursos">
+  <div style={`--course-accent: var(--cat-${curso.categoria}); --course-accent-fill: var(--cat-${curso.categoria}-fill)`}>
+    <CursoDetalle curso={curso} plataforma={plataforma} rutaClase={rutaClase} enlaces={enlaces} />
+  </div>
+</BaseLayout>

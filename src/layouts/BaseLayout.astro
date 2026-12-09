@@ -4,11 +4,18 @@ import Navbar from '../components/layout/Navbar.astro';
 import Breadcrumb from '../components/layout/Breadcrumb.astro';
 import Footer from '../components/layout/Footer.astro';
 import SearchModal from '../components/layout/SearchModal.astro';
+import CursosNavbar from '../components/layout/CursosNavbar.astro';
+import CursosFooter from '../components/layout/CursosFooter.astro';
+import { BASE as BASE_CURSOS } from '../lib/cursos.js';
 
 const {
   title = 'SaukCode',
   description = 'Plataforma personal de recopilación de contenido académico',
+  // 'cursos': subsitio oculto cursos.saukcode.cl (noindex, sin buscador ni
+  // Pagefind, navbar y pie propios)
+  subsitio = null,
 } = Astro.props;
+const cursos = subsitio === 'cursos';
 ---
 
 <html lang="es">
@@ -17,6 +24,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {cursos && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -38,13 +46,21 @@ const {
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
-    <Navbar />
-    <Breadcrumb />
-    <main class="flex-1" data-pagefind-body>
-      <slot />
-    </main>
-    <Footer />
-    <SearchModal />
+    {cursos ? <CursosNavbar /> : <Navbar />}
+    {cursos ? <Breadcrumb raiz="cursos" base={BASE_CURSOS} /> : <Breadcrumb />}
+    {
+      cursos ? (
+        <main class="flex-1">
+          <slot />
+        </main>
+      ) : (
+        <main class="flex-1" data-pagefind-body>
+          <slot />
+        </main>
+      )
+    }
+    {cursos ? <CursosFooter /> : <Footer />}
+    {!cursos && <SearchModal />}
     <script is:inline>
       // Reloj global de parpadeo retro: dos estados con corte seco
       // (0 = encendido, 1 = apagado), 500 ms cada uno, como el atributo

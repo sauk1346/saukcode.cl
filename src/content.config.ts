@@ -12,4 +12,10 @@ const ejercicios = defineCollection({
   schema: z.object({}).passthrough().optional(),
 });
 
-export const collections = { inacap, ejercicios };
+// Apuntes del subsitio cursos.saukcode.cl: <plataforma>/<curso>/<slug>.mdx
+const cursos = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/cursos' }),
+  schema: z.object({}).passthrough().optional(),
+});
+
+export const collections = { inacap, ejercicios, cursos };

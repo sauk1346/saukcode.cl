@@ -13,3 +13,5 @@ scripts/inacap/.auth/
 scripts/inacap/salida/
 # subsitio provisional /andespay: PDF e imágenes (suben con sync-assets.sh)
 public/andespay/
+# subsitio oculto cursos.saukcode.cl: imágenes y PDF (suben con sync-assets.sh)
+public/cursos/
