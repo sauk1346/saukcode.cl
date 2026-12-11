@@ -1,0 +1,10 @@
+{
+  "project": "saukcode.cl",
+  "server": "https://guardianpolite.demoqa.tech",
+  "exclude": [
+    "dist/**",
+    "coverage/**",
+    "**/*.min.js"
+  ],
+  "timeoutMs": 1500
+}

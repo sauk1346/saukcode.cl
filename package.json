@@ -16,7 +16,8 @@
     "postbuild": "pagefind --site dist",
     "inacap:login": "node scripts/inacap/login.mjs",
     "inacap:explorar": "node scripts/inacap/explorar.mjs",
-    "inacap:ramos": "node scripts/inacap/ramos.mjs"
+    "inacap:ramos": "node scripts/inacap/ramos.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -46,9 +47,12 @@
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "tailwindcss": "^4.3.3",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.1.0",
+    "yarn": "^1.22.22"
   },
   "devDependencies": {
+    "@bstivencruz/guardian-cli": "0.3.1",
+    "husky": "^9.1.7",
     "js-yaml": "^4.3.2",
     "pagefind": "^1.5.2",
     "playwright-core": "^1.64.1"
