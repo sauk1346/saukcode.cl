@@ -52,3 +52,7 @@ for (const f of modulos) {
 }
 console.log(errores ? `\n${errores} errores` : '\nTodo correcto');
 process.exit(errores ? 1 : 0);
+
+
+
+console.log("CONSOLE ERROR");
