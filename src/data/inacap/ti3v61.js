@@ -364,6 +364,28 @@ const courseData = {
         }
       ]
     },
+    { 
+      week: '10', 
+      class: '19', 
+      date: 'Lun 21, Dic 2026', 
+      description: [
+        {
+          text: 'Interrogación (según uso de IA)',
+          href: ''
+        }
+      ]
+    },
+    { 
+      week: '10', 
+      class: '20', 
+      date: 'Jue 24, Dic 2026', 
+      description: [
+        {
+          text: '',
+          href: ''
+        }
+      ]
+    },
   ],
   lectureData: [
     { 
