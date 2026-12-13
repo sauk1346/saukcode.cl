@@ -24,7 +24,7 @@ const courseData = {
     {
       evaluationNumber: 1,
       date: 'Jue 05, Nov 2026',
-      weighting: '20%',
+      weighting: '15% (20% × 0,75)',
       description: {
         text: 'Análisis descriptivo de datos univariados',
         href: 'eval01',
@@ -33,7 +33,7 @@ const courseData = {
     {
       evaluationNumber: 2,
       date: 'Jue 19, Nov 2026',
-      weighting: '30%',
+      weighting: '22,5% (30% × 0,75)',
       description: {
         text: 'Análisis descriptivo de datos bivariados',
         href: 'eval02',
@@ -42,7 +42,7 @@ const courseData = {
     {
       evaluationNumber: 3,
       date: 'Jue 10, Dic 2026',
-      weighting: '40%',
+      weighting: '30% (40% × 0,75)',
       description:[ 
         {
           text: '',
@@ -53,7 +53,7 @@ const courseData = {
     {
       evaluationNumber: 4,
       date: 'Mar 15, Dic 2026',
-      weighting: '10%',
+      weighting: '7,5% (10% × 0,75)',
       description: [
         {
           text: 'Controles',
@@ -61,6 +61,15 @@ const courseData = {
         },
       ]
         
+    },
+    {
+      evaluationNumber: 5,
+      date: 'Mar 15, Dic 2026',
+      weighting: '25%',
+      description: {
+        text: 'Examen (obligatorio)',
+        href: ''
+      }
     },
   ],
   // Pestaña «Laboratorio»: material de repaso que condensa el ramo
