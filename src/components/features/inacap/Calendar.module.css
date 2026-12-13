@@ -119,7 +119,9 @@
   min-height: 72px;
 }
 
-.calendarioDay:hover {
+/* El hover no toca el día seleccionado: su texto va en color de fondo
+   y sobre el gris del hover quedaría ilegible */
+.calendarioDay:not(.selected):hover {
   background: var(--card-bg);
 }
 
