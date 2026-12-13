@@ -22,7 +22,6 @@ const fallo = (m) => {
 for (const f of modulos) {
   const mod = (await import(pathToFileURL(join(dirExp, f)).href)).default;
   console.log(`${f}: ${mod.archivos?.length ?? 0} archivos`);
-  console.log('HOLA ANTONIO');
   for (const campo of ['id', 'titulo', 'resumen', 'comoEs', 'comoEsOrigen']) {
     if (!mod[campo]) fallo(`módulo sin «${campo}»`);
   }
@@ -52,7 +51,3 @@ for (const f of modulos) {
 }
 console.log(errores ? `\n${errores} errores` : '\nTodo correcto');
 process.exit(errores ? 1 : 0);
-
-
-
-console.log("CONSOLE ERROR");
