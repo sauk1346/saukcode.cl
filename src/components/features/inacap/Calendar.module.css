@@ -139,12 +139,12 @@
 /* Cada señal tiene una única marca. Eventos → solo sus pastillas;
    domingo → lavado rosa, siempre, tenga o no eventos; hoy → borde; otro mes → apagado. */
 .weekendDay:not(.selected) {
-  background: color-mix(in srgb, var(--accent) 6%, var(--background));
+  background: color-mix(in srgb, var(--accent) 12%, var(--background));
 }
 
 /* En oscuro el ojo comprime las diferencias: el lavado sube de dosis */
 :global(html.dark) .weekendDay:not(.selected) {
-  background: color-mix(in srgb, var(--accent) 14%, var(--background));
+  background: color-mix(in srgb, var(--accent) 24%, var(--background));
 }
 
 .otherMonth {
