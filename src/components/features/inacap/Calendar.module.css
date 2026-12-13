@@ -188,11 +188,6 @@
   color: var(--background);
 }
 
-/* CASO ESPECIAL: Si un día es HOY Y ESTÁ SELECCIONADO */
-.calendarioDay.today.selected {
-  background: var(--warning);
-}
-
 /* Eventos en el calendario */
 .calendarioEvents {
   overflow-y: auto;
