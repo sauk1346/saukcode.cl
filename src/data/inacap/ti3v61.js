@@ -45,8 +45,8 @@ const courseData = {
       weighting: '35%',
       description:[ 
         {
-          text: 'Trabajo práctico: CRISP-DM y EDA con R',
-          href: 'docs/guia-evaluacion03.pdf',
+          text: '',
+          href: '',
         },
       ]
     },
