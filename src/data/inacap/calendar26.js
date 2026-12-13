@@ -893,6 +893,24 @@ export const calendar26 = [
     titulo: "[TI3V61] Control 06",
     description: "Minería de Datos"
   },
+  {
+    id: 158,
+    fecha: "2026-12-4",
+    titulo: "[TI3V61] Control 07",
+    description: "Minería de Datos"
+  },
+  {
+    id: 159,
+    fecha: "2026-12-11",
+    titulo: "[TI3V61] Control 08",
+    description: "Minería de Datos"
+  },
+  {
+    id: 160,
+    fecha: "2026-12-18",
+    titulo: "[TI3V61] Control 09",
+    description: "Minería de Datos"
+  },
 
 // ----- [TI3V62] Gestión de Seguridad de la Información -----
   {
