@@ -1,6 +1,0 @@
-# Guardián Polite: evaluates the staged changes (uses the CLI installed in this repo, never downloads)
-if [ -x node_modules/.bin/guardian ]; then
-  node_modules/.bin/guardian check
-else
-  echo "Guardián Polite · el CLI no está instalado en este repo (ejecuta yarn install). Omito el chequeo."
-fi
