@@ -342,7 +342,7 @@ const courseData = {
       date: 'Mar 15, Dic 2026', 
       description: [
         {
-          text: '',
+          text: 'Examen (obligatorio)',
           href: ''
         }
       ]

@@ -53,7 +53,7 @@ const courseData = {
     },
     {
       evaluationNumber: 3,
-      date: '',
+      date: 'Lun 21, Dic 2026',
       weighting: '35%',
       description:[ 
         {
@@ -270,6 +270,17 @@ const courseData = {
       description: [
         {
           text: '',
+          href: ''
+        }
+      ]
+    },
+    { 
+      week: '10', 
+      class: '19', 
+      date: 'Lun 21, Dic 2026', 
+      description: [
+        {
+          text: 'Evaluación 03',
           href: ''
         }
       ]
