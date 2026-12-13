@@ -45,8 +45,16 @@ const courseData = {
       weighting: '30% (40% × 0,75)',
       description:[ 
         {
-          text: '',
-          href: '',
+          text: 'Presentación: Código fuera del aula (datos simulados)',
+          href: 'docs/proyecto-presentacion.pdf',
+        },
+        {
+          text: 'Base de datos limpia (simulada)',
+          href: 'docs/proyecto-base-limpia.xlsx',
+        },
+        {
+          text: 'Análisis en Excel (datos simulados)',
+          href: 'docs/proyecto-analisis.xlsx',
         },
       ]
     },
