@@ -166,22 +166,22 @@
     color: var(--background);
   }
   
+  /* Siempre presente y del mismo ancho, marcada o no */
   .iconContainer {
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 24px;
     flex-shrink: 0;
   }
   
-  .correctIcon {
-    width: 24px;
-    height: 24px;
-    color: var(--success, var(--success));
-  }
-  
+  /* Hereda el color del texto del sólido (var(--background)): visible
+     sobre el verde y el rojo en ambos temas */
+  .correctIcon,
   .incorrectIcon {
     width: 24px;
     height: 24px;
-    color: var(--error, var(--error));
+    color: inherit;
   }
   
   .feedback {
