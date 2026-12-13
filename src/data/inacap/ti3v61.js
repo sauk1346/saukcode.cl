@@ -330,7 +330,15 @@ const courseData = {
       description: [
         {
           text: 'Instrucciones Evaluación 03',
-          href: ''
+          href: 'docs/guia-evaluacion03.pdf'
+        },
+        {
+          text: 'Plantilla CRISP-DM + EDA (notebook)',
+          href: 'docs/plantilla-evaluacion03.ipynb'
+        },
+        {
+          text: 'Datos: pacientes_evaluacion_limpieza.csv',
+          href: 'data/pacientes_evaluacion_limpieza.csv'
         }
       ]
     },
