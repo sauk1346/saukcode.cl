@@ -137,8 +137,7 @@
 }
 
 /* Cada señal tiene una única marca. Eventos → solo sus pastillas;
-   domingo → lavado rosa y número en acento (como la «D» del encabezado),
-   siempre, tenga o no eventos; hoy → borde; otro mes → apagado. */
+   domingo → lavado rosa, siempre, tenga o no eventos; hoy → borde; otro mes → apagado. */
 .weekendDay:not(.selected) {
   background: color-mix(in srgb, var(--accent) 6%, var(--background));
 }
@@ -146,10 +145,6 @@
 /* En oscuro el ojo comprime las diferencias: el lavado sube de dosis */
 :global(html.dark) .weekendDay:not(.selected) {
   background: color-mix(in srgb, var(--accent) 14%, var(--background));
-}
-
-.weekendDay .calendarioDayHeader {
-  color: var(--accent);
 }
 
 .otherMonth {
