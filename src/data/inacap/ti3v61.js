@@ -381,7 +381,7 @@ const courseData = {
       date: 'Jue 24, Dic 2026', 
       description: [
         {
-          text: '',
+          text: 'Cierre de Notas',
           href: ''
         }
       ]

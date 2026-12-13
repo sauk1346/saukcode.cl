@@ -285,6 +285,17 @@ const courseData = {
         }
       ]
     },
+    { 
+      week: '10', 
+      class: '20', 
+      date: 'Jue 24, Dic 2026', 
+      description: [
+        {
+          text: 'Cierre de Notas',
+          href: ''
+        }
+      ]
+    },
   ],
   lectureData: [
     { 
