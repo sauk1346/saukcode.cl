@@ -176,9 +176,11 @@
   color: inherit;
 }
 
-/* DÍA SELECCIONADO - Color verde/esmeralda (nuevo) */
+/* DÍA SELECCIONADO: video invertido (el color del texto como fondo). Es
+   el único tono que ningún ramo usa, así las pastillas nunca se confunden
+   con la selección */
 .selected {
-  background: var(--success);
+  background: var(--foreground);
   color: var(--background);
   z-index: 3;
 }
@@ -215,9 +217,8 @@
   text-overflow: ellipsis;
 }
 
-/* El día seleccionado tiene fondo de color pleno: el chip conserva el color
-   del ramo y un borde fino del color de fondo lo separa aunque coincidan
-   (p. ej. TI3V61 verde sobre el verde del seleccionado). */
+/* Sobre el fondo invertido del día seleccionado, un borde fino del color de
+   fondo recorta cada pastilla */
 .selected .calendarioEvent {
   box-shadow: inset 0 0 0 1px var(--background);
 }
