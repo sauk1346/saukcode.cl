@@ -629,19 +629,19 @@ export const calendar26 = [
   },
 // ----- [FVIE02] Innovación y Emprendimiento II -----
   {
-    id: 139,
+    id: 105,
     fecha: "2026-6-14",
     titulo: "[FVIE02] Evaluación 01",
     description: "Innovación y Emprendimiento II"
   },
   {
-    id: 140,
+    id: 106,
     fecha: "2026-7-5",
     titulo: "[FVIE02] Evaluación 02",
     description: "Innovación y Emprendimiento II"
   },
   {
-    id: 141,
+    id: 107,
     fecha: "2026-7-23",
     titulo: "[FVIE02] Evaluación 03",
     description: "Innovación y Emprendimiento II"
@@ -840,73 +840,73 @@ export const calendar26 = [
 
 // ----- [TI3V61] Minería de Datos -----
   {
-    id: 142,
+    id: 139,
     fecha: "2026-11-5",
     titulo: "[TI3V61] Evaluación 01",
     description: "Minería de Datos"
   },
   {
-    id: 143,
+    id: 140,
     fecha: "2026-12-14",
     titulo: "[TI3V61] Evaluación 02",
     description: "Minería de Datos"
   },
   {
-    id: 144,
+    id: 141,
     fecha: "2026-12-20",
     titulo: "[TI3V61] Evaluación 03",
     description: "Minería de Datos"
   },
   {
-    id: 145,
+    id: 142,
     fecha: "2026-10-23",
     titulo: "[TI3V61] Control 01",
     description: "Minería de Datos"
   },
   {
-    id: 146,
+    id: 143,
     fecha: "2026-10-30",
     titulo: "[TI3V61] Control 02",
     description: "Minería de Datos"
   },
   {
-    id: 147,
+    id: 144,
     fecha: "2026-11-6",
     titulo: "[TI3V61] Control 03",
     description: "Minería de Datos"
   },
   {
-    id: 148,
+    id: 145,
     fecha: "2026-11-13",
     titulo: "[TI3V61] Control 04",
     description: "Minería de Datos"
   },
   {
-    id: 149,
+    id: 146,
     fecha: "2026-11-20",
     titulo: "[TI3V61] Control 05",
     description: "Minería de Datos"
   },
   {
-    id: 150,
+    id: 147,
     fecha: "2026-11-27",
     titulo: "[TI3V61] Control 06",
     description: "Minería de Datos"
   },
   {
-    id: 158,
+    id: 148,
     fecha: "2026-12-4",
     titulo: "[TI3V61] Control 07",
     description: "Minería de Datos"
   },
   {
-    id: 159,
+    id: 149,
     fecha: "2026-12-11",
     titulo: "[TI3V61] Control 08",
     description: "Minería de Datos"
   },
   {
-    id: 160,
+    id: 150,
     fecha: "2026-12-18",
     titulo: "[TI3V61] Control 09",
     description: "Minería de Datos"
