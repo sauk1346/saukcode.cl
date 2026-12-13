@@ -847,13 +847,13 @@ export const calendar26 = [
   },
   {
     id: 143,
-    fecha: "2026-12-3",
+    fecha: "2026-12-14",
     titulo: "[TI3V61] Evaluación 02",
     description: "Minería de Datos"
   },
   {
     id: 144,
-    fecha: "2026-12-17",
+    fecha: "2026-12-20",
     titulo: "[TI3V61] Evaluación 03",
     description: "Minería de Datos"
   },
@@ -909,7 +909,7 @@ export const calendar26 = [
   },
   {
     id: 153,
-    fecha: "2026-12-14",
+    fecha: "2026-12-21",
     titulo: "[TI3V62] Evaluación 03",
     description: "Gestión de Seguridad de la Información"
   },
@@ -931,6 +931,12 @@ export const calendar26 = [
     id: 156,
     fecha: "2026-12-10",
     titulo: "[CVET01] Evaluación 03",
+    description: "Estadística"
+  },
+  {
+    id: 157,
+    fecha: "2026-12-15",
+    titulo: "[CVET01] Examen (obligatorio)",
     description: "Estadística"
   },
 ];
