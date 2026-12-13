@@ -307,7 +307,7 @@ const courseData = {
       date: 'Jue 03, Dic 2026', 
       description: [
         {
-          text: '',
+          text: 'Evaluación 02',
           href: ''
         }
       ]
@@ -329,7 +329,7 @@ const courseData = {
       date: 'Jue 10, Dic 2026', 
       description: [
         {
-          text: '',
+          text: 'Instrucciones Evaluación 03',
           href: ''
         }
       ]
@@ -340,7 +340,7 @@ const courseData = {
       date: 'Lun 14, Dic 2026', 
       description: [
         {
-          text: 'Evaluación 02',
+          text: 'Evaluación 02 (recuperación)',
           href: ''
         }
       ]
