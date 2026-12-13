@@ -1,0 +1,427 @@
+# Normas en acción: analítica con estándares e inferencia estadística en R
+
+Piensa en estas dos situaciones. Recibes un archivo de ventas con montos negativos, fechas mezcladas, sucursales duplicadas y categorías incompletas, pero aun así el *software* permite ejecutar una regresión y entrega coeficientes, gráficos y un $R^2$. Al mismo tiempo, una empresa encuesta a 300 clientes y observa diferencias de satisfacción entre sucursales. En ambos casos, **obtener un resultado no garantiza que la conclusión sea confiable**: primero debes evaluar la calidad de los datos y luego determinar si la evidencia permite generalizar más allá de la muestra.
+
+En esta lectura integrarás **calidad, analítica e inferencia estadística** en un flujo reproducible en R. Traducirás dimensiones de **ISO/IEC 25012** en reglas verificables, calcularás métricas, documentarás hallazgos y compararás resultados antes y después de las correcciones. Además, trabajarás con **estimación puntual**, **intervalos de confianza**, **pruebas de hipótesis**, **p-valor**, **errores tipo I y II**, **prueba t**, **chi-cuadrado** y **ANOVA**, seleccionando cada procedimiento según las variables, los grupos y la pregunta de análisis.
+
+El objetivo ya no es limpiar de manera intuitiva, sino **construir evidencia**: qué regla se aplicó, cuántos registros fallaron, qué decisión se tomó, quién la aprobó y cómo cambió el análisis. La inferencia no corrige mediciones defectuosas, sesgos de selección ni muestras poco representativas; por eso revisarás críticamente la calidad de los registros, la pertinencia de la muestra, los supuestos, el tamaño muestral y la relevancia práctica de los resultados antes de formular recomendaciones.
+
+## 1. Preservación y perfilado inicial del dato
+
+Un error frecuente en los procesos de limpieza es **modificar directamente los archivos originales**. En un flujo profesional, los datos crudos se preservan para poder reconstruir qué información ingresó, qué cambios se hicieron y cómo se obtuvo el resultado final. La trazabilidad comienza **antes** de aplicar cualquier transformación.
+
+1. **Preservar el archivo original:** conservar una copia inmutable del *dataset* recibido y registrar su **fuente de origen**, **fecha de extracción**, **versión** y **responsable**. Ej.: un archivo de ventas proveniente del ERP se mantiene sin modificaciones antes de iniciar la limpieza.
+2. **Crear una versión de trabajo:** las transformaciones se aplican sobre una copia controlada, lo que permite repetir el proceso, comparar cambios y recuperar versiones anteriores. *Separar fuente y trabajo garantiza reproducibilidad.*
+3. **Realizar un perfilado inicial:** antes de corregir, hay que comprender el estado actual de los datos: estructura de variables, tipos de datos, valores faltantes, duplicados y distribuciones.
+
+En R, funciones como `str()`, `summary()`, `head()`, `nrow()`, `n_distinct()` y `colSums(is.na())` permiten un perfilado inicial:
+
+```r
+datos <- read.csv("ventas.csv", stringsAsFactors = FALSE)
+str(datos)
+summary(datos)
+colSums(is.na(datos))
+sum(duplicated(datos))
+```
+
+Preservar el original permite volver atrás y demostrar qué transformaciones se realizaron. **Sobrescribir el archivo fuente elimina evidencia** y dificulta la reproducibilidad.
+
+## 2. Convertir dimensiones de calidad en reglas y métricas
+
+Las dimensiones de calidad son conceptos generales hasta que se convierten en **criterios medibles**. Una **regla** transforma una necesidad de negocio en una condición verificable, y una **métrica** indica qué tan bien se cumple esa regla.
+
+:::table{#tabla01 caption="De la dimensión a la métrica" layout="mixed" widths="120px,auto,auto,auto"}
+| Dimensión | Qué evalúa | Regla y métrica (ejemplo) | Cálculo en R |
+| --- | --- | --- | --- |
+| **Completitud** | Si los datos necesarios están disponibles para el propósito definido | «El campo precio debe estar informado» → % de registros con precio no nulo | `mean(!is.na(datos$precio)) * 100` |
+| **Validez** | Si los datos cumplen formatos, rangos o condiciones esperadas | «El precio debe ser mayor o igual a cero» → % de valores que cumplen | `mean(datos$precio >= 0, na.rm = TRUE) * 100` |
+| **Consistencia** | Si los datos relacionados mantienen coherencia entre sí | «Total = cantidad × precio» → % de registros coherentes | `mean(datos$total == datos$cantidad * datos$precio, na.rm = TRUE) * 100` |
+| **Actualidad** | Si la información mantiene vigencia para la decisión actual | «Fecha de actualización menor a un año» → % de registros actualizados en el período | `mean(as.Date(datos$fecha_actualizacion) >= Sys.Date() - 365) * 100` |
+:::
+
+La métrica debe acompañarse de un **denominador claro**, una **población evaluada**, un **período** y un **umbral**. Informar «hay 200 errores» es ambiguo; informar «200 de 10.000 registros, equivalentes a 2 %, incumplen la regla precio ≥ 0» es auditable.
+
+:::callout[Un dato importante]{type="info"}
+Una función personalizada debe documentar qué considera error. Dos equipos pueden calcular «completitud» de manera distinta si uno trata las cadenas vacías como datos presentes.
+:::
+
+## 3. Registro de incidencias: documentar la calidad
+
+Detectar un error no es suficiente. Un proceso profesional documenta cada hallazgo para comprender su impacto, tomar decisiones y hacer seguimiento de las mejoras. Un informe de calidad puede incluir **nombre del campo, regla, dimensión, cantidad de fallas, porcentaje, severidad, causa probable, acción, responsable y evidencia**. Esta estructura conecta el análisis técnico con las prácticas de gobierno y permite priorizar problemas.
+
+:::table{#tabla02 caption="Ejemplo de registro de una incidencia" layout="mixed" widths="170px,auto,auto"}
+| Elemento | Para qué sirve | Ejemplo |
+| --- | --- | --- |
+| **Incidencia detectada** | Describe claramente qué ocurrió y dónde afecta | Precio negativo en 1,8 % de los registros |
+| **Dimensión afectada** | Clasifica y prioriza el problema según la característica de calidad | Validez y exactitud |
+| **Severidad e impacto** | Determina la importancia según sus consecuencias | Alta, porque altera ingresos, reportes y modelos predictivos |
+| **Acción definida** | Registra la decisión tomada | Corregir desde el sistema fuente, excluir registros con justificación o aplicar una transformación controlada |
+| **Prevención** | Define cómo evitar que el problema vuelva a ocurrir | Regla automática de validación antes de cargar nuevos datos y monitoreo semanal |
+:::
+
+Piénsalo como una **ficha clínica del dato**: no solo registra el síntoma, sino también diagnóstico, tratamiento, responsable y seguimiento.
+
+## 4. Comparar el análisis antes y después
+
+Limpiar datos no es un objetivo en sí mismo: el propósito es que los análisis posteriores se construyan sobre información confiable. Por eso, después de aplicar reglas y tratamientos, se comparan estadísticas y modelos **antes y después** de la intervención, revisando cambios en tamaño de muestra, distribución, coeficientes, error, residuos e intervalos. La comparación responde una pregunta fundamental: **¿los problemas de calidad estaban afectando la interpretación del negocio?** Una gran diferencia indica que la calidad era material para la decisión.
+
+```r
+modelo_crudo  <- lm(ventas ~ precio + promocion, data = datos)
+modelo_limpio <- lm(ventas ~ precio + promocion, data = datos_limpios)
+summary(modelo_crudo)
+summary(modelo_limpio)
+```
+
+Ej.: en los datos crudos, una promoción parece **reducir** las ventas debido a registros duplicados durante una migración. Tras eliminar los duplicados confirmados, el coeficiente **cambia de signo**. La conclusión de negocio no puede presentarse sin explicar esa modificación.
+
+:::callout[Atención]{type="warning"}
+No selecciones la limpieza que produce el resultado esperado. Un error frecuente es ajustar la limpieza hasta obtener un resultado favorable. La calidad debe definirse **antes** del análisis mediante reglas claras, evidencia, criterios de negocio y trazabilidad. El objetivo no es obtener un resultado favorable, sino construir una conclusión **confiable**.
+:::
+
+Si deseas profundizar, puedes explorar paquetes como `validate`, `pointblank`, `skimr` y `janitor` para formalizar controles en R. En caso de dudas sobre si una regla representa calidad o transforma legítimamente el negocio, consulta con tu docente y con un experto del dominio.
+
+## 5. Flujo profesional de calidad y analítica en R
+
+Un flujo profesional puede organizarse en **siete etapas**: adquisición controlada, perfilado, definición de reglas, medición, tratamiento, validación posterior y modelado. Cada etapa debe generar evidencia. El resultado esperado no es solo un *dataset* limpio, sino una **bitácora** que permita reproducir y auditar decisiones.
+
+### Contrato de datos: definir expectativas antes de analizar
+
+Antes de programar reglas, conviene definir un **contrato de datos**: columnas esperadas (nombre de las variables), tipo de dato, unidad de medida, dominio o valores permitidos, obligatoriedad, clave, frecuencia de actualización y tolerancia. Por ejemplo, `fecha_venta` debe ser fecha ISO, `cantidad` un entero no negativo y `codigo_sucursal` pertenecer a un catálogo. El contrato convierte expectativas tácitas en **especificaciones verificables**.
+
+En R, estas reglas pueden almacenarse en una tabla de metadatos o implementarse con paquetes de validación. La ventaja de separar las reglas del código de transformación es que pueden **revisarse con usuarios de negocio y reutilizarse**.
+
+### Perfilado avanzado: comprender patrones antes de transformar
+
+El perfilado debe ir más allá de `summary()`: se revisan **cardinalidad, frecuencia de categorías, rangos, percentiles, formatos, duplicados, relaciones entre campos y patrones de valores faltantes**. Una variable con 5 % de ausencia distribuida al azar no presenta el mismo riesgo que una ausencia concentrada en una región o tipo de cliente.
+
+Los mecanismos de ausencia se describen como:
+
+- **MCAR** (*missing completely at random*): la ausencia es independiente de las variables observadas y no observadas.
+- **MAR** (*missing at random*): la ausencia se relaciona con variables observadas.
+- **MNAR** (*missing not at random*): la ausencia depende del propio valor faltante o de factores no observados.
+
+Esta clasificación orienta la imputación y advierte sobre sesgo. En la práctica, demostrar MCAR es difícil; por ello se exploran los patrones y se justifican los supuestos.
+
+### Reglas de validación: transformar calidad en controles automáticos
+
+Las reglas verifican si los datos cumplen las condiciones definidas y pueden aplicarse en distintos niveles. También pueden validar la **integridad referencial** entre tablas.
+
+:::table{#tabla03 caption="Niveles de las reglas de validación" layout="mixed" widths="160px,auto,auto"}
+| Nivel | Qué evalúa | Ejemplo |
+| --- | --- | --- |
+| **Univariada** | Una sola variable (rango o formato) | Cantidad ≥ 0 |
+| **Bivariada** | La relación entre dos variables | Fecha de término ≥ fecha de inicio |
+| **Multivariada** | Relaciones más complejas | Total = cantidad × precio − descuento |
+:::
+
+Ejemplo de reglas con una estructura explícita:
+
+```r
+reglas <- list(
+  cantidad_no_negativa = function(d) d$cantidad >= 0,
+  precio_valido        = function(d) d$precio > 0,
+  total_coherente      = function(d) abs(d$total - d$cantidad * d$precio) < 1,
+  sucursal_catalogada  = function(d) d$sucursal %in% catalogo$sucursal
+)
+
+resultado <- lapply(reglas, function(f) mean(f(datos), na.rm = TRUE))
+```
+
+La métrica de cumplimiento debe complementarse con **ejemplos de falla**. Un 99 % puede ocultar que el 1 % corresponde a las transacciones de mayor monto; por ello conviene medir también **impacto económico, concentración y severidad**.
+
+### Tratamiento de problemas: decidir con evidencia
+
+Cuando se detecta un problema no existe una única solución: el tratamiento depende del **origen del error**, su **impacto**, la **información disponible** y el **propósito del análisis**. En general, se prefiere corregir en la fuente y preservar una **bandera** que indique qué registros fueron modificados.
+
+:::table{#tabla04 caption="Opciones frecuentes de tratamiento" layout="mixed" widths="200px,auto"}
+| Opción | Cuándo aplicarla |
+| --- | --- |
+| **Corregir desde la fuente** | Cuando el problema nace en el sistema original |
+| **Estandarizar** | Cuando existen distintos formatos para un mismo concepto |
+| **Imputar** | Cuando es posible estimar un valor faltante bajo criterios justificados |
+| **Excluir o marcar** | Cuando el registro no puede corregirse, pero debe conservar evidencia del tratamiento |
+| **Consolidar** | Cuando varios registros representan la misma entidad (por ejemplo, un cliente repetido) |
+| **Mantener con tratamiento robusto** | Cuando el valor es legítimo y basta con usar métodos poco sensibles a extremos |
+:::
+
+- **Duplicados:** primero se define la **entidad y la llave**. Dos filas iguales pueden representar eventos distintos. En clientes puede aplicarse **vinculación probabilística** combinando RUT, correo, teléfono y similitud de nombre. La consolidación necesita reglas para resolver conflictos: fuente prioritaria, dato más reciente o validación manual.
+- **Valores atípicos:** se distinguen **errores**, **eventos extremos legítimos** y **cambios de régimen**. El método IQR o el *z-score* detectan candidatos, no dictan eliminación. En mantenimiento predictivo, un valor extremo puede ser precisamente la señal más valiosa.
+
+### Seguridad y manejo responsable
+
+El flujo debe aplicar **minimización de datos**, **control de acceso**, **seudonimización** cuando corresponda y separación entre identificadores y variables analíticas. Los archivos intermedios no deben quedar sin protección ni compartirse por canales no autorizados. En R, evita imprimir identificadores en *logs* o capturas, define rutas seguras, controla permisos y elimina los archivos temporales. La anonimización no consiste solo en quitar nombres: **combinaciones de comuna, edad y diagnóstico pueden permitir reidentificación**.
+
+### Análisis reproducible: conectar calidad y resultados
+
+Después del tratamiento, los análisis deben ejecutarse de forma reproducible: **código documentado, versiones controladas, parámetros registrados y resultados comparables**. La comparación antes y después debe incluir métricas de calidad, distribución, tamaño de muestra y desempeño analítico; si un coeficiente cambia de signo tras el tratamiento, se explica qué registros o reglas causaron el cambio. Esta revisión permite distinguir una **mejora real** de una **modificación arbitraria**.
+
+Ej. ampliado: una empresa modela ventas con precio y promoción. Los datos crudos contienen promociones duplicadas en semanas de migración y devoluciones codificadas como ventas negativas. El modelo inicial concluye que la promoción reduce las ventas. Tras separar devoluciones y eliminar duplicados confirmados, la promoción presenta **asociación positiva**. La recomendación debe documentar ambas versiones, las reglas y el impacto.
+
+### Monitoreo continuo: mantener la calidad en el tiempo
+
+La calidad de datos no es una actividad puntual: los sistemas cambian, aparecen nuevas fuentes y los errores pueden volver. Un control de calidad puede integrarse en una **canalización** que detenga la carga si una regla crítica cae bajo el umbral, genere alertas y conserve tendencias. Se monitorean **indicadores de calidad, tendencias, incidencias repetidas y cumplimiento de umbrales**, lo que permite detectar degradación, cambios de sistema o nuevas fuentes.
+
+### Actividad: auditoría de calidad, del dato crudo al análisis
+
+Recibes este extracto de un *dataset* de ventas antes de construir un modelo analítico (la revisión se hace en diciembre de 2026). Clasifica cada situación según sea o no un problema de calidad presente en el extracto:
+
+:::table{#tabla05 caption="Extracto del dataset de ventas" layout="mixed"}
+| ID | Fecha | Producto | Cantidad | Precio | Sucursal |
+| --- | --- | --- | --- | --- | --- |
+| 1001 | 2026-01-05 | A | 5 | 100 | Centro |
+| 1002 | 2026-01-06 | B | 3 | −50 | Norte |
+| 1002 | 2026-01-06 | B | 3 | −50 | Norte |
+| 1003 | 2021-02-10 | C | 2 | 150 | Norte |
+:::
+
+<GridQuiz
+    columns={["Problema presente", "No corresponde"]}
+    rows={[
+        { label: "Registros duplicados", correct: 0 },
+        { label: "Datos faltantes", correct: 1 },
+        { label: "Precio con valor inválido", correct: 0 },
+        { label: "Fecha posiblemente desactualizada", correct: 0 },
+    ]}
+/>
+
+:::callout[Resolución]{type="note"}
+- **Registros duplicados:** el ID 1002 aparece dos veces con todos sus campos idénticos. Antes de eliminarlo hay que confirmar con la llave transaccional que no son dos ventas distintas.
+- **Datos faltantes:** no corresponde; todas las celdas del extracto están informadas.
+- **Precio con valor inválido:** un precio de −50 incumple la regla de validez «precio ≥ 0».
+- **Fecha posiblemente desactualizada:** el registro 1003 es de 2021, muy anterior al resto; hay que revisar si sigue vigente para la decisión (actualidad).
+
+No todos los valores diferentes o poco frecuentes son errores de calidad: cada hallazgo se contrasta con una regla y con el contexto del negocio.
+:::
+
+## 6. Más allá de la muestra: población, muestra, parámetro y estadístico
+
+La mayoría de los análisis trabajan con una **muestra**, pero buscan conclusiones sobre una **población** más amplia. ¿La diferencia de satisfacción entre dos sucursales refleja a toda la población o podría explicarse por variación aleatoria de la muestra? La **inferencia estadística** permite responder esta clase de preguntas, siempre que el diseño y los supuestos sean adecuados. El foco no es memorizar funciones, sino **seleccionar la prueba** según variables, grupos, dependencia y pregunta.
+
+:::table{#tabla06 caption="Conceptos clave de la inferencia" layout="mixed" widths="150px,auto,auto"}
+| Concepto | Definición | Ejemplo |
+| --- | --- | --- |
+| **Población** | Conjunto sobre el que deseas concluir | Todos los clientes activos de una empresa |
+| **Muestra** | Subconjunto observado | Los 500 clientes que respondieron una encuesta |
+| **Parámetro** | Describe la población y suele ser desconocido | Satisfacción promedio de todos los clientes |
+| **Estadístico** | Se calcula en la muestra para estimar el parámetro | Media muestral de satisfacción de los 500 encuestados |
+:::
+
+Una muestra nunca representa exactamente a la población: si se tomaran varias muestras del mismo grupo, cada una entregaría resultados ligeramente distintos (por ejemplo, satisfacción promedio de 6,1, 6,3 y 6,2). Esta variación se llama **variabilidad muestral**, y la **distribución muestral** describe esa variación y permite cuantificar cuánto puede alejarse un estadístico del parámetro.
+
+### De la muestra a la conclusión: ¿qué tan confiable es la inferencia?
+
+1. **Evaluar cómo se seleccionó la muestra.** El método de selección determina qué tan representativa puede ser:
+   - **Muestreo probabilístico:** cada elemento tiene una probabilidad conocida de ser seleccionado, lo que permite estimar el error asociado. Ej.: seleccionar clientes mediante un método aleatorio desde toda la base.
+   - **Muestra por conveniencia:** los participantes no representan necesariamente a toda la población y puede introducir sesgos; los intervalos matemáticos pueden subestimar la incertidumbre real. Ej.: analizar solo a los clientes que respondieron voluntariamente una encuesta.
+2. **Identificar fuentes de incertidumbre**, incluso con una muestra adecuada:
+   - **No respuesta:** ciertos grupos no participan (ej.: solo responden clientes muy satisfechos o muy insatisfechos).
+   - **Cobertura insuficiente:** la muestra no incluye todos los segmentos relevantes (ej.: analizar solo clientes digitales para representar a todos).
+   - **Dependencia entre observaciones:** varios datos provienen del mismo individuo o entidad (ej.: contar múltiples compras de un cliente como si fueran clientes independientes), lo que infla artificialmente el tamaño muestral.
+3. **Interpretar dentro del contexto.** Los resultados solo permiten concluir sobre la población que la muestra representa. Analizar miles de transacciones de **una sola sucursal** no permite concluir automáticamente sobre toda la cadena, porque esa sucursal puede tener clientes, productos y comportamientos particulares.
+
+:::callout[Atención]{type="warning"}
+Aumentar el tamaño muestral reduce la incertidumbre aleatoria, pero **no corrige automáticamente el sesgo de selección**.
+:::
+
+## 7. Estimación puntual e intervalos de confianza
+
+- **Error estándar:** mide la variabilidad esperada de un estimador entre muestras. Para la media, disminuye aproximadamente con la **raíz cuadrada del tamaño muestral**: duplicar la precisión exige mucho más que duplicar $n$ (reducir el error estándar a la mitad requiere cerca de cuatro veces más casos). Por eso las muestras mayores producen intervalos más estrechos, aunque no eliminan sesgos.
+- **Teorema central del límite:** bajo condiciones generales, la distribución de la **media muestral** se aproxima a una normal cuando el tamaño aumenta. No significa que los datos originales se vuelvan normales ni que cualquier muestra grande sea representativa.
+- **Estimación puntual:** entrega un único valor como aproximación del parámetro (ej.: satisfacción promedio de 6,2 puntos). Resume la información observada, pero no muestra la incertidumbre asociada.
+- **Intervalo de confianza:** complementa la estimación con un rango de valores compatibles con los datos y el procedimiento (ej.: IC 95 % = [5,9; 6,5]). Un intervalo más estrecho indica mayor precisión, siempre bajo los supuestos del método.
+
+El **ancho del intervalo** depende del **nivel de confianza**, la **variabilidad** y el **tamaño de muestra**. Elevar la confianza de 95 % a 99 % produce un intervalo más ancho, y reducir la variabilidad mediante una mejor medición puede aumentar la precisión tanto como reunir más casos.
+
+Para **planificar una muestra** se necesita definir margen de error, confianza, variabilidad esperada y, en pruebas, potencia y tamaño de efecto relevante. Elegir $n$ únicamente por disponibilidad puede producir estudios incapaces de detectar efectos importantes, o sobredimensionados para diferencias irrelevantes.
+
+:::callout[Interpretación prudente]{type="info"}
+Un IC 95 % de [5,9; 6,5] para una media significa que el procedimiento utilizado produce intervalos que capturan el parámetro verdadero en el 95 % de repeticiones hipotéticas. **No significa** que el 95 % de los clientes tenga una satisfacción entre 5,9 y 6,5.
+:::
+
+```r
+t.test(datos$satisfaccion, conf.level = 0.95)
+```
+
+## 8. Pruebas de hipótesis y p-valor
+
+Una prueba estadística **no busca demostrar que una hipótesis es verdadera**: evalúa qué tan compatibles son los datos observados con una afirmación inicial, considerando un modelo y ciertos supuestos.
+
+1. **Formular las hipótesis.** La **hipótesis nula ($H_0$)** representa la situación de referencia (ej.: «no existe diferencia de satisfacción entre sucursales»); la **hipótesis alternativa ($H_1$)** representa el efecto o diferencia que se quiere evaluar (ej.: «la satisfacción difiere entre sucursales»). La prueba evalúa si existe suficiente evidencia para **cuestionar** $H_0$.
+2. **Comparar los datos observados con $H_0$.** Si los resultados serían muy poco probables bajo $H_0$, aumenta la evidencia en su contra. Ej.: una empresa observa una diferencia de +0,8 puntos de satisfacción entre dos sucursales. La pregunta no es «¿la diferencia existe?», sino «¿esta diferencia podría explicarse por variación aleatoria?».
+3. **Decidir con un nivel de significancia.** El nivel de significancia ($\alpha$) fija la regla **antes** del análisis; el valor más usado es $\alpha = 0{,}05$, es decir, aceptar un riesgo controlado de rechazar $H_0$ cuando era cierta.
+
+:::table{#tabla07 caption="Conceptos para decidir con una prueba" layout="mixed" widths="170px,auto"}
+| Concepto | Significado |
+| --- | --- |
+| **p-valor** | Indica qué tan incompatibles son los datos con $H_0$, bajo el modelo y sus supuestos. Un p pequeño aporta más evidencia contra $H_0$. **No representa** la probabilidad de que $H_0$ sea verdadera, la magnitud del efecto ni la importancia práctica del resultado |
+| **Regla de decisión** | Si $p < \alpha$, se rechaza $H_0$. Si $p \geq \alpha$, no existe evidencia suficiente para rechazar $H_0$ |
+| **Error tipo I** | Rechazar $H_0$ cuando era verdadera. Ej.: concluir que una campaña aumentó las ventas cuando el cambio ocurrió por azar |
+| **Error tipo II** | No detectar un efecto que existe. Puede ocurrir con muestras pequeñas, mucha variabilidad o un efecto difícil de detectar |
+| **Potencia** | Probabilidad de detectar un efecto cuando existe, bajo una magnitud y un diseño determinados. Aumenta con mayor tamaño muestral, efecto mayor, menor variabilidad y un $\alpha$ menos estricto. Una potencia baja eleva el riesgo de error tipo II |
+| **Tamaño de efecto** | Expresa la magnitud. Para diferencia de medias puede usarse la diferencia en unidades originales o medidas estandarizadas como la *d* de Cohen; para asociación categórica, la *V* de Cramér; para modelos, coeficientes e intervalos. Conviene preferir interpretaciones comprensibles para el negocio |
+:::
+
+:::callout[Un dato importante]{type="info"}
+El p-valor se interpreta comparándolo con $\alpha$, no como la probabilidad de que una hipótesis sea verdadera. Además, $p > 0{,}05$ **no demuestra igualdad ni ausencia de efecto**: puede reflejar evidencia insuficiente, alta variabilidad o una muestra pequeña.
+:::
+
+## 9. Prueba t: comparar medias
+
+La prueba t evalúa si existen diferencias entre medias, pero la variante correcta depende del **diseño del estudio**. Antes de ejecutarla, identifica la variable que quieres comparar, los grupos involucrados y si las observaciones provienen de **personas diferentes** o de **las mismas personas** medidas en distintos momentos.
+
+:::table{#tabla08 caption="Variantes de la prueba t" layout="mixed" widths="170px,auto,auto,auto"}
+| Variante | Cuándo usarla | Ejemplo | Código |
+| --- | --- | --- | --- |
+| **Una muestra** | Comparar una media observada con un valor de referencia | ¿La satisfacción promedio supera el objetivo de 6 puntos? | `t.test(datos$satisfaccion, mu = 6)` |
+| **Dos grupos independientes** | Comparar grupos diferentes | Satisfacción de la sucursal A frente a la B | `t.test(satisfaccion ~ sucursal, data = datos)` |
+| **Pareada** | Medir el mismo grupo en dos momentos | Satisfacción de los mismos trabajadores antes y después de una capacitación | `t.test(datos$antes, datos$despues, paired = TRUE)` |
+:::
+
+**Interpretar más allá del p-valor.** Un error frecuente es concluir solo mirando si $p < 0{,}05$. Una interpretación completa considera:
+
+- **Diferencia estimada:** ¿cuánto cambia la media entre grupos? Ej.: sucursal A = 6,4; sucursal B = 6,0; diferencia = 0,4 puntos.
+- **Intervalo de confianza:** ¿cuál es el rango plausible del efecto? Ej.: IC 95 % = [0,2; 0,6].
+- **Tamaño del efecto:** ¿qué tan relevante es la diferencia? Una diferencia pequeña puede ser significativa si la muestra es muy grande.
+- **Supuestos:** independencia, distribución de los datos y variabilidad entre grupos.
+
+**Significativo no siempre significa importante.** Con muestras muy grandes, diferencias pequeñas resultan estadísticamente significativas. Ej.: una empresa analiza la satisfacción de 100.000 clientes y obtiene una diferencia promedio de +0,1 puntos con $p < 0{,}05$. Existe evidencia estadística de diferencia, pero la organización debe preguntarse si el cambio mejora realmente la experiencia, si justifica una inversión y si tiene impacto operacional.
+
+## 10. Chi-cuadrado y ANOVA
+
+- **Chi-cuadrado de independencia:** evalúa la **asociación entre variables categóricas**, como tipo de contrato y abandono. Requiere **frecuencias esperadas adecuadas**; con conteos muy bajos puede preferirse la **prueba exacta de Fisher**.
+
+```r
+tabla <- table(datos$tipo_contrato, datos$abandono)
+chisq.test(tabla)
+```
+
+- **ANOVA:** compara **medias entre tres o más grupos**. Un resultado significativo indica que **al menos una media difiere**, pero no identifica cuál; se requieren comparaciones posteriores, como **Tukey**, y revisión de supuestos.
+
+```r
+modelo_aov <- aov(tiempo ~ sucursal, data = datos)
+summary(modelo_aov)
+TukeyHSD(modelo_aov)
+```
+
+## 11. Significancia estadística y relevancia práctica
+
+La inferencia profesional combina la evidencia estadística con la **magnitud del efecto, el costo, el riesgo y la factibilidad**. En una operación minera, reducir 0,3 segundos un proceso repetido millones de veces puede ser importante; en otro contexto, una diferencia mayor puede no justificar una inversión.
+
+También debes considerar la **multiplicidad**: realizar muchas pruebas aumenta la probabilidad de falsos positivos. Si se prueban 20 hipótesis con $\alpha = 0{,}05$, es esperable observar alguna significancia por azar. Existen ajustes como **Bonferroni** o el control de la **tasa de falsos descubrimientos**.
+
+Si deseas profundizar, revisa la documentación oficial de R para `t.test()`, `chisq.test()`, `aov()` y `confint()`. En caso de dudas sobre supuestos o selección de prueba, consulta con tu docente antes de interpretar el p-valor.
+
+## 12. Selección de prueba
+
+Cada prueba tiene supuestos que condicionan su uso:
+
+- **Prueba t clásica:** supone independencia y, según la variante, normalidad aproximada de la media y homogeneidad de varianzas. La versión de **Welch** es preferible cuando las varianzas difieren. Con muestras pequeñas y distribuciones muy asimétricas se pueden considerar métodos **no paramétricos** o ***bootstrap***.
+- **Chi-cuadrado:** requiere conteos esperados suficientes; cuando son bajos, **Fisher** puede ser más apropiado.
+- **ANOVA:** requiere independencia y revisión de residuos; si se rechaza la igualdad global, se necesitan comparaciones *post hoc* con control del error múltiple.
+
+**Selección paso a paso:**
+
+1. Identifica la variable respuesta y su escala.
+2. Determina el número de grupos o variables y si las observaciones son independientes o pareadas.
+3. Formula $H_0$ y $H_1$ **antes** de revisar los resultados.
+4. Revisa diseño, calidad y supuestos.
+5. Ejecuta la prueba y reporta estimación, intervalo, p-valor y tamaño de efecto.
+6. Traduce la evidencia a una conclusión limitada a la población y el período estudiados.
+
+Ej. ampliado: una empresa compara la satisfacción entre las sucursales A y B y obtiene una diferencia media de 0,6 puntos, IC 95 % = [0,2; 1,0] y $p = 0{,}004$. La conclusión estadística es que los datos son **incompatibles con una diferencia cero** al nivel 5 %. La conclusión de negocio debe añadir la escala, la relevancia de 0,6 puntos, la representatividad y las posibles diferencias de composición de clientes. **No corresponde afirmar que la sucursal cause la satisfacción.**
+
+### Actividad: ¿qué prueba utilizarías?
+
+Elegir la prueba adecuada es tan importante como interpretar sus resultados. Une cada situación con la prueba más apropiada:
+
+<GridQuiz
+    columns={["Prueba t", "Chi-cuadrado", "ANOVA"]}
+    rows={[
+        { label: "Una empresa desea determinar si una nueva estrategia comercial produjo un cambio en el promedio de ventas mensuales respecto del período anterior", correct: 0 },
+        { label: "Un hospital quiere evaluar si existe relación entre el grupo etario de los pacientes y el tipo de tratamiento recibido", correct: 1 },
+        { label: "Una universidad desea comparar el promedio de calificaciones de estudiantes de tres modalidades (presencial, híbrida y virtual)", correct: 2 },
+    ]}
+/>
+
+:::callout[Resolución]{type="note"}
+- **Prueba t:** compara una media entre dos momentos (antes y después de la estrategia).
+- **Chi-cuadrado:** ambas variables (grupo etario y tipo de tratamiento) son categóricas y se busca asociación.
+- **ANOVA:** compara medias entre tres o más grupos; si resulta significativo, se complementa con Tukey para saber qué modalidades difieren.
+:::
+
+## Preguntas de reflexión
+
+### Analítica con estándares
+
+- ¿Qué información mínima registrarías para que otra persona reproduzca tu limpieza?
+- ¿Cómo demostrarías que una regla de validez no elimina transacciones legítimas?
+- ¿Qué diferencia existe entre corregir un dato y corregir el proceso que lo genera?
+- ¿Qué indicadores compararías antes y después de limpiar un *dataset*?
+- ¿Qué riesgos aparecen al elegir una limpieza porque mejora el $R^2$?
+
+### Inferencia estadística en R
+
+- ¿Qué diferencia existe entre no rechazar $H_0$ y demostrar que $H_0$ es verdadera?
+- ¿Qué información aporta un intervalo que no entrega una estimación puntual?
+- ¿Cuándo corresponde una prueba t pareada?
+- ¿Por qué un p-valor pequeño no garantiza relevancia de negocio?
+- ¿Qué riesgo aparece al realizar decenas de pruebas sin ajuste?
+
+:::callout[Para recordar]{type="tip"}
+Con esta lectura integraste los **marcos de calidad** en un flujo analítico en R y aprendiste a **generalizar** desde datos validados, considerando explícitamente la incertidumbre al formular conclusiones sobre una población. El siguiente paso es interpretar modelos completos mediante la revisión de supuestos, residuos y limitaciones, para comunicar sus resultados con rigor.
+:::
+
+## Actividad de Práctica
+
+<Quiz questions={[
+	{
+		question: "Un analista recibe ventas.csv y comienza modificando valores directamente en Excel, sin conservar copia ni registro. ¿Cuál es el principal problema?",
+		options: [
+			"Excel no es la herramienta más pertinente para su labor.",
+			"Se pierde trazabilidad y reproducibilidad.",
+			"R exige archivos JSON.",
+			"La media dejará de existir."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "En R se calcula mean(!is.na(datos$email)) * 100. ¿Qué dimensión se está midiendo?",
+		options: [
+			"Completitud.",
+			"Actualidad.",
+			"Centralidad.",
+			"Causalidad."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un script elimina duplicados exactos, pero también borra compras legítimas repetidas del mismo cliente. ¿Qué error se cometió?",
+		options: [
+			"R no soporta distinct().",
+			"Se aplicó una regla sin comprender la entidad y la llave.",
+			"La completitud era demasiado alta.",
+			"Faltaba normalizar variables."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Una empresa compara la satisfacción de los mismos 120 clientes antes y después de una mejora. ¿Qué prueba corresponde?",
+		options: [
+			"Prueba t pareada.",
+			"Chi-cuadrado.",
+			"ANOVA de grupos independientes.",
+			"Análisis de redes."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Una encuesta online voluntaria tiene 20.000 respuestas, pero casi solo responden clientes muy satisfechos o muy molestos. ¿Qué problema permanece?",
+		options: [
+			"Sesgo de selección.",
+			"Falta de potencia.",
+			"Exceso de normalidad.",
+			"Centralidad alta."
+		],
+		correctIndex: 0
+	}
+]} />

@@ -484,7 +484,7 @@ const courseData = {
       date: 'Dom 13, Dic 2026', 
       description: {
           text: 'Normas en acción: analítica con estándares e inferencia estadística en R',
-          href: ''
+          href: 'lectura11'
       }
     },
     { 
@@ -493,7 +493,7 @@ const courseData = {
       date: 'Dom 20, Dic 2026', 
       description: {
           text: 'Datos que hablan: interpretar resultados con criterio',
-          href: ''
+          href: 'lectura12'
       }
     },
   ]

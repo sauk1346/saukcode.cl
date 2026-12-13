@@ -1,0 +1,446 @@
+# Datos que hablan: interpretar resultados con criterio
+
+Piensa en estas dos situaciones. Dos analistas reciben el mismo resultado de una regresión: uno afirma que la publicidad **causa** mayores ventas, mientras el otro advierte que existe una **asociación**, pero que podrían intervenir factores como la estacionalidad, el precio o la selección de campañas. Ambos ven los mismos coeficientes, pero solo uno interpreta con cautela. Al mismo tiempo, un gerente recibe un informe de 80 páginas y necesita decidir en pocos minutos qué sucursal priorizar. En ambos casos, el desafío no es solo obtener resultados, sino **interpretarlos con cautela y comunicarlos de acuerdo con la decisión que se debe tomar**.
+
+En esta lectura aprenderás a verificar supuestos, evaluar el ajuste, revisar residuos, analizar la incertidumbre, reconocer limitaciones y traducir *outputs* de regresión, pruebas de hipótesis y series temporales en **recomendaciones proporcionales a la evidencia**. También reconocerás errores frecuentes: confundir correlación con causalidad, sobreinterpretar p-valores, ignorar intervalos y presentar predicciones fuera del rango observado. Luego sistematizarás los resultados en ***dashboards*** (paneles de indicadores) mediante indicadores clave, jerarquía visual, selección de gráficos, narrativa de datos e interacción, con alternativas como R Markdown con **flexdashboard** y **Shiny**.
+
+Para avanzar integrarás técnicas pertinentes, datos validados, inferencia e interpretación crítica. Un *dashboard* atractivo **no corrige un modelo mal especificado** ni debe ocultar definiciones, filtros, fuentes, fechas de actualización o advertencias. La meta es construir una **cadena argumental** clara que conecte la pregunta de negocio, los datos, el método, la evidencia, sus límites y una recomendación comprensible.
+
+## 1. Leer el output en orden
+
+Interpretar es construir un **argumento verificable** desde la pregunta hasta la recomendación. Una secuencia útil contiene **ocho pasos**: propósito, datos, método, resultados, diagnósticos, incertidumbre, limitaciones y acción. Saltar directamente al resultado destacado aumenta el riesgo de sobreinterpretación.
+
+Primero verifica que la **variable objetivo**, el **horizonte** y la **unidad de análisis** coincidan con la pregunta. Un modelo que predice ventas semanales no responde necesariamente qué producto debe promocionarse. Del mismo modo, un modelo por transacción puede no servir para decisiones por cliente. Antes de concluir, responde:
+
+- ¿Qué decisión pretende apoyar el análisis?
+- ¿Cómo fueron medidos y seleccionados los datos?
+- ¿Qué representa cada coeficiente y en qué unidades?
+- ¿Qué tan incierta es la estimación?
+- ¿Se cumplen razonablemente los supuestos?
+- ¿El modelo generaliza y es útil?
+
+Una interpretación disciplinada comienza por la pregunta y la variable objetivo, **no por el p-valor**. Luego revisa tamaño de muestra, definición de variables, coeficientes, incertidumbre, métricas de ajuste y diagnósticos.
+
+## 2. Interpretar regresión y métricas de ajuste
+
+Revisa **período, población, exclusiones, valores imputados y cambios de sistema**. Una conclusión puede ser estadísticamente sólida para la muestra y no generalizable a regiones, temporadas o perfiles ausentes. La documentación de calidad debe acompañar el *output*.
+
+:::table{#tabla01 caption="Cómo interpretar el resultado de summary(lm())" layout="mixed" widths="200px,auto"}
+| Elemento | Interpretación |
+| --- | --- |
+| **Coeficientes** | Representan el cambio esperado en la variable respuesta cuando una variable explicativa aumenta una unidad, manteniendo constantes las demás variables incluidas en el modelo |
+| **$R^2$** | Proporción de la variabilidad explicada por el modelo **en la muestra analizada**. No representa causalidad, calidad de los datos ni capacidad predictiva futura |
+| **$R^2$ ajustado** | Penaliza la incorporación de variables que aportan poca información; por ello suele ser mejor para comparar modelos con distinto número de predictores |
+| **«Manteniendo constantes»** | El efecto de cada variable se interpreta considerando que las demás permanecen constantes. Es un elemento fundamental de la interpretación |
+| **Variables estandarizadas** | Un cambio de una unidad representa **una desviación estándar**, no una unidad original de medida |
+| **Interacciones** | El efecto de una variable depende del nivel que adopta la otra; no corresponde interpretar los coeficientes principales de forma aislada |
+:::
+
+Ej.: $\beta = -2{,}4$ para precio significa que, manteniendo constantes las demás variables del modelo, una unidad adicional de precio se asocia con una **disminución promedio de 2,4 unidades** en ventas. La interpretación depende de unidades y rango.
+
+Ej. de interacción: si promoción y temporada interactúan, el efecto promocional puede ser fuerte en meses normales y pequeño en diciembre. Un coeficiente promedio ocultaría esa diferencia.
+
+:::callout[Atención]{type="warning"}
+Un coeficiente puede cambiar al incorporar variables omitidas. Por ello, la expresión «manteniendo constantes las demás variables» es parte esencial de la interpretación de un modelo de regresión.
+:::
+
+## 3. Diagnóstico de residuos
+
+Los **residuos** corresponden a la diferencia entre los valores observados y los estimados por el modelo. Analizar su comportamiento permite verificar si se cumplen los supuestos de la regresión y detectar no linealidad, heterocedasticidad, *outliers* e influencia.
+
+:::table{#tabla02 caption="Supuestos que se revisan con los residuos" layout="mixed" widths="170px,auto"}
+| Supuesto | Qué revisar |
+| --- | --- |
+| **Linealidad** | Los residuos deben distribuirse aleatoriamente alrededor de cero (residuos versus ajustados y gráficos parciales). Un **patrón curvo** sugiere que la relación no es lineal |
+| **Homocedasticidad** | La dispersión de los residuos debe mantenerse aproximadamente constante. Una **forma de embudo** indica varianza no constante (heterocedasticidad) |
+| **Normalidad** | Es relevante principalmente para realizar inferencias con **muestras pequeñas** |
+| **Independencia** | Los residuos deben ser independientes entre sí. Depende del diseño del estudio y puede evaluarse considerando estructuras temporales o agrupadas |
+:::
+
+**Otros diagnósticos relevantes:**
+
+- **VIF** (factor de inflación de la varianza): detecta multicolinealidad; valores elevados sugieren predictores redundantes.
+- **Distancia de Cook:** identifica observaciones que ejercen una influencia importante sobre el modelo. Su presencia requiere investigación, no eliminación automática.
+- ***Leverage*** (apalancamiento): detecta observaciones ubicadas en regiones extremas del espacio de predictores. No todas representan un problema para el modelo.
+- ***Outliers*:** deben analizarse en contexto. Pueden corresponder a errores de registro o a casos reales que aportan información relevante.
+
+Ninguno de estos diagnósticos es una orden automática de eliminación: el analista debe verificar si la observación es un **error**, un **caso extremo legítimo** o **evidencia de que el modelo necesita otra forma**. En R, `plot(modelo)` produce los diagnósticos básicos:
+
+```r
+modelo <- lm(ventas ~ precio + promocion, data = datos)
+par(mfrow = c(2, 2))
+plot(modelo)
+```
+
+## 4. Interpretar series temporales
+
+Interpretar una serie temporal implica mucho más que observar un valor proyectado: hay que evaluar la calidad del modelo, comprender la incertidumbre de las predicciones y comunicar los resultados considerando sus limitaciones. Un buen modelo temporal deja **residuos sin estructura predecible**:
+
+- **Patrón:** verifica la existencia de tendencia, estacionalidad o cambios estructurales que puedan afectar el comportamiento futuro de la serie.
+- **Media de los residuos:** debe ser cercana a cero.
+- **Varianza:** la variabilidad de los residuos debería mantenerse relativamente constante a lo largo del tiempo.
+- **Autocorrelación:** si los residuos continúan correlacionados entre sí, el modelo no ha capturado completamente la dinámica temporal.
+
+En series temporales revisa patrón, horizonte, errores de pronóstico e **intervalos**. Un pronóstico puntual sin intervalo oculta incertidumbre, y la precisión suele disminuir a medida que aumenta el horizonte. La validación debe usar **ventanas temporales** y horizontes relevantes.
+
+:::table{#tabla03 caption="Métricas de desempeño de un pronóstico" layout="mixed" widths="140px,auto"}
+| Métrica | Interpretación |
+| --- | --- |
+| **MAE** | Error absoluto promedio entre los valores observados y los pronosticados. Es fácil de interpretar porque conserva las unidades de la variable |
+| **RMSE** | Penaliza con mayor intensidad los errores grandes. Útil cuando los errores de gran magnitud tienen mayor impacto para la organización |
+| **MAPE** | Error promedio en porcentaje. Debe usarse con precaución cuando hay valores reales iguales o cercanos a cero, porque puede generar interpretaciones engañosas |
+| ***Benchmark*** | El modelo siempre se compara con una referencia sencilla, como el **pronóstico ingenuo** («usar el último valor»). Si un modelo complejo no la supera, su complejidad no está justificada |
+:::
+
+Ej.: un pronóstico de demanda de 10.000 unidades con intervalo [8.500; 12.200] exige una política de inventario distinta que una estimación con intervalo [9.900; 10.100].
+
+## 5. Limitaciones, causalidad y extrapolación
+
+Ningún modelo estadístico está libre de limitaciones. Interpretar correctamente implica reconocer el **alcance de las conclusiones**, identificar los supuestos que las sustentan y evitar afirmaciones que excedan la evidencia disponible.
+
+- **Intervalos y escenarios:** los resultados deben acompañarse de intervalos y, cuando sea útil, de escenarios. Para planificación puede presentarse un caso base, uno optimista y uno adverso, aclarando que no son probabilidades exactas si se construyen por supuestos. La incertidumbre aumenta en horizontes más largos y ante cambios estructurales.
+- **Correlación y causalidad:** una asociación no demuestra una relación causal. Para sostener causalidad se requiere **diseño, temporalidad, control de confundidores** y supuestos adicionales. Un modelo observacional puede orientar hipótesis y decisiones, pero debe evitar afirmaciones absolutas.
+- **Extrapolación:** predecir fuera del rango de datos usados para entrenar el modelo puede generar resultados poco confiables. Si el modelo se entrenó con precios entre \$5.000 y \$15.000, estimar ventas a \$40.000 es riesgoso: la fórmula sigue produciendo números, pero la evidencia no respalda ese uso.
+- **Limitaciones del estudio:** todo informe debe declarar tamaño de muestra, calidad de los datos, medición, variables omitidas, cambios temporales y posibles sesgos. Reconocer límites **no debilita el informe; aumenta su credibilidad**.
+- **Interpretabilidad y explicabilidad:** la interpretabilidad se refiere a comprender cómo funciona el modelo; la explicabilidad, a producir razones comprensibles para sus resultados. En modelos complejos pueden usarse importancia de variables, gráficos de dependencia parcial o explicaciones locales, pero estas herramientas también tienen supuestos y **no convierten asociaciones en causas**.
+
+## 6. Comunicar hallazgos a stakeholders
+
+Una comunicación efectiva **separa hallazgo, interpretación, limitación y recomendación**. Por ejemplo:
+
+- «Las sucursales con mayor tiempo de espera muestran menor satisfacción» es un **hallazgo**.
+- «La asociación persiste al ajustar por volumen» es una **interpretación**.
+- «El diseño observacional no prueba causalidad» es una **limitación**.
+- «Realizar un piloto de reducción de espera» es una **recomendación proporcional**.
+
+La recomendación debe ser **proporcional a la evidencia**. Si el análisis es observacional y la asociación es moderada, una acción prudente puede ser un piloto controlado, no una implementación total. Si el costo de error es alto, se requieren revisión humana y umbrales conservadores. Evita lenguaje determinista como «el modelo demuestra» cuando solo estima; incluye unidades, período, población y nivel de incertidumbre. Una visualización debe responder una pregunta, no decorar.
+
+:::table{#tabla04 caption="Plantilla de redacción de un hallazgo" layout="mixed" widths="160px,auto"}
+| Parte | Contenido |
+| --- | --- |
+| **1. Hallazgo** | Qué patrón se observó, con magnitud y período |
+| **2. Evidencia** | Estimación, intervalo, métrica y comparación |
+| **3. Interpretación** | Significado del resultado, condicionado al modelo y a los datos analizados |
+| **4. Limitaciones** | Calidad de los datos, diseño del estudio, supuestos y alcance de las conclusiones |
+| **5. Recomendación** | Acción coherente con la evidencia, con responsable, mecanismo de seguimiento y criterio de éxito |
+:::
+
+Caso ampliado: una empresa predice atrasos logísticos con **82 % de *accuracy***. La clase «atraso» representa solo el 8 %; el modelo predice casi siempre «a tiempo» y logra alta *accuracy*, pero su ***recall*** **de atrasos es 25 %**. Interpretar solo la *accuracy* ocultaría el fracaso operativo. La métrica pertinente depende del costo de no detectar un atraso: se debe revisar la matriz de confusión, la precisión, el *recall*, el umbral y la capacidad de intervención.
+
+Si deseas profundizar, revisa en R los gráficos diagnósticos de `lm()`, la función `augment()` de `broom` y herramientas de validación temporal. En caso de dudas sobre causalidad o extrapolación, consulta con tu docente antes de formular recomendaciones.
+
+### Actividad: ¿interpretación correcta o error de interpretación?
+
+Las salidas estadísticas deben interpretarse considerando el contexto, los supuestos del modelo y las limitaciones del análisis. Clasifica cada afirmación:
+
+<GridQuiz
+    columns={["Interpretación correcta", "Error de interpretación"]}
+    rows={[
+        { label: "Si el modelo genera un resultado, puede usarse para cualquier rango de valores", correct: 1 },
+        { label: "Un pronóstico debe comunicarse junto con su intervalo de predicción", correct: 0 },
+        { label: "p = 0,004: existe evidencia para rechazar H₀, pero esto no demuestra causalidad", correct: 0 },
+        { label: "p = 0,004: como el p-valor es bajo, el tratamiento funciona perfectamente", correct: 1 },
+        { label: "R² = 0,87: un R² alto garantiza que el modelo es correcto", correct: 1 },
+        { label: "Coeficiente = −2,3: existe una asociación negativa entre precio y ventas", correct: 0 },
+        { label: "Coeficiente = −2,3: el precio es la causa de la disminución en las ventas", correct: 1 },
+    ]}
+/>
+
+:::callout[Resolución]{type="note"}
+- **Cualquier rango de valores:** error. Fuera del rango observado se extrapola y la evidencia no respalda la predicción.
+- **Pronóstico con intervalo:** correcta. Un pronóstico puntual sin intervalo oculta la incertidumbre.
+- **p = 0,004 sin causalidad:** correcta. El p-valor aporta evidencia contra $H_0$, pero no prueba una relación causal.
+- **«Funciona perfectamente»:** error. El p-valor no mide la magnitud del efecto ni su relevancia práctica.
+- **$R^2$ alto garantiza el modelo:** error. El $R^2$ no mide calidad de datos, cumplimiento de supuestos ni desempeño futuro.
+- **Asociación negativa:** correcta. Un coeficiente negativo indica que, manteniendo constantes las demás variables, mayor precio se asocia con menores ventas.
+- **«El precio es la causa»:** error. Un coeficiente de un modelo observacional describe una asociación, no una causa.
+:::
+
+## 7. Propósito, audiencia y decisión
+
+Un gerente recibe un informe de 80 páginas con tablas detalladas, pero necesita decidir en cinco minutos qué sucursal priorizar. En otro caso, recibe un *dashboard* con diez indicadores, alertas claras y posibilidad de explorar causas. Ambos pueden contener los mismos datos, pero solo uno organiza la información según la decisión. Un *dashboard* no es el final decorativo del análisis: es una **interfaz de decisión**.
+
+Un *dashboard* profesional es un **producto de información** con usuarios, objetivos, fuentes, reglas y mantenimiento. Su diseño comienza antes del gráfico y continúa después de la publicación. Conviene organizar el trabajo en **descubrimiento, prototipo, validación, implementación, despliegue y monitoreo**. Un panel operativo para supervisores requiere actualización y detalle; uno estratégico para directorio necesita síntesis, tendencias y excepciones. Antes de diseñar, define:
+
+- **Usuario:** quién interpreta y actúa.
+- **Decisión:** qué acción se tomará.
+- **Frecuencia:** tiempo real, diaria, semanal o mensual.
+- **Granularidad:** organización, región, sucursal o equipo.
+- **Riesgo:** consecuencia de interpretar mal.
+
+Se recomienda **entrevistar a usuarios** para identificar decisiones, preguntas recurrentes, frecuencia y acciones. Evita preguntar solo «qué gráficos quieren»; pregunta qué decisión toman, qué señales necesitan y qué ocurre cuando un indicador cambia. Esta conversación separa necesidades reales de preferencias visuales.
+
+También puede construirse una **matriz de decisiones**: decisión, usuario, indicador, umbral, acción y tiempo de respuesta. Por ejemplo, si el porcentaje de entregas tardías supera el 8 % semanal, el jefe de operaciones revisa rutas y capacidad.
+
+## 8. KPI, métricas y contexto
+
+Un **KPI** es un indicador vinculado a un objetivo y una decisión. Cada KPI debe poseer una **ficha técnica**, para evitar que dos paneles calculen el mismo indicador de maneras diferentes:
+
+:::table{#tabla05 caption="Ficha técnica de un KPI" layout="mixed" widths="200px,auto"}
+| Campo | Contenido |
+| --- | --- |
+| **Nombre** | Identifica claramente el indicador. Ej.: ventas netas mensuales |
+| **Objetivo** | Qué decisión apoya el KPI |
+| **Fórmula** | Cómo se calcula |
+| **Numerador y denominador** | Variables utilizadas en el cálculo |
+| **Unidad** | CLP, %, días, clientes, etc. |
+| **Periodicidad** | Diaria, semanal, mensual |
+| **Fuente** | Sistema de origen de los datos |
+| **Filtros** | Sucursal, producto, región |
+| **Meta** | Valor esperado |
+| **Responsable** | Persona encargada del seguimiento |
+| **Limitaciones** | Aspectos que deben considerarse al interpretar el indicador |
+:::
+
+Los indicadores necesitan **contexto** mediante comparaciones: meta, período anterior, referencia, intervalo o distribución. **Una cifra aislada no comunica si el desempeño es bueno, malo o incierto.** «Ventas» sin período ni moneda es ambiguo; «ventas netas CLP del mes, comparadas con meta y mismo mes anterior» es accionable.
+
+Distingue indicadores de **resultado** y de **proceso**: la satisfacción final es resultado; el tiempo de espera es proceso. Un panel útil combina ambos para permitir diagnóstico y acción. También diferencia **métricas absolutas y tasas**: 100 reclamos pueden ser muchos o pocos según el volumen de clientes.
+
+:::callout[Atención]{type="warning"}
+No todo lo medible merece ocupar la primera pantalla. Prioriza aquello que cambia una decisión.
+:::
+
+## 9. Selección de gráficos
+
+Selecciona el gráfico por la **relación que deseas mostrar**:
+
+:::table{#tabla06 caption="Gráfico según la relación" layout="mixed" widths="150px,auto"}
+| Gráfico | Muestra |
+| --- | --- |
+| **Línea** | Evolución temporal |
+| **Barras** | Comparación entre categorías |
+| **Dispersión** | Relación entre variables |
+| ***Boxplot*** | Distribución y *outliers* |
+| **Mapa** | Patrón geográfico, cuando la ubicación es relevante |
+| **Tabla** | Valores exactos y detalle |
+:::
+
+Evita gráficos de torta con muchas categorías, ejes truncados que exageran diferencias y efectos tridimensionales que dificultan comparar. La visualización debe maximizar información útil y reducir elementos sin función.
+
+## 10. Jerarquía visual y narrativa
+
+Un *dashboard* efectivo no solo presenta datos: organiza la información para que el usuario identifique rápidamente **qué está ocurriendo, por qué sucede y dónde profundizar**. Una estructura frecuente es una fila superior de KPIs, una zona central de tendencias y comparaciones, y una sección inferior con desglose y tabla:
+
+1. **Resumen:** presenta el estado general mediante los indicadores más importantes. Responde: ¿qué está ocurriendo y dónde debo mirar?
+2. **Análisis:** explica las causas mediante tendencias, comparaciones o segmentaciones. Responde: ¿por qué ocurre?
+3. **Detalle:** entrega tablas, filtros o desgloses para profundizar. Responde: ¿dónde puedo investigar más?
+
+No todos los usuarios necesitan llegar al mismo nivel de detalle: diseña pensando en sus necesidades de información.
+
+La **narrativa de datos** guía al usuario desde la evidencia hasta la acción. Ordena categorías con propósito, limita decimales y evita paletas excesivas:
+
+- **Título:** debe comunicar un hallazgo. «La demora aumenta en el turno nocturno desde abril» comunica más que «Tiempo de espera».
+- **Contexto:** compara con metas, períodos anteriores o referencias para dar significado a los resultados.
+- **Acción:** presenta información que permita tomar decisiones concretas.
+- **Incertidumbre:** comunica las limitaciones del análisis cuando corresponda; los textos deben expresar hallazgos sin ocultarla.
+
+Los **filtros** deben ser coherentes y visibles: el usuario debe saber si observa todo el país o una región, un mes o un año. Los valores por defecto deben representar el caso más frecuente y evitar estados vacíos o engañosos.
+
+**Buenas prácticas de diseño:**
+
+- Compara valores con una **misma escala y línea base**. Por eso las barras suelen ser mejores que áreas o ángulos para comparar categorías: la posición en un eje común es una señal perceptual fuerte; el volumen 3D es débil y puede distorsionar.
+- Usa colores con **significado consistente** (categoría o estado, no decoración) y reserva los tonos intensos para alertas o cambios relevantes.
+- Muestra siempre el período, la región u otros filtros activos.
+- Considera la **accesibilidad**: contraste suficiente, etiquetas claras y alternativas que no dependan solo del color (combina color con etiquetas, texto o íconos).
+
+## 11. Flexdashboard y Shiny
+
+La interacción debe ayudar a responder preguntas: filtrar, comparar, explorar detalle o cambiar período. Cada control añade **carga cognitiva y riesgo**: un panel con veinte filtros puede ser más difícil que un informe estático.
+
+**Flexdashboard** permite crear *dashboards* HTML desde R Markdown mediante una estructura declarativa. Es apropiado para informes interactivos que se actualizan al renderizar. Ejemplo de un *dashboard* de ventas:
+
+````markdown
+---
+title: "Dashboard de ventas"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: rows
+---
+
+Row
+-------------------------------------
+
+### Ventas del mes
+
+```{r}
+flexdashboard::valueBox(ventas_mes, icon = "fa-chart-line")
+```
+
+### Tendencia semanal
+
+```{r}
+ggplot(datos, aes(fecha, ventas)) + geom_line()
+```
+````
+
+**Shiny** permite aplicaciones **reactivas**, donde las entradas del usuario modifican cálculos y visualizaciones en tiempo real. Sin embargo, debe controlarse el tiempo de respuesta, la validación de entradas y los mensajes de error: una aplicación lenta o que entrega resultados sin indicar los filtros activos puede perder confianza. Una aplicación Shiny tiene **tres componentes**: un objeto `ui`, una función `server` y una llamada a la función `shinyApp()`. Ejemplo en un solo archivo:
+
+```r
+# Librerías y carga de datos
+library(shiny)
+library(tidyverse)
+ventas <- read_csv("ventas.csv", show_col_types = FALSE)
+
+# Interfaz de usuario (UI)
+ui <- fluidPage(
+  titlePanel("Dashboard de Ventas"),
+  sidebarLayout(
+    sidebarPanel(
+      selectInput(
+        inputId = "anio",
+        label = "Seleccione un año:",
+        choices = sort(unique(ventas$año))
+      )
+    ),
+    mainPanel(
+      plotOutput("grafico")
+    )
+  )
+)
+
+# Lógica del servidor
+server <- function(input, output) {
+  output$grafico <- renderPlot({
+    ventas |>
+      filter(año == input$anio) |>
+      count(region) |>
+      ggplot(aes(x = region, y = n, fill = region)) +
+      geom_col() +
+      labs(
+        title = "Cantidad de ventas por región",
+        x = "Región",
+        y = "Número de ventas"
+      ) +
+      theme_minimal() +
+      theme(legend.position = "none")
+  })
+}
+
+# Ejecución de la aplicación
+shinyApp(ui = ui, server = server)
+```
+
+Una herramienta más compleja **no siempre es mejor**. Si el usuario solo necesita un reporte mensual, un *dashboard* estático reproducible puede ser más mantenible que una aplicación reactiva.
+
+Si deseas profundizar, explora la documentación de flexdashboard, Shiny, ggplot2 y accesibilidad visual. En caso de dudas sobre qué indicadores priorizar, valida el prototipo con usuarios reales y consulta con tu docente.
+
+## 12. Gobernanza, actualización y ética
+
+El *dashboard* debe mostrar **fuente, fecha de actualización, filtros activos y definiciones**. También necesita control de acceso cuando contiene datos personales o sensibles: la visualización agregada **no garantiza anonimato** si los filtros permiten identificar individuos. Define perfiles de acceso, retención, exportación y auditoría; se recomienda aplicar mínimos de agrupación, ocultar identificadores y registrar accesos cuando el riesgo lo requiera.
+
+Define quién mantiene el panel, qué ocurre si falla la carga y cómo se validan los cambios. **Un indicador sin dueño se degrada.** La trazabilidad debe conectar cada tarjeta con su consulta, *script* y regla de calidad.
+
+:::callout[Un dato importante]{type="info"}
+Un *dashboard* puede inducir **decisiones equivocadas** si oculta casos faltantes, cambia escalas o presenta estimaciones como certezas.
+:::
+
+Para grandes volúmenes conviene preparar agregaciones, usar consultas eficientes y evitar recalcular procesos pesados en cada interacción. La **frecuencia de actualización debe corresponder a la decisión**: un indicador estratégico mensual no necesita tiempo real; un panel operacional de alertas puede requerir minutos.
+
+Debe mostrarse la **última actualización y el estado de la carga**. Si los datos están atrasados, el *dashboard* debe advertirlo: ocultar una falla de actualización transforma una visualización correcta en **información engañosa**.
+
+Un *dashboard* puede evaluarse por **exactitud, relevancia, claridad, tiempo de respuesta, accesibilidad, trazabilidad, seguridad** y capacidad de apoyar decisiones. También se debe monitorear su uso: un panel técnicamente correcto que nadie consulta requiere investigar necesidades, integración o capacitación.
+
+## 13. Caso integrador: el panel de una empresa logística
+
+Una empresa logística construye un panel de entregas. En la **primera fila** muestra entregas a tiempo, retraso promedio y costo por envío comparados con la meta. La **segunda capa** presenta la tendencia semanal y el desglose por región. La **tercera** muestra rutas y pedidos críticos. Cada indicador incluye definición, fecha y fuente. Los usuarios pueden filtrar por región, pero no ver datos personales. Una **alerta** se activa si los retrasos superan el 8 % durante dos semanas. Este diseño conecta **señal, diagnóstico y acción**.
+
+### Actividad: ordena la decisión
+
+A partir del caso, ordena las etapas según la secuencia en que se desarrolló el panel:
+
+- Configurar alertas cuando los retrasos superen el 8 % durante dos semanas.
+- Organizar la información en tres niveles: resumen, análisis y detalle.
+- Facilitar que la empresa actúe rápidamente frente al problema detectado.
+- Identificar los indicadores críticos del negocio.
+- Incorporar filtros seguros que protejan la información confidencial.
+- Permitir profundizar desde la visión general hasta rutas y pedidos críticos.
+- Documentar cada indicador con definición, fecha y fuente de los datos.
+
+:::callout[Resolución]{type="note"}
+1. Identificar los indicadores críticos del negocio.
+2. Organizar la información en tres niveles: resumen, análisis y detalle.
+3. Permitir profundizar desde la visión general hasta rutas y pedidos críticos.
+4. Documentar cada indicador con definición, fecha y fuente de los datos.
+5. Incorporar filtros seguros que protejan la información confidencial.
+6. Configurar alertas cuando los retrasos superen el 8 % durante dos semanas.
+7. Facilitar que la empresa actúe rápidamente frente al problema detectado.
+
+Un panel efectivo no solo organiza la información de forma jerárquica: también garantiza la calidad de los datos y promueve acciones oportunas mediante alertas automatizadas.
+:::
+
+## Preguntas de reflexión
+
+### Interpretar resultados con criterio
+
+- ¿Por qué un $R^2$ alto no garantiza un modelo útil?
+- ¿Qué patrón de residuos indicaría heterocedasticidad?
+- ¿Cómo comunicarías una asociación sin afirmar causalidad?
+- ¿Qué riesgo tiene extrapolar fuera del rango de entrenamiento?
+- ¿Qué limitación del estudio cambiaría más tu recomendación?
+
+### Dashboard de datos
+
+- ¿Qué decisión concreta debe apoyar tu *dashboard*?
+- ¿Qué indicador eliminarías de la primera pantalla y por qué?
+- ¿Qué gráfico usarías para comparar la distribución de tiempos entre sucursales?
+- ¿Cómo mostrarías incertidumbre sin confundir al usuario?
+- ¿Qué controles de acceso y trazabilidad requiere el panel?
+
+:::callout[Para recordar]{type="tip"}
+Con esta lectura desarrollaste criterios para **interpretar resultados** con rigor, generalizar desde una muestra considerando la incertidumbre y traducir la evidencia en conclusiones y recomendaciones proporcionales. Con ello consolidas una mirada analítica capaz de comunicar resultados de manera clara, responsable y fundamentada, y de sistematizarlos en paneles que apoyen decisiones.
+:::
+
+## Actividad de Práctica
+
+<Quiz questions={[
+	{
+		question: "Un modelo de ventas tiene R² = 0,91, pero fue entrenado con datos duplicados y falla en el período siguiente. ¿Qué concluyes?",
+		options: [
+			"El modelo es excelente porque R² supera 0,90.",
+			"R² alto no garantiza validez ni generalización.",
+			"Los duplicados aumentan la representatividad.",
+			"No se necesita prueba futura."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "El gráfico de residuos versus valores ajustados muestra una forma de embudo. ¿Qué supuesto está en duda?",
+		options: [
+			"Homocedasticidad.",
+			"Centralidad.",
+			"Completitud.",
+			"Estacionalidad."
+		],
+		correctIndex: 0
+	},
+	{
+		question: "Un modelo entrenado con edades entre 18 y 65 años predice para personas de 95 años. ¿Qué problema aparece?",
+		options: [
+			"Interpolación segura.",
+			"Extrapolación riesgosa.",
+			"Completitud alta.",
+			"Prueba pareada."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Un directorio revisa resultados mensuales. ¿Qué diseño inicial es más adecuado?",
+		options: [
+			"Treinta tablas completas en una sola pantalla.",
+			"KPIs estratégicos, tendencias y excepciones.",
+			"Un gráfico 3D por cada variable.",
+			"Solo el logo corporativo."
+		],
+		correctIndex: 1
+	},
+	{
+		question: "Para comparar ventas entre 12 sucursales, ¿qué gráfico es más apropiado?",
+		options: [
+			"Barras ordenadas.",
+			"Torta 3D de 12 porciones.",
+			"Mapa de red sin conexiones.",
+			"Histograma de fechas."
+		],
+		correctIndex: 0
+	}
+]} />
