@@ -136,27 +136,20 @@
   color: var(--foreground);
 }
 
-/* Fin de semana: columna con lavado rosa (el ritmo de la semana) */
-.weekendDay:not(.today):not(.selected) {
+/* Cada señal tiene una única marca. Eventos → solo sus pastillas;
+   domingo → lavado rosa y número en acento (como la «D» del encabezado),
+   siempre, tenga o no eventos; hoy → borde; otro mes → apagado. */
+.weekendDay:not(.selected) {
   background: color-mix(in srgb, var(--accent) 6%, var(--background));
 }
 
-/* Día con eventos: lavado azul + número en primario */
-.hasEvents:not(.today):not(.selected) {
-  background: color-mix(in srgb, var(--primary) 9%, var(--background));
-}
-
-/* En oscuro el ojo comprime las diferencias: los lavados suben de dosis */
-:global(html.dark) .weekendDay:not(.today):not(.selected) {
+/* En oscuro el ojo comprime las diferencias: el lavado sube de dosis */
+:global(html.dark) .weekendDay:not(.selected) {
   background: color-mix(in srgb, var(--accent) 14%, var(--background));
 }
 
-:global(html.dark) .hasEvents:not(.today):not(.selected) {
-  background: color-mix(in srgb, var(--primary) 20%, var(--background));
-}
-
-.hasEvents .calendarioDayHeader {
-  color: var(--primary);
+.weekendDay .calendarioDayHeader {
+  color: var(--accent);
 }
 
 .otherMonth {
@@ -164,31 +157,14 @@
   opacity: 0.5;
 }
 
-/* DÍA ACTUAL - Color azul/púrpura (original) */
+/* DÍA ACTUAL: borde interior (no mueve el contenido ni tapa las pastillas).
+   Parpadea con el reloj global atenuando el borde, nunca apagándolo */
 .today {
-  background: var(--primary);
-  color: var(--background);
+  box-shadow: inset 0 0 0 3px var(--primary);
 }
 
-/* Hoy parpadea con el reloj global: es el día "en juego". En la fase
-   apagada se invierte el video (fondo de superficie, texto de acento),
-   así el número y los eventos siguen legibles */
 :global(html[data-blink='1']) .today:not(.selected) {
-  background: var(--surface);
-}
-
-:global(html[data-blink='1']) .today:not(.selected) .calendarioDayHeader,
-:global(html[data-blink='1']) .today:not(.selected) .calendarioEvents {
-  color: var(--primary);
-}
-
-.today .calendarioDayHeader,
-.today .calendarioEvents {
-  color: var(--background);
-}
-
-.todayHeader {
-  font-weight: bold;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--primary) 65%, var(--background));
 }
 
 /* DÍA SELECCIONADO - Color verde/esmeralda (nuevo) */
@@ -236,11 +212,9 @@
   text-overflow: ellipsis;
 }
 
-/* Hoy y el día seleccionado tienen fondo de color pleno: el chip conserva el
-   color del ramo y un borde fino del color de fondo lo separa aunque coincidan
-   (programación = primario, el fondo de hoy; base de datos = verde, el del
-   seleccionado). */
-.today .calendarioEvent,
+/* El día seleccionado tiene fondo de color pleno: el chip conserva el color
+   del ramo y un borde fino del color de fondo lo separa aunque coincidan
+   (p. ej. TI3V61 verde sobre el verde del seleccionado). */
 .selected .calendarioEvent {
   box-shadow: inset 0 0 0 1px var(--background);
 }

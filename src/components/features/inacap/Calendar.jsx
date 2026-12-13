@@ -282,12 +282,11 @@ const Calendar = ({ eventos = [] }) => {
                 className={`${styles.calendarioDay} 
                   ${day.isCurrentMonth ? styles.currentMonth : styles.otherMonth} 
                   ${day.date.getDay() === 0 ? styles.weekendDay : ''}
-                  ${hasDay && day.isCurrentMonth ? styles.hasEvents : ''}
                   ${isToday(day.date) ? styles.today : ''}
                   ${isSelected ? styles.selected : ''}`}
                 onClick={() => selectDay(day)}
               >
-                <div className={`${styles.calendarioDayHeader} ${isToday(day.date) ? styles.todayHeader : ''}`}>
+                <div className={styles.calendarioDayHeader}>
                   <span>{day.date.getDate()}</span>
                   {hasDay && (
                     <span className={styles.eventIndicator}></span>
