@@ -153,13 +153,22 @@
 }
 
 /* DÍA ACTUAL: borde interior (no mueve el contenido ni tapa las pastillas).
-   Parpadea con el reloj global atenuando el borde, nunca apagándolo */
+   Parpadea con el reloj global atenuando borde y número, nunca apagándolos */
 .today {
   box-shadow: inset 0 0 0 3px var(--primary);
 }
 
+/* El número de hoy va en el color del marco y parpadea con él */
+.today:not(.selected) .calendarioDayHeader {
+  color: var(--primary);
+}
+
 :global(html[data-blink='1']) .today:not(.selected) {
   box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--primary) 65%, var(--background));
+}
+
+:global(html[data-blink='1']) .today:not(.selected) .calendarioDayHeader {
+  color: color-mix(in srgb, var(--primary) 65%, var(--background));
 }
 
 /* DÍA SELECCIONADO - Color verde/esmeralda (nuevo) */
