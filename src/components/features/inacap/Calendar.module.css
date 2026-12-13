@@ -165,7 +165,8 @@
 
 /* Fase apagada: marco y número vuelven del todo al aspecto normal, como
    las demás intermitencias (casilla actual de estadísticas, pestaña actual) */
-:global(html[data-blink='1']) .today:not(.selected) {
+/* El marco parpadea también con el día seleccionado (sobre el amarillo) */
+:global(html[data-blink='1']) .today {
   box-shadow: none;
 }
 
@@ -188,7 +189,6 @@
 /* CASO ESPECIAL: Si un día es HOY Y ESTÁ SELECCIONADO */
 .calendarioDay.today.selected {
   background: var(--warning);
-  border: 2px solid var(--warning);
 }
 
 /* Eventos en el calendario */
