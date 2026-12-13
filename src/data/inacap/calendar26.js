@@ -847,66 +847,72 @@ export const calendar26 = [
   },
   {
     id: 140,
-    fecha: "2026-12-14",
+    fecha: "2026-12-3",
     titulo: "[TI3V61] Evaluación 02",
     description: "Minería de Datos"
   },
   {
     id: 141,
+    fecha: "2026-12-14",
+    titulo: "[TI3V61] Evaluación 02 (recuperación)",
+    description: "Minería de Datos"
+  },
+  {
+    id: 142,
     fecha: "2026-12-20",
     titulo: "[TI3V61] Evaluación 03",
     description: "Minería de Datos"
   },
   {
-    id: 142,
+    id: 143,
     fecha: "2026-10-23",
     titulo: "[TI3V61] Control 01",
     description: "Minería de Datos"
   },
   {
-    id: 143,
+    id: 144,
     fecha: "2026-10-30",
     titulo: "[TI3V61] Control 02",
     description: "Minería de Datos"
   },
   {
-    id: 144,
+    id: 145,
     fecha: "2026-11-6",
     titulo: "[TI3V61] Control 03",
     description: "Minería de Datos"
   },
   {
-    id: 145,
+    id: 146,
     fecha: "2026-11-13",
     titulo: "[TI3V61] Control 04",
     description: "Minería de Datos"
   },
   {
-    id: 146,
+    id: 147,
     fecha: "2026-11-20",
     titulo: "[TI3V61] Control 05",
     description: "Minería de Datos"
   },
   {
-    id: 147,
+    id: 148,
     fecha: "2026-11-27",
     titulo: "[TI3V61] Control 06",
     description: "Minería de Datos"
   },
   {
-    id: 148,
+    id: 149,
     fecha: "2026-12-4",
     titulo: "[TI3V61] Control 07",
     description: "Minería de Datos"
   },
   {
-    id: 149,
+    id: 150,
     fecha: "2026-12-11",
     titulo: "[TI3V61] Control 08",
     description: "Minería de Datos"
   },
   {
-    id: 150,
+    id: 151,
     fecha: "2026-12-18",
     titulo: "[TI3V61] Control 09",
     description: "Minería de Datos"
@@ -914,19 +920,19 @@ export const calendar26 = [
 
 // ----- [TI3V62] Gestión de Seguridad de la Información -----
   {
-    id: 151,
+    id: 152,
     fecha: "2026-11-9",
     titulo: "[TI3V62] Evaluación 01",
     description: "Gestión de Seguridad de la Información"
   },
   {
-    id: 152,
+    id: 153,
     fecha: "2026-12-1",
     titulo: "[TI3V62] Evaluación 02",
     description: "Gestión de Seguridad de la Información"
   },
   {
-    id: 153,
+    id: 154,
     fecha: "2026-12-21",
     titulo: "[TI3V62] Evaluación 03",
     description: "Gestión de Seguridad de la Información"
@@ -934,25 +940,25 @@ export const calendar26 = [
 
 // ----- [CVET01] Estadística -----
   {
-    id: 154,
+    id: 155,
     fecha: "2026-11-5",
     titulo: "[CVET01] Evaluación 01",
     description: "Estadística"
   },
   {
-    id: 155,
+    id: 156,
     fecha: "2026-11-19",
     titulo: "[CVET01] Evaluación 02",
     description: "Estadística"
   },
   {
-    id: 156,
+    id: 157,
     fecha: "2026-12-10",
     titulo: "[CVET01] Evaluación 03",
     description: "Estadística"
   },
   {
-    id: 157,
+    id: 158,
     fecha: "2026-12-15",
     titulo: "[CVET01] Examen (obligatorio)",
     description: "Estadística"
